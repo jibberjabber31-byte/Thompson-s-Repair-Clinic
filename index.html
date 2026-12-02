@@ -13,10 +13,14 @@
             theme: {
                 extend: {
                     colors: {
-                        steelSlate: '#1E293B',
+                        gunmetal: '#12161D',
+                        steelPanel: '#1C222B',
+                        brushedSteel: '#262E3A',
                         shopChalk: '#F8FAFC',
+                        flyerGold: '#F5B316',
                         safetyAmber: '#D97706',
-                        concreteGray: '#64748B',
+                        emblemRed: '#B91C1C',
+                        concreteGray: '#94A3B8',
                     },
                     fontFamily: {
                         heading: ['Oswald', 'sans-serif'],
@@ -26,35 +30,92 @@
             }
         }
     </script>
+    <style>
+        .steel-texture {
+            background-color: #12161D;
+            background-image:
+                radial-gradient(circle at 50% 20%, rgba(245, 179, 22, 0.14) 0%, rgba(18, 22, 29, 0.92) 62%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.018) 0px,
+                    rgba(255, 255, 255, 0.018) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+        }
+        .metallic-title {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 55%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
 </head>
-<body class="bg-shopChalk text-steelSlate font-sans antialiased selection:bg-safetyAmber selection:text-white">
+<body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-steelSlate text-shopChalk border-b border-slate-700/80 shadow-md">
+    <header class="sticky top-0 z-40 bg-gunmetal/95 backdrop-blur border-b-2 border-brushedSteel shadow-lg">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <a href="#" class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 rounded bg-safetyAmber text-steelSlate font-heading font-bold text-lg flex items-center justify-center tracking-tight">
-                    TRC
-                </div>
+                <!-- Flyer Shield + Crossed Spark Plug & Wrench Emblem -->
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="shieldMetal" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F1F5F9"/>
+                            <stop offset="50%" stop-color="#94A3B8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                        <linearGradient id="shieldRed" x1="20" y1="14" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#DC2626"/>
+                            <stop offset="100%" stop-color="#7F1D1D"/>
+                        </linearGradient>
+                        <linearGradient id="toolChrome" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="55%" stop-color="#CBD5E1"/>
+                            <stop offset="100%" stop-color="#64748B"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
+                    <polygon points="40,12 62,25 62,51 40,68 18,51 18,25" fill="url(#shieldRed)" stroke="#1E293B" stroke-width="1.5"/>
+                    <!-- Wrench (top-right to bottom-left) -->
+                    <g transform="rotate(-45 40 40)">
+                        <rect x="35" y="13" width="10" height="54" rx="3" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                        <circle cx="40" cy="14" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                        <rect x="37" y="6" width="6" height="9" fill="#991B1B"/>
+                        <circle cx="40" cy="66" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                        <rect x="37" y="65" width="6" height="9" fill="#991B1B"/>
+                    </g>
+                    <!-- Spark Plug (top-left to bottom-right) -->
+                    <g transform="rotate(45 40 40)">
+                        <rect x="37.5" y="8" width="5" height="7" rx="1.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+                        <rect x="34.5" y="15" width="11" height="17" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+                        <line x1="35.5" y1="20" x2="44.5" y2="20" stroke="#DC2626" stroke-width="1.8"/>
+                        <line x1="35.5" y1="24" x2="44.5" y2="24" stroke="#DC2626" stroke-width="1.8"/>
+                        <rect x="32.5" y="32" width="15" height="13" rx="1.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8"/>
+                        <rect x="35" y="45" width="10" height="14" rx="1" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+                        <line x1="35" y1="49" x2="45" y2="49" stroke="#334155" stroke-width="1.4"/>
+                        <line x1="35" y1="53" x2="45" y2="53" stroke="#334155" stroke-width="1.4"/>
+                        <path d="M38 59 V66 H43 V63" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+                </svg>
                 <div>
-                    <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none">Thompson's Repair Clinic</span>
-                    <span class="text-[11px] text-slate-300 tracking-wider uppercase block">Charles City, Iowa</span>
+                    <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none text-white">Thompson's Repair Clinic</span>
+                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City Area • 1-Bay Shop</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-200">
-                <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
-                <a href="#how-it-works" class="hover:text-amber-400 transition-colors">How It Works</a>
-                <a href="#intake" class="hover:text-amber-400 transition-colors">Text Intake</a>
+            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+                <a href="#services" class="hover:text-flyerGold transition-colors">Services</a>
+                <a href="#hours-policy" class="hover:text-flyerGold transition-colors">Hours &amp; Policy</a>
+                <a href="#intake" class="hover:text-flyerGold transition-colors">Text Intake</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
+                <button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
                     <span>Admin</span>
-                    <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-safetyAmber text-white text-[11px] font-bold">2</span>
+                    <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">2</span>
                 </button>
-                <a href="sms:6412200062" class="inline-flex items-center gap-1.5 bg-safetyAmber hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition-colors">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <a href="sms:6412200062" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                     </svg>
                     <span>Text 641-220-0062</span>
@@ -63,207 +124,355 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="bg-steelSlate text-shopChalk py-12 sm:py-16 border-b border-slate-700">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-            <div class="max-w-3xl space-y-4">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-amber-400 text-xs font-semibold uppercase tracking-wider">
-                    Home-Garage Repair • Customer-Supplied Parts Welcome
+    <!-- Brushed Steel Top Trim -->
+    <div class="h-1.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600"></div>
+
+    <!-- Hero Section Matching Original Flyer Design -->
+    <section class="steel-texture text-shopChalk py-10 sm:py-14 border-b-2 border-brushedSteel relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8 relative z-10">
+
+            <!-- Header Lockup + Shield Emblem -->
+            <div class="flex flex-col items-center text-center space-y-4">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <div>
+                        <h1 class="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-none metallic-title drop-shadow">
+                            THOMPSON'S<br class="sm:hidden"> REPAIR CLINIC
+                        </h1>
+                    </div>
+                    <!-- Large Original Shield Emblem -->
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 drop-shadow-lg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Thompson's Repair Clinic Wrench and Spark Plug Shield">
+                        <polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
+                        <polygon points="40,12 62,25 62,51 40,68 18,51 18,25" fill="url(#shieldRed)" stroke="#1E293B" stroke-width="1.5"/>
+                        <g transform="rotate(-45 40 40)">
+                            <rect x="35" y="13" width="10" height="54" rx="3" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                            <circle cx="40" cy="14" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                            <rect x="37" y="6" width="6" height="9" fill="#991B1B"/>
+                            <circle cx="40" cy="66" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+                            <rect x="37" y="65" width="6" height="9" fill="#991B1B"/>
+                        </g>
+                        <g transform="rotate(45 40 40)">
+                            <rect x="37.5" y="8" width="5" height="7" rx="1.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+                            <rect x="34.5" y="15" width="11" height="17" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+                            <line x1="35.5" y1="20" x2="44.5" y2="20" stroke="#DC2626" stroke-width="1.8"/>
+                            <line x1="35.5" y1="24" x2="44.5" y2="24" stroke="#DC2626" stroke-width="1.8"/>
+                            <rect x="32.5" y="32" width="15" height="13" rx="1.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8"/>
+                            <rect x="35" y="45" width="10" height="14" rx="1" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+                            <line x1="35" y1="49" x2="45" y2="49" stroke="#334155" stroke-width="1.4"/>
+                            <line x1="35" y1="53" x2="45" y2="53" stroke="#334155" stroke-width="1.4"/>
+                            <path d="M38 59 V66 H43 V63" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
                 </div>
-                <h1 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-tight text-white">
-                    Honest Local Repairs Big &amp; Small — Without Dealership Overhead.
-                </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                    From brakes, alternators, and tune-ups to lawn mowers, tillers, and small engines in Charles City, Iowa. Bring your own parts or message me first so we verify the right fit before you spend a dime.
+
+                <!-- Ribbon Banner from Original Flyer -->
+                <div class="inline-flex items-center justify-center relative max-w-full">
+                    <span class="hidden sm:inline-block w-6 h-8 bg-flyerGold -mr-2 [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,45%_50%)]"></span>
+                    <div class="bg-white text-gunmetal font-bold text-sm sm:text-lg px-5 sm:px-8 py-2 rounded-sm shadow-lg border-y-2 border-flyerGold tracking-tight">
+                        <span class="text-safetyAmber font-extrabold">Skip</span> the shop prices, keep the quality.
+                    </div>
+                    <span class="hidden sm:inline-block w-6 h-8 bg-flyerGold -ml-2 [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]"></span>
+                </div>
+            </div>
+
+            <!-- Classic Pickup & Sedan Silhouette Graphic from Flyer -->
+            <div class="max-w-3xl mx-auto">
+                <svg class="w-full h-auto max-h-40 mx-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 820 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pickup truck and sedan garage silhouette">
+                    <ellipse cx="410" cy="176" rx="390" ry="10" fill="#07090D"/>
+                    <!-- Classic Pickup Truck (Left) -->
+                    <g fill="#0A0D12" stroke="#334155" stroke-width="1.5">
+                        <!-- Bed & Cab -->
+                        <path d="M42 146 L42 104 L188 104 L196 56 L284 56 L306 96 L396 104 L402 146 Z"/>
+                        <!-- Window cutouts -->
+                        <path d="M206 66 L242 66 L242 94 L198 94 Z" fill="#1E2633" stroke="none"/>
+                        <path d="M250 66 L278 66 L295 94 L250 94 Z" fill="#1E2633" stroke="none"/>
+                        <!-- Bumpers -->
+                        <rect x="34" y="136" width="16" height="12" rx="3" fill="#1E293B"/>
+                        <rect x="392" y="136" width="16" height="12" rx="3" fill="#1E293B"/>
+                        <!-- Wheels -->
+                        <circle cx="115" cy="148" r="28" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
+                        <circle cx="115" cy="148" r="14" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+                        <circle cx="332" cy="148" r="28" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
+                        <circle cx="332" cy="148" r="14" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+                    </g>
+                    <!-- Modern Sedan (Right) -->
+                    <g fill="#0A0D12" stroke="#334155" stroke-width="1.5">
+                        <path d="M385 148 L394 114 L468 102 L538 72 L646 72 L706 104 L768 114 L776 148 Z"/>
+                        <!-- Sedan Windows -->
+                        <path d="M490 100 L542 79 L588 79 L588 100 Z" fill="#1E2633" stroke="none"/>
+                        <path d="M596 79 L642 79 L686 100 L596 100 Z" fill="#1E2633" stroke="none"/>
+                        <!-- Headlight accent -->
+                        <path d="M394 118 L414 115 L410 123 L392 124 Z" fill="#F5B316" stroke="none" opacity="0.85"/>
+                        <!-- Wheels -->
+                        <circle cx="468" cy="148" r="26" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
+                        <circle cx="468" cy="148" r="14" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+                        <circle cx="702" cy="148" r="26" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
+                        <circle cx="702" cy="148" r="14" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+                    </g>
+                </svg>
+
+                <!-- 4 Flyer Service Icons Row (Brake Rotor, Battery, Oil Can, OBD-II Scanner) -->
+                <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto pt-2">
+                    <div class="flex flex-col items-center gap-1.5 text-center">
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="32" cy="32" r="23"/>
+                            <circle cx="32" cy="32" r="10"/>
+                            <circle cx="32" cy="32" r="4" fill="currentColor"/>
+                            <path d="M47 12 A24 24 0 0 1 55 36 L47 35 A16 16 0 0 0 42 19 Z" fill="currentColor"/>
+                            <circle cx="22" cy="20" r="1.5" fill="currentColor"/>
+                            <circle cx="18" cy="32" r="1.5" fill="currentColor"/>
+                            <circle cx="22" cy="44" r="1.5" fill="currentColor"/>
+                            <circle cx="32" cy="48" r="1.5" fill="currentColor"/>
+                        </svg>
+                        <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Brakes</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-1.5 text-center">
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <rect x="10" y="20" width="44" height="30" rx="3"/>
+                            <rect x="16" y="14" width="8" height="6" rx="1" fill="currentColor"/>
+                            <rect x="40" y="14" width="8" height="6" rx="1" fill="currentColor"/>
+                            <line x1="17" y1="33" x2="25" y2="33" stroke-width="3"/>
+                            <line x1="21" y1="29" x2="21" y2="37" stroke-width="3"/>
+                            <line x1="39" y1="33" x2="47" y2="33" stroke-width="3"/>
+                        </svg>
+                        <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Electrical</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-1.5 text-center">
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M18 26 H40 L44 34 V48 H18 Z"/>
+                            <path d="M18 30 H11 V42 H18" stroke-linecap="round"/>
+                            <line x1="24" y1="20" x2="34" y2="20" stroke-width="3"/>
+                            <line x1="29" y1="20" x2="29" y2="26" stroke-width="3"/>
+                            <path d="M40 28 L54 20 L56 24 L42 33" fill="currentColor"/>
+                            <path d="M56 29 C56 29 59 33 59 35.5 A3 3 0 0 1 53 35.5 C53 33 56 29 56 29 Z" fill="currentColor"/>
+                        </svg>
+                        <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Maintenance</span>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-1.5 text-center">
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <rect x="19" y="10" width="26" height="44" rx="4"/>
+                            <rect x="24" y="16" width="16" height="15" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+                            <circle cx="32" cy="40" r="4"/>
+                            <circle cx="25" cy="47" r="1.5" fill="currentColor"/>
+                            <circle cx="39" cy="47" r="1.5" fill="currentColor"/>
+                        </svg>
+                        <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Diagnostics</span>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs sm:text-sm text-slate-200 font-medium mt-4">
+                    Brakes • Suspension • Tune-Ups • Diagnostics • Small Engines • Customer Supplies Parts • Charles City Area
                 </p>
             </div>
 
-            <!-- Live Garage Bay Status Banner -->
-            <div id="publicBayCard" class="bg-slate-900/90 border border-emerald-500/40 rounded-xl p-4 flex items-start gap-3.5">
-                <span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
-                <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="publicBayTitle" class="font-heading text-sm uppercase tracking-wider text-white">Open Bay Time Available</span>
-                        <span class="text-xs text-slate-400">• Flexible evening &amp; weekend garage hours</span>
+            <!-- Live 1-Bay Status & Shop Hours Banner -->
+            <div id="publicBayCard" class="bg-steelPanel border-2 border-flyerGold/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+                <div class="flex items-start gap-3.5">
+                    <span id="publicBayIndicator" class="mt-1.5 w-3.5 h-3.5 rounded-full bg-flyerGold shrink-0"></span>
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="publicBayTitle" class="font-heading text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Home Shop</span>
+                            <span id="publicHoursPill" class="text-xs font-semibold bg-gunmetal text-slate-200 border border-slate-600 px-2.5 py-0.5 rounded-full">
+                                Mon – Fri: 4:00 PM – 10:00 PM
+                            </span>
+                        </div>
+                        <p id="publicBayDesc" class="text-sm text-slate-300 leading-relaxed">
+                            Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Text <strong class="text-flyerGold">641-220-0062</strong> with your vehicle or small engine, parts on hand, and preferred evening to lock in a bay slot.
+                        </p>
                     </div>
-                    <p id="publicBayDesc" class="text-sm text-slate-300 leading-relaxed">
-                        Taking on repairs big and small as time opens up around Charles City. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment, customer-supplied parts, and preferred days.
-                    </p>
                 </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="sms:6412200062" class="inline-flex items-center justify-center gap-2 bg-safetyAmber hover:bg-amber-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-colors text-base">
-                    Text 641-220-0062 to Get Started
-                </a>
-                <a href="#intake" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-3.5 rounded-xl border border-slate-600 transition-colors text-base">
-                    Build Your Repair Text
+                <a href="sms:6412200062" class="shrink-0 w-full sm:w-auto text-center bg-flyerGold hover:bg-amber-400 text-gunmetal font-heading font-bold uppercase tracking-wide px-5 py-3 rounded-lg shadow transition-colors">
+                    Text Only: 641-220-0062
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Services Grid -->
-    <section id="services" class="py-14 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-        <div class="space-y-2">
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
-                What I Work On
+    <!-- Brushed Steel Divider -->
+    <div class="h-1.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600"></div>
+
+    <!-- Flyer-Style Services & How It Works Section -->
+    <section id="services" class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center space-y-2">
+            <h2 class="font-heading text-2xl sm:text-4xl font-bold uppercase tracking-wide text-flyerGold">
+                Straightforward Auto Maintenance &amp; Light Repairs
             </h2>
-            <p class="text-concreteGray text-sm sm:text-base max-w-2xl">
-                Straightforward hands-on mechanical and small-engine help around Charles City. If you're unsure whether a job fits, shoot a quick text.
+            <p class="text-concreteGray text-sm sm:text-base max-w-2xl mx-auto">
+                Honest shade-tree service in the Charles City area—cars, trucks, SUVs, and small engines.
             </p>
         </div>
 
+        <!-- Two-Column Flyer Card + Small Engine Card -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Card 1 -->
-            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
-                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
-                    01
+            <!-- Services Offered -->
+            <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">Services Offered</h3>
                 </div>
-                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Cars, Trucks &amp; SUVs</h3>
-                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
-                    <li>• Brake pads, rotors, calipers &amp; wheel bearings</li>
-                    <li>• Alternators, starters, batteries &amp; belts</li>
-                    <li>• Tune-ups, spark plugs, coils, sensors &amp; fluids</li>
-                    <li>• Suspension components, shocks, struts &amp; tie rods</li>
+                <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
+                    <li>• Brakes (Pads, Rotors, Calipers, Bearings)</li>
+                    <li>• Shocks, Struts &amp; Suspension</li>
+                    <li>• Alternators, Starters &amp; Batteries</li>
+                    <li>• Oil Changes, Belts &amp; Tune-Ups</li>
+                    <li>• Check Engine OBD-II Diagnostics</li>
                 </ul>
             </div>
 
-            <!-- Card 2 -->
-            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
-                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
-                    02
+            <!-- How It Works -->
+            <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">How It Works</h3>
                 </div>
-                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Small Engines &amp; Yard Gear</h3>
-                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
-                    <li>• Push mowers, riding mowers &amp; garden tractors</li>
-                    <li>• Snowblowers, tillers, trimmers &amp; generators</li>
-                    <li>• Carburetor cleaning, fuel lines &amp; no-start troubleshooting</li>
-                    <li>• Blade sharpening, belts, cables &amp; seasonal prep</li>
+                <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
+                    <li>• Customer Supplies Parts (No retail markup)</li>
+                    <li>• Fair Hourly Labor Rates (Varies by job)</li>
+                    <li>• Simple &amp; Light Repairs Only</li>
+                    <li>• Text Communication Preferred</li>
+                    <li>• Fast, Honest 1-Bay Garage Service</li>
                 </ul>
             </div>
 
-            <!-- Card 3 -->
-            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
-                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
-                    03
+            <!-- Small Engines & Yard Gear -->
+            <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">Small Engines &amp; Yard</h3>
                 </div>
-                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Customer-Supplied Parts</h3>
-                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
-                    <li>• Bring the parts you already bought — pay fair labor only</li>
-                    <li>• No parts-counter retail markups</li>
-                    <li>• Message before ordering so we confirm exact fitment</li>
-                    <li>• Clear upfront labor estimate before wrenching starts</li>
+                <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
+                    <li>• Push Mowers, Riders &amp; Garden Tractors</li>
+                    <li>• Snowblowers, Tillers &amp; Generators</li>
+                    <li>• Carburetor Cleaning &amp; Fuel Lines</li>
+                    <li>• No-Start Troubleshooting &amp; Tune-Ups</li>
+                    <li>• Blades, Belts &amp; Seasonal Prep</li>
                 </ul>
             </div>
         </div>
+
+        <!-- Gold Flyer Callout Strip -->
+        <div class="bg-flyerGold text-gunmetal rounded-xl px-5 py-4 text-center shadow-md">
+            <p class="font-heading text-lg sm:text-2xl font-bold uppercase tracking-wide">
+                TEXT ONLY TO SCHEDULE: 641-220-0062
+            </p>
+            <p class="text-xs sm:text-sm font-semibold">
+                Thompson's Repair Clinic • Serving Charles City Area • By Appointment Only
+            </p>
+        </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="bg-slate-100 border-y border-slate-200 py-14 sm:py-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-            <div class="space-y-2">
-                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
-                    How Booking Works
+    <!-- Hours of Operation, Payment & Parts Disclaimer -->
+    <section id="hours-policy" class="py-12 sm:py-14 bg-steelPanel/60 border-y border-brushedSteel">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+            <div class="space-y-1.5">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                    Hours of Operation &amp; Shop Policy
                 </h2>
                 <p class="text-concreteGray text-sm sm:text-base">
-                    Simple text-first scheduling built around real life in Charles City.
+                    1-bay garage operating by appointment—clear expectations before wrenching starts.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 1</span>
-                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Text Vehicle &amp; Job Details</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Send year, make, model, what's going on, and whether you already have parts on hand.
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Hours Card -->
+                <div class="bg-steelPanel rounded-xl border-2 border-flyerGold/60 p-6 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">1-Bay Garage Schedule</span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-white">Hours of Operation</h3>
+                    <div id="publicHoursCardList" class="text-sm text-slate-200 space-y-1.5">
+                        <p><strong class="text-flyerGold">Monday – Friday:</strong> 4:00 PM – 10:00 PM</p>
+                        <p><strong class="text-slate-400">Saturday – Sunday:</strong> Closed / Special Request Only</p>
+                    </div>
+                    <p class="text-xs text-amber-300 font-semibold pt-1">
+                        * All work is By Appointment Only (1 bay available). Please text before dropping off.
                     </p>
                 </div>
 
-                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 2</span>
-                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Get Labor Estimate &amp; Slot</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        I'll reply with an estimated labor quote based on the job and confirm open garage bay times.
+                <!-- Payment & Storage Policy -->
+                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Payment &amp; Storage</span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-white">Cash at Pickup • $50/Day After 24 Hrs</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        <strong class="text-white">Cash upon pickup only</strong>—labor is due in cash when finished. Because I only have <strong class="text-white">1 bay</strong> and limited yard space, vehicles or equipment <strong class="text-white">not picked up within 24 hours</strong> of completion notice are subject to a <strong class="text-flyerGold">$50 per day storage fee</strong> unless arranged ahead of time by text.
                     </p>
                 </div>
 
-                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 3</span>
-                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Drop Off &amp; Get Rolling</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Bring your vehicle or equipment with your parts at our agreed time, and I'll text you the moment it's ready.
+                <!-- Parts Disclaimer -->
+                <div class="bg-steelPanel rounded-xl border border-amber-500/40 p-6 shadow-sm space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Parts Disclaimer</span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-white">Customer-Supplied Parts</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Thompson's Repair Clinic is <strong class="text-white">not responsible for premature part failure, defects, or wrong parts</strong> supplied by the customer or third-party sellers—parts warranties stay with the manufacturer or store. If a part is defective or misboxed, extra labor to swap it out will be discussed first.
                     </p>
                 </div>
             </div>
-        </div>
-    </section>
 
-
-    <!-- Payment & Parts Disclaimer -->
-    <section id="payment-terms" class="py-12 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-        <div class="space-y-1.5">
-            <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
-                Payment &amp; Parts Policy
-            </h2>
-            <p class="text-concreteGray text-sm sm:text-base">
-                Clear, upfront expectations for payment and customer-supplied parts before work begins.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Payment &amp; Storage Policy</span>
-                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Cash at Pickup • $50/Day After 24 Hrs</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    <strong class="text-steelSlate">Cash upon pickup only</strong>—labor is due in cash when the work is finished and ready for pickup. Because shop and yard space is limited, vehicles or equipment <strong class="text-steelSlate">not picked up within 24 hours</strong> of completion notice are subject to a <strong class="text-steelSlate">$50 per day storage fee</strong> unless prior arrangements are confirmed by text at <strong class="text-steelSlate">641-220-0062</strong>.
-                </p>
-            </div>
-
-            <div class="bg-amber-50/70 rounded-xl border border-amber-300/80 p-6 shadow-sm space-y-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Parts Disclaimer</span>
-                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Customer-Supplied Parts &amp; Part Failure</h3>
-                <p class="text-sm text-slate-700 leading-relaxed">
-                    Thompson's Repair Clinic is <strong class="text-steelSlate">not responsible for premature part failure, defects, or wrong parts</strong> supplied by the customer or third-party sellers—any parts warranty stays strictly with the part manufacturer or store where you bought it. Labor covers installation and agreed work; if a part is defective, misboxed, or requires extra time/re-work to swap out, additional labor will be discussed before proceeding.
-                </p>
+            <!-- Shop QR Code Card -->
+            <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center sm:text-left">
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Scan to Open Site</span>
+                    <h3 class="font-heading text-xl font-bold uppercase text-white">Thompson's Repair Clinic QR Code</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
+                        Scan with any smartphone camera to pull up hours, shop policies, and the quick text builder for <strong class="text-flyerGold">641-220-0062</strong>.
+                    </p>
+                    <p class="text-xs font-mono text-concreteGray break-all">
+                        https://jibberjabber31-byte.github.io/Thompson-s-Repair-Clinic/
+                    </p>
+                </div>
+                <div class="shrink-0 bg-white p-3 rounded-xl border-2 border-flyerGold shadow-md text-center space-y-2">
+                    <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
+                        alt="QR code for Thompson's Repair Clinic website"
+                        class="w-36 h-36 mx-auto rounded"
+                    >
+                    <a
+                        href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
+                        download="Thompsons-Repair-Clinic-QR.png"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-block text-xs font-bold text-gunmetal hover:text-safetyAmber underline"
+                    >
+                        Download High-Res PNG
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Customer Intake & Text Builder -->
-    <section id="intake" class="py-14 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+    <section id="intake" class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div class="space-y-1.5">
-                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
                     Quick Text Intake Helper
                 </h2>
                 <p class="text-concreteGray text-sm sm:text-base">
-                    Fill out your repair details below to format a ready-to-send text for <strong class="text-steelSlate">641-220-0062</strong>.
+                    Build a ready-to-send appointment request for <strong class="text-flyerGold">641-220-0062</strong> (Mon–Fri, 4:00 PM – 10:00 PM).
                 </p>
             </div>
-            <button id="loadSampleRequestBtn" type="button" class="text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-steelSlate px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
-                Load Sample Customer Request
+            <button id="loadSampleRequestBtn" type="button" class="text-xs sm:text-sm font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
+                Load Sample Request
             </button>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-steelPanel rounded-2xl border border-brushedSteel shadow-lg p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Form Inputs -->
             <div class="space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="custNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Name</label>
-                        <input id="custNameInput" type="text" placeholder="e.g., Mike" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                        <label for="custNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Your Name</label>
+                        <input id="custNameInput" type="text" placeholder="e.g., Mike" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                     <div>
-                        <label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Vehicle or Equipment</label>
-                        <input id="custVehicleInput" type="text" placeholder="e.g., 2012 Chevy Silverado 1500" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                        <label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Vehicle or Equipment</label>
+                        <input id="custVehicleInput" type="text" placeholder="e.g., 2012 Chevy Silverado 1500" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                 </div>
 
                 <div>
-                    <label for="custJobSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Repair / Service Needed</label>
-                    <select id="custJobSelect" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-safetyAmber">
+                    <label for="custJobSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Repair / Service Needed</label>
+                    <select id="custJobSelect" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         <option value="Front brake pads & rotors">Front brake pads &amp; rotors</option>
                         <option value="Rear brake pads & rotors">Rear brake pads &amp; rotors</option>
                         <option value="Alternator / starter / battery replacement">Alternator / starter / battery replacement</option>
@@ -276,87 +485,89 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="custPartsStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Parts Status</label>
-                        <select id="custPartsStatusSelect" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-safetyAmber">
+                        <label for="custPartsStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Parts Status</label>
+                        <select id="custPartsStatusSelect" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                             <option value="Yes — Have customer-supplied parts on hand">Yes — Have parts on hand</option>
                             <option value="Need fitment check before ordering parts">Need fitment check before ordering</option>
                             <option value="Not sure what parts are needed yet">Not sure what parts are needed</option>
                         </select>
                     </div>
                     <div>
-                        <label for="custWindowInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Preferred Days / Times</label>
-                        <input id="custWindowInput" type="text" placeholder="e.g., Weekdays after 4 PM or Saturday" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                        <label for="custWindowSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Preferred Appointment Slot</label>
+                        <select id="custWindowSelect" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                            <!-- Populated dynamically from Hours of Operation -->
+                        </select>
                     </div>
                 </div>
 
                 <div>
-                    <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Notes / Symptoms / Parts Info</label>
-                    <input id="custPartsNoteInput" type="text" placeholder="e.g., Have pads & rotors in box; front right squealing" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                    <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Notes / Symptoms / Parts Info</label>
+                    <input id="custPartsNoteInput" type="text" placeholder="e.g., Have pads & rotors in box; front right squealing" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                 </div>
                 <p class="text-[11px] text-concreteGray leading-relaxed">
-                    Note: Cash upon pickup only. Vehicles or equipment not picked up within 24 hours of completion are subject to a $50/day storage fee. Customer-supplied parts carry manufacturer/seller warranties only—we aren't responsible for part defects or failures.
+                    1-Bay Shop • By Appointment Only (Mon–Fri 4 PM–10 PM). Cash upon pickup only; $50/day storage fee after 24 hrs. Customer-supplied parts carry manufacturer/seller warranties only.
                 </p>
             </div>
 
             <!-- Live Formatted Text Preview -->
-            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+            <div class="bg-gunmetal rounded-xl border border-brushedSteel p-4 sm:p-5 flex flex-col justify-between space-y-4">
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <label for="customerSmsPreview" class="text-xs font-bold uppercase tracking-wider text-steelSlate">Formatted Text for 641-220-0062</label>
+                        <label for="customerSmsPreview" class="text-xs font-bold uppercase tracking-wider text-flyerGold">Formatted Text for 641-220-0062</label>
                         <span class="text-[11px] font-medium text-concreteGray">Live Preview</span>
                     </div>
-                    <textarea id="customerSmsPreview" rows="6" readonly class="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs sm:text-sm text-steelSlate font-mono leading-relaxed focus:outline-none"></textarea>
+                    <textarea id="customerSmsPreview" rows="6" readonly class="w-full rounded-lg border border-slate-700 bg-steelPanel p-3 text-xs sm:text-sm text-white font-mono leading-relaxed focus:outline-none"></textarea>
                 </div>
 
                 <div class="space-y-2.5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <a id="openSmsLinkBtn" href="sms:6412200062" class="inline-flex items-center justify-center gap-1.5 bg-safetyAmber hover:bg-amber-600 text-white font-bold text-sm px-4 py-3 rounded-xl shadow transition-colors text-center">
+                        <a id="openSmsLinkBtn" href="sms:6412200062" class="inline-flex items-center justify-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-4 py-3 rounded-xl shadow transition-colors text-center">
                             Open in Messages App
                         </a>
-                        <button id="copyCustomerSmsBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-steelSlate hover:bg-slate-800 text-white font-semibold text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                        <button id="copyCustomerSmsBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-brushedSteel hover:bg-slate-600 text-white font-semibold text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
                             Copy Text Message
                         </button>
                     </div>
-                    <button id="sendToQueueBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-steelSlate border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
-                        Also Log into Admin Quote Queue (Demo / Shop Use)
+                    <button id="sendToQueueBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Log into Admin 1-Bay Quote Queue (Shop Use)
                     </button>
-                    <p id="intakeFeedbackMsg" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></p>
+                    <p id="intakeFeedbackMsg" class="hidden text-xs font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-700 rounded-lg px-3 py-2"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Admin Quote & Scheduling Workspace (Passcode Protected: 6412) -->
-    <section id="adminSection" class="hidden bg-slate-900 text-shopChalk py-12 sm:py-16 border-t-4 border-safetyAmber">
+    <!-- Admin Quote & 1-Bay Scheduling Workspace (Passcode Protected: 0189) -->
+    <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-12 sm:py-16 border-t-4 border-flyerGold">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Shop Owner Workspace</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Shop Owner Workspace</span>
                     <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                        Quote Calculator &amp; Bay Scheduler
+                        1-Bay Quote Calculator &amp; Availability Scheduler
                     </h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="adminQuickLockBtn" type="button" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+                    <button id="adminQuickLockBtn" type="button" class="hidden bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
                         Lock Workspace
                     </button>
-                    <button id="closeAdminSectionBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+                    <button id="closeAdminSectionBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
                         Hide Admin
                     </button>
                 </div>
             </div>
 
-            <div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5">
+            <div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5">
                 Admin panel opened. Enter shop passcode to unlock.
             </div>
 
             <!-- Passcode Gate -->
-            <div id="adminPasscodeGate" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 max-w-md space-y-4">
+            <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Enter your shop passcode to access labor estimation, bay availability toggle, and SMS reply templates.</p>
+                <p class="text-xs text-slate-300">Enter your shop passcode to manage 1-bay availability, hours of operation, labor quotes, and SMS replies.</p>
                 <div class="flex gap-2">
-                    <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-safetyAmber">
-                    <button id="unlockAdminBtn" type="button" class="bg-safetyAmber hover:bg-amber-600 text-white font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
+                    <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
+                    <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
                         Unlock
                     </button>
                 </div>
@@ -365,33 +576,106 @@
 
             <!-- Unlocked Admin Workspace -->
             <div id="adminWorkspaceBody" class="hidden space-y-6">
-                <!-- Bay Availability Control -->
-                <div class="bg-white text-steelSlate rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-concreteGray">Public Website Status Banner</span>
-                        <p id="adminBayStatusText" class="text-sm font-bold text-emerald-700 mt-0.5">Open Bay Time Available</p>
+
+                <!-- 1-Bay Status & Hours of Operation Settings (Saved in Browser) -->
+                <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1-Bay Status (Saved on This Device)</span>
+                            <p id="adminBayStatusText" class="text-base font-bold text-amber-700 mt-0.5">By Appointment Only (1 Bay)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="setBayApptBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                By Appointment
+                            </button>
+                            <button id="setBayOpenBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                Open Bay Tonight
+                            </button>
+                            <button id="setBayBookedBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                Bay Full / Booked
+                            </button>
+                        </div>
                     </div>
-                    <button id="toggleBayStatusBtn" type="button" class="bg-steelSlate hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
-                        Toggle Open / Booked Status
-                    </button>
+
+                    <!-- Hours of Operation & Availability Calendar Generator -->
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Shop Hours &amp; Availability Calendar</span>
+                                <h3 class="font-heading text-lg font-bold uppercase text-gunmetal">Active Days &amp; Hours (Auto-Populates Slots Below)</h3>
+                            </div>
+                            <button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
+                                Save Hours &amp; Refresh Slots
+                            </button>
+                        </div>
+
+                        <!-- Days of Week Checkboxes -->
+                        <div class="flex flex-wrap gap-2 text-xs font-bold">
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
+                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens At</label>
+                                <input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes At</label>
+                                <input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                            <div class="col-span-2">
+                                <label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Public Hours Display Label</label>
+                                <input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                        </div>
+
+                        <!-- Upcoming 1-Bay Availability Calendar Chips -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase text-slate-700">Next Available 1-Bay Calendar Slots (Tap to Assign to Selected Job)</span>
+                                <span class="text-[11px] text-slate-500">Pulls from active days &amp; hours</span>
+                            </div>
+                            <div id="availabilityCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <!-- Left: Queue List -->
-                    <div class="lg:col-span-4 bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3">
+                    <div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="font-heading text-base font-bold uppercase text-white">Incoming Requests</h3>
-                            <span id="queueCountLabel" class="text-xs font-bold bg-safetyAmber text-white px-2 py-0.5 rounded-full">2</span>
+                            <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2 py-0.5 rounded-full">2</span>
                         </div>
                         <div id="quoteQueueList" class="space-y-2.5"></div>
                     </div>
 
                     <!-- Right: Calculator & SMS Builder -->
-                    <div class="lg:col-span-8 bg-white text-steelSlate rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
                         <div class="border-b border-slate-200 pb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Selected Job</span>
-                            <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-steelSlate">Mike — 2012 Chevy Silverado 1500</h3>
-                            <p id="activeJobSub" class="text-xs text-concreteGray mt-0.5"></p>
+                            <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Selected 1-Bay Job</span>
+                            <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">Mike — 2012 Chevy Silverado 1500</h3>
+                            <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5"></p>
                         </div>
 
                         <!-- Labor Inputs -->
@@ -424,8 +708,8 @@
                                 <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                             </div>
                             <div>
-                                <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Proposed Slot</label>
-                                <input id="appointmentSlotInput" type="text" placeholder="Thursday 5:00 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Assigned 1-Bay Slot</label>
+                                <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
                             </div>
                             <div>
                                 <label for="bookingLinkInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Link</label>
@@ -441,14 +725,14 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Venmo / Zelle / Cash App Tag</label>
-                                <input id="paymentHandleInput" type="text" placeholder="e.g., @YourHandle or leave blank" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Tag / Note</label>
+                                <input id="paymentHandleInput" type="text" placeholder="Leave blank for cash only" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                             </div>
                         </div>
 
                         <!-- Hidden Multiplier Settings -->
                         <details class="text-xs text-slate-600 bg-slate-50 rounded-lg p-3 border border-slate-200">
-                            <summary class="font-semibold cursor-pointer text-steelSlate">Difficulty Multipliers (1.00 / 1.25 / 1.50)</summary>
+                            <summary class="font-semibold cursor-pointer text-gunmetal">Difficulty Multipliers (1.00 / 1.25 / 1.50)</summary>
                             <div class="grid grid-cols-3 gap-3 mt-2.5">
                                 <div>
                                     <label for="easyMultInput" class="block text-[11px] font-bold">Easy</label>
@@ -466,13 +750,13 @@
                         </details>
 
                         <!-- Calculated Labor Total Box -->
-                        <div class="bg-steelSlate text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="bg-gunmetal text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                             <div class="space-y-0.5">
-                                <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Estimated Labor Total</span>
+                                <span class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Estimated Labor Total</span>
                                 <p id="laborBreakdownFormula" class="text-xs text-slate-300"></p>
                                 <p id="laborSlotSummary" class="text-xs text-slate-400"></p>
                             </div>
-                            <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-amber-400">
+                            <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-flyerGold">
                                 $97.50
                             </div>
                         </div>
@@ -481,22 +765,22 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <label for="estimateReplyText" class="text-xs font-bold uppercase text-steelSlate">1. Estimate &amp; Availability SMS</label>
+                                    <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Estimate &amp; 1-Bay Slot SMS</label>
                                     <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                 </div>
                                 <textarea id="estimateReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                <button id="copyEstimateReplyBtn" type="button" class="w-full bg-safetyAmber hover:bg-amber-600 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                                <button id="copyEstimateReplyBtn" type="button" class="w-full bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 rounded-lg cursor-pointer">
                                     Copy Estimate Reply
                                 </button>
                             </div>
 
                             <div class="space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <label for="scheduleReplyText" class="text-xs font-bold uppercase text-steelSlate">2. Schedule Confirmation SMS</label>
+                                    <label for="scheduleReplyText" class="text-xs font-bold uppercase text-gunmetal">2. Appointment Confirmation SMS</label>
                                     <span id="copiedScheduleBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                 </div>
                                 <textarea id="scheduleReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                <button id="copyScheduleReplyBtn" type="button" class="w-full bg-steelSlate hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                                <button id="copyScheduleReplyBtn" type="button" class="w-full bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
                                     Copy Confirmation Reply
                                 </button>
                             </div>
@@ -507,14 +791,14 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-steelSlate text-slate-400 border-t border-slate-800 py-8 text-xs">
+    <!-- Footer Matching Business Card Bottom -->
+    <footer class="bg-gunmetal text-slate-300 border-t-2 border-brushedSteel py-8 text-xs">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <p class="text-slate-200 font-semibold">Thompson's Repair Clinic • Charles City, IA</p>
-                <p class="mt-0.5">Text or Call: <a href="tel:6412200062" class="text-amber-400 hover:underline">641-220-0062</a> • Customer-Supplied Parts Welcome</p>
+            <div class="space-y-1">
+                <p class="text-white font-heading text-base uppercase tracking-wide">Thompson's Repair Clinic • Tim Thompson</p>
+                <p>Text Only: <a href="sms:6412200062" class="text-flyerGold font-bold hover:underline">641-220-0062</a> • Serving Charles City Area • By Appointment Only (Mon–Fri 4 PM–10 PM)</p>
             </div>
-            <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-amber-400 underline cursor-pointer">
+            <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-flyerGold underline cursor-pointer">
                 Shop Admin
             </button>
         </div>
@@ -523,6 +807,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
+            const STORAGE_KEY = 'trc_shop_settings_v8';
 
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -551,11 +836,85 @@
                     if (ok && typeof onSuccess === 'function') onSuccess();
                 } catch (err) {
                     document.body.removeChild(ta);
-                    console.error('Copy error:', err);
                 }
             }
 
+            function formatTime12(time24) {
+                if (!time24 || !time24.includes(':')) return time24 || '';
+                const [hStr, mStr] = time24.split(':');
+                let h = parseInt(hStr, 10);
+                const ampm = h >= 12 ? 'PM' : 'AM';
+                h = h % 12;
+                if (h === 0) h = 12;
+                return `${h}:${mStr} ${ampm}`;
+            }
+
+            function loadSavedSettings() {
+                const defaults = {
+                    bayMode: 'appointment', // 'appointment' | 'open' | 'booked'
+                    activeDays: [1, 2, 3, 4, 5], // Mon-Fri
+                    openTime: '16:00',
+                    closeTime: '22:00',
+                    hoursLabel: 'Mon – Fri: 4:00 PM – 10:00 PM'
+                };
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return defaults;
+                    const parsed = JSON.parse(raw);
+                    return {
+                        bayMode: ['appointment', 'open', 'booked'].includes(parsed.bayMode) ? parsed.bayMode : defaults.bayMode,
+                        activeDays: Array.isArray(parsed.activeDays) && parsed.activeDays.length ? parsed.activeDays : defaults.activeDays,
+                        openTime: parsed.openTime || defaults.openTime,
+                        closeTime: parsed.closeTime || defaults.closeTime,
+                        hoursLabel: parsed.hoursLabel || defaults.hoursLabel
+                    };
+                } catch (e) {
+                    return defaults;
+                }
+            }
+
+            function persistSettings(settings) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+                } catch (e) {
+                    // Ignore storage quota errors
+                }
+            }
+
+            function generateUpcomingSlots(settings, count) {
+                const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const open12 = formatTime12(settings.openTime);
+                const close12 = formatTime12(settings.closeTime);
+
+                // Compute a mid-shift slot too
+                const [oh] = settings.openTime.split(':').map(Number);
+                const [ch] = settings.closeTime.split(':').map(Number);
+                const midHour = Math.floor((oh + ch) / 2);
+                const midTime24 = `${String(midHour).padStart(2, '0')}:00`;
+                const mid12 = formatTime12(midTime24);
+
+                const slots = [];
+                const now = new Date();
+                for (let offset = 0; offset < 21 && slots.length < count; offset++) {
+                    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+                    const dow = d.getDay();
+                    if (settings.activeDays.includes(dow)) {
+                        const dateLabel = `${dayNames[dow]}, ${monthNames[d.getMonth()]} ${d.getDate()}`;
+                        slots.push({
+                            dateLabel,
+                            windowLabel: `${open12} – ${close12}`,
+                            earlySlot: `${dateLabel} • ${open12}`,
+                            midSlot: `${dateLabel} • ${mid12}`
+                        });
+                    }
+                }
+                return slots;
+            }
+
             function initApp() {
+                const settings = loadSavedSettings();
+
                 const queueItems = [
                     {
                         id: 'sample-1',
@@ -564,12 +923,12 @@
                         job: 'Front brake pads & rotors',
                         partsStatus: 'Yes — Have customer-supplied parts on hand',
                         partsNote: 'New front pads & rotors in box',
-                        preferredWindow: 'Thursday after 4 PM',
+                        preferredWindow: 'Next available Mon–Fri evening (4 PM – 10 PM)',
                         manualHours: 1.5,
                         difficulty: 'moderate',
                         extraHours: 0.0,
                         flatAdjustment: 0,
-                        slot: 'Thursday, 5:00 PM',
+                        slot: '',
                         bookingLink: ''
                     },
                     {
@@ -579,26 +938,25 @@
                         job: 'Alternator / starter / battery replacement',
                         partsStatus: 'Yes — Have customer-supplied parts on hand',
                         partsNote: 'Remanufactured alternator on hand',
-                        preferredWindow: 'Saturday morning',
+                        preferredWindow: 'Weekday evening after 5:00 PM',
                         manualHours: 1.5,
                         difficulty: 'easy',
                         extraHours: 0.0,
                         flatAdjustment: 0,
-                        slot: 'Saturday, 9:30 AM',
+                        slot: '',
                         bookingLink: ''
                     }
                 ];
 
                 let activeQueueId = queueItems[0].id;
                 let isAdminUnlocked = false;
-                let isBayOpen = true;
 
                 // Customer Intake Elements
                 const loadSampleRequestBtn = document.getElementById('loadSampleRequestBtn');
                 const custNameInput = document.getElementById('custNameInput');
                 const custVehicleInput = document.getElementById('custVehicleInput');
                 const custJobSelect = document.getElementById('custJobSelect');
-                const custWindowInput = document.getElementById('custWindowInput');
+                const custWindowSelect = document.getElementById('custWindowSelect');
                 const custPartsStatusSelect = document.getElementById('custPartsStatusSelect');
                 const custPartsNoteInput = document.getElementById('custPartsNoteInput');
                 const customerSmsPreview = document.getElementById('customerSmsPreview');
@@ -621,12 +979,24 @@
                 const unlockAdminBtn = document.getElementById('unlockAdminBtn');
                 const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
 
-                const toggleBayStatusBtn = document.getElementById('toggleBayStatusBtn');
+                const setBayApptBtn = document.getElementById('setBayApptBtn');
+                const setBayOpenBtn = document.getElementById('setBayOpenBtn');
+                const setBayBookedBtn = document.getElementById('setBayBookedBtn');
                 const adminBayStatusText = document.getElementById('adminBayStatusText');
                 const publicBayCard = document.getElementById('publicBayCard');
                 const publicBayIndicator = document.getElementById('publicBayIndicator');
                 const publicBayTitle = document.getElementById('publicBayTitle');
                 const publicBayDesc = document.getElementById('publicBayDesc');
+                const publicHoursPill = document.getElementById('publicHoursPill');
+                const publicHoursInline = document.getElementById('publicHoursInline');
+                const publicHoursCardList = document.getElementById('publicHoursCardList');
+
+                const dayCheckboxes = document.querySelectorAll('.shop-day-cb');
+                const shopOpenTimeInput = document.getElementById('shopOpenTimeInput');
+                const shopCloseTimeInput = document.getElementById('shopCloseTimeInput');
+                const shopHoursLabelInput = document.getElementById('shopHoursLabelInput');
+                const saveHoursBtn = document.getElementById('saveHoursBtn');
+                const availabilityCalendarGrid = document.getElementById('availabilityCalendarGrid');
 
                 const queueCountLabel = document.getElementById('queueCountLabel');
                 const quoteQueueList = document.getElementById('quoteQueueList');
@@ -663,20 +1033,110 @@
                     intakeFeedbackMsg.classList.remove('hidden');
                 }
 
+                function populateCustomerAndAdminSlots() {
+                    const upcoming = generateUpcomingSlots(settings, 6);
+                    if (upcoming.length > 0) {
+                        if (!queueItems[0].slot) queueItems[0].slot = upcoming[0].earlySlot;
+                        if (!queueItems[1].slot) queueItems[1].slot = upcoming[Math.min(1, upcoming.length - 1)].midSlot;
+                    }
+
+                    // Populate Customer Preferred Slot dropdown
+                    if (custWindowSelect) {
+                        const prevVal = custWindowSelect.value;
+                        custWindowSelect.innerHTML = '';
+                        upcoming.forEach((s) => {
+                            const opt1 = document.createElement('option');
+                            opt1.value = `${s.earlySlot} (Drop-off)`;
+                            opt1.textContent = `${s.earlySlot} (Window: ${s.windowLabel})`;
+                            custWindowSelect.appendChild(opt1);
+
+                            const opt2 = document.createElement('option');
+                            opt2.value = `${s.midSlot} (Evening slot)`;
+                            opt2.textContent = `${s.midSlot}`;
+                            custWindowSelect.appendChild(opt2);
+                        });
+                        const flexOpt = document.createElement('option');
+                        flexOpt.value = `Any open slot (${settings.hoursLabel})`;
+                        flexOpt.textContent = `Flexible — ${settings.hoursLabel}`;
+                        custWindowSelect.appendChild(flexOpt);
+
+                        if (prevVal && Array.from(custWindowSelect.options).some((o) => o.value === prevVal)) {
+                            custWindowSelect.value = prevVal;
+                        }
+                    }
+
+                    // Populate Admin Availability Calendar Grid
+                    if (availabilityCalendarGrid) {
+                        availabilityCalendarGrid.innerHTML = '';
+                        upcoming.forEach((s) => {
+                            const card = document.createElement('div');
+                            card.className = 'bg-white border border-slate-300 rounded-lg p-2.5 flex flex-col justify-between gap-1.5';
+                            card.innerHTML =
+                                `<div class="text-xs font-bold text-gunmetal">${s.dateLabel}</div>` +
+                                `<div class="text-[11px] text-slate-500">${s.windowLabel} • 1 Bay</div>` +
+                                `<div class="flex gap-1.5 pt-1">` +
+                                `<button type="button" data-slot="${s.earlySlot}" class="assign-slot-btn flex-1 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${formatTime12(settings.openTime)}</button>` +
+                                `<button type="button" data-slot="${s.midSlot}" class="assign-slot-btn flex-1 bg-gunmetal hover:bg-slate-800 text-white font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${s.midSlot.split('• ')[1]}</button>` +
+                                `</div>`;
+                            availabilityCalendarGrid.appendChild(card);
+                        });
+
+                        availabilityCalendarGrid.querySelectorAll('.assign-slot-btn').forEach((btn) => {
+                            btn.addEventListener('click', () => {
+                                const chosen = btn.getAttribute('data-slot');
+                                if (appointmentSlotInput && chosen) {
+                                    appointmentSlotInput.value = chosen;
+                                    recalculateQuoteAndReplies();
+                                    setAdminBanner(`Assigned 1-bay slot "${chosen}" to active job & updated SMS replies.`, 'success');
+                                }
+                            });
+                        });
+                    }
+                }
+
+                function syncHoursUI() {
+                    dayCheckboxes.forEach((cb) => {
+                        cb.checked = settings.activeDays.includes(parseInt(cb.value, 10));
+                    });
+                    if (shopOpenTimeInput) shopOpenTimeInput.value = settings.openTime;
+                    if (shopCloseTimeInput) shopCloseTimeInput.value = settings.closeTime;
+                    if (shopHoursLabelInput) shopHoursLabelInput.value = settings.hoursLabel;
+
+                    if (publicHoursPill) publicHoursPill.textContent = settings.hoursLabel;
+                    if (publicHoursInline) publicHoursInline.textContent = settings.hoursLabel;
+
+                    const allDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                    const closedDays = allDays.filter((_, idx) => !settings.activeDays.includes(idx));
+                    const closedText = closedDays.length ? `${closedDays.join(', ')}: Closed / By Special Request` : 'Open 7 Days by Appointment';
+
+                    if (publicHoursCardList) {
+                        publicHoursCardList.innerHTML =
+                            `<p><strong class="text-flyerGold">Active Bay Hours:</strong> ${settings.hoursLabel}</p>` +
+                            `<p><strong class="text-slate-400">Off Hours:</strong> ${closedText}</p>`;
+                    }
+
+                    populateCustomerAndAdminSlots();
+                    refreshCustomerPreview();
+                }
+
                 function buildCustomerText() {
                     const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
                     const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
                     const job = (custJobSelect && custJobSelect.value) || '[Job Needed]';
                     const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
                     const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
-                    const windowPref = (custWindowInput && custWindowInput.value.trim()) || '[Preferred Day / Time]';
+                    const windowPref = (custWindowSelect && custWindowSelect.value) || settings.hoursLabel;
 
                     return (
-                        `Hi Tim, ${name} here near Charles City.\n` +
-                        `Vehicle/Equipment: ${vehicle}\n` +
-                        `Job Needed: ${job}\n` +
-                        `Parts: ${partsStatus} (${partsNote})\n` +
-                        `Preferred Time: ${windowPref}`
+                        `Hi Tim, ${name} here near Charles City.
+` +
+                        `Vehicle/Equipment: ${vehicle}
+` +
+                        `Job Needed: ${job}
+` +
+                        `Parts: ${partsStatus} (${partsNote})
+` +
+                        `Requested Appointment: ${windowPref}`
                     );
                 }
 
@@ -692,7 +1152,7 @@
                     custNameInput,
                     custVehicleInput,
                     custJobSelect,
-                    custWindowInput,
+                    custWindowSelect,
                     custPartsStatusSelect,
                     custPartsNoteInput
                 ].forEach((el) => {
@@ -701,7 +1161,6 @@
                         el.addEventListener('change', refreshCustomerPreview);
                     }
                 });
-                refreshCustomerPreview();
 
                 if (loadSampleRequestBtn) {
                     loadSampleRequestBtn.addEventListener('click', () => {
@@ -710,9 +1169,8 @@
                         if (custJobSelect) custJobSelect.value = 'Front brake pads & rotors';
                         if (custPartsStatusSelect) custPartsStatusSelect.value = 'Yes — Have customer-supplied parts on hand';
                         if (custPartsNoteInput) custPartsNoteInput.value = 'New front pads & rotors in box; driver side grinding';
-                        if (custWindowInput) custWindowInput.value = 'Thursday morning or after 4 PM';
                         refreshCustomerPreview();
-                        showIntakeFeedback('Loaded sample request: 2012 Chevy Silverado 1500 front brake pads & rotors with customer-supplied parts.');
+                        showIntakeFeedback('Loaded sample request: 2012 Chevy Silverado 1500 front brake pads & rotors.');
                     });
                 }
 
@@ -728,11 +1186,11 @@
                     if (!adminStatusBanner) return;
                     adminStatusBanner.textContent = msg;
                     if (tone === 'success') {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5';
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-200 bg-emerald-950/80 border border-emerald-700 rounded-xl px-4 py-2.5';
                     } else if (tone === 'error') {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5';
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-200 bg-red-950/80 border border-red-700 rounded-xl px-4 py-2.5';
                     } else {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5';
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5';
                     }
                 }
 
@@ -787,7 +1245,7 @@
                     const partsDisclaimerLine = 'Note: Not responsible for customer-supplied part defects/failures (part warranty is with manufacturer/seller).';
 
                     if (laborSlotSummary) {
-                        laborSlotSummary.textContent = `Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''} • ${payNote} • $50/day after 24 hrs`;
+                        laborSlotSummary.textContent = `1-Bay Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''} • ${payNote}`;
                     }
 
                     if (calculatedLaborTotal) {
@@ -799,23 +1257,32 @@
                     const jobDesc = (active && active.job) || 'the repair';
                     const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
 
-                    const availLine = isBayOpen
-                        ? `Bay time is open — looking at ${slotVal}.`
-                        : `Spots are currently tight — checking openings around ${slotVal}.`;
-                    const bookingLine = linkVal ? `\nBooking/calendar link: ${linkVal}` : '';
+                    let availLine = `I have 1 bay by appointment (${settings.hoursLabel}) — looking at ${slotVal}.`;
+                    if (settings.bayMode === 'open') {
+                        availLine = `Bay time is open — looking at ${slotVal} (${settings.hoursLabel}).`;
+                    } else if (settings.bayMode === 'booked') {
+                        availLine = `My 1 bay is currently booked — next opening I can hold is ${slotVal}.`;
+                    }
+                    const bookingLine = linkVal ? `
+Booking/calendar link: ${linkVal}` : '';
 
                     if (estimateReplyText) {
                         estimateReplyText.value =
-                            `Hi ${custName}, Tim at Thompson's Repair Clinic in Charles City.\n` +
-                            `For ${vehicleDesc} (${jobDesc}; ${partsDesc}), estimated labor is $${totalStr} (${effectiveHrs.toFixed(1)} hrs, ${diffInfo.label}).\n` +
-                            `${availLine} ${payLine} ${storageLine}${bookingLine}\n` +
+                            `Hi ${custName}, Tim at Thompson's Repair Clinic in Charles City.
+` +
+                            `For ${vehicleDesc} (${jobDesc}; ${partsDesc}), estimated labor is $${totalStr} (${effectiveHrs.toFixed(1)} hrs, ${diffInfo.label}).
+` +
+                            `${availLine} ${payLine} ${storageLine}${bookingLine}
+` +
                             `${partsDisclaimerLine} Text 641-220-0062 to confirm!`;
                     }
 
                     if (scheduleReplyText) {
                         scheduleReplyText.value =
-                            `Hi ${custName}, this is Tim at Thompson's Repair Clinic. You're down for ${slotVal} on ${vehicleDesc} (${jobDesc}) — estimated labor $${totalStr}.\n` +
-                            `${payLine} ${storageLine} ${partsDisclaimerLine}${bookingLine}\n` +
+                            `Hi ${custName}, this is Tim at Thompson's Repair Clinic. You're booked in my bay for ${slotVal} on ${vehicleDesc} (${jobDesc}) — estimated labor $${totalStr}.
+` +
+                            `${payLine} ${storageLine} ${partsDisclaimerLine}${bookingLine}
+` +
                             `Text 641-220-0062 if anything comes up!`;
                     }
                 }
@@ -853,20 +1320,20 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSelected
-                            ? 'w-full text-left p-3.5 rounded-xl bg-steelSlate text-shopChalk border-2 border-safetyAmber shadow transition-colors cursor-pointer space-y-1'
-                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-steelSlate border border-slate-200 transition-colors cursor-pointer space-y-1';
+                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold shadow transition-colors cursor-pointer space-y-1'
+                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1';
 
                         btn.innerHTML =
                             `<div class="flex items-center justify-between gap-2">` +
-                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-amber-400' : 'text-steelSlate'}">${item.customerName} • ${item.vehicle}</span>` +
+                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">${item.customerName} • ${item.vehicle}</span>` +
                             `</div>` +
                             `<p class="text-xs font-medium ${isSelected ? 'text-white' : 'text-slate-700'}">${item.job}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-concreteGray'} truncate">${item.partsStatus}</p>` +
+                            `<p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-slate-500'} truncate">${item.partsStatus}</p>` +
                             `<p class="text-[11px] ${isSelected ? 'text-amber-200' : 'text-slate-500'}">Prefers: ${item.preferredWindow}</p>`;
 
                         btn.addEventListener('click', () => {
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded ${item.customerName}'s ${item.vehicle} request into quote & schedule builder.`, 'success');
+                            setAdminBanner(`Loaded ${item.customerName}'s ${item.vehicle} request into quote & 1-bay scheduler.`, 'success');
                         });
 
                         quoteQueueList.appendChild(btn);
@@ -876,6 +1343,7 @@
                 if (sendToQueueBtn) {
                     sendToQueueBtn.addEventListener('click', () => {
                         const newId = 'req-' + Date.now();
+                        const chosenSlot = (custWindowSelect && custWindowSelect.value) || settings.hoursLabel;
                         const newEntry = {
                             id: newId,
                             customerName: (custNameInput && custNameInput.value.trim()) || 'Neighbor',
@@ -883,12 +1351,12 @@
                             job: (custJobSelect && custJobSelect.value) || 'Repair request',
                             partsStatus: (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts',
                             partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
-                            preferredWindow: (custWindowInput && custWindowInput.value.trim()) || 'Flexible / text to coordinate',
+                            preferredWindow: chosenSlot,
                             manualHours: 1.5,
                             difficulty: 'easy',
                             extraHours: 0.0,
                             flatAdjustment: 0,
-                            slot: (custWindowInput && custWindowInput.value.trim()) || 'To be confirmed',
+                            slot: chosenSlot.replace(' (Drop-off)', '').replace(' (Evening slot)', ''),
                             bookingLink: bookingLinkInput ? bookingLinkInput.value.trim() : ''
                         };
 
@@ -896,7 +1364,7 @@
                         activeQueueId = newId;
                         renderQuoteQueue();
                         loadItemIntoEditor(newId);
-                        showIntakeFeedback(`✓ Sent ${newEntry.customerName}'s ${newEntry.vehicle} request to the Admin Quote Queue.`);
+                        showIntakeFeedback(`✓ Logged ${newEntry.customerName}'s ${newEntry.vehicle} request into the Admin 1-Bay Quote Queue.`);
                     });
                 }
 
@@ -913,7 +1381,7 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Admin workspace unlocked. Select a queued request, set manual hours/difficulty, and copy SMS replies.', 'success');
+                        setAdminBanner('Admin workspace unlocked. Bay status and hours are saved automatically on this device.', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                     } else {
@@ -951,7 +1419,7 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Unlocked Admin Quote & Scheduling Workspace.', 'success');
+                        setAdminBanner('Unlocked Admin Quote & 1-Bay Scheduling Workspace.', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                     } else {
@@ -989,52 +1457,98 @@
                 }
 
                 function syncBayDisplay() {
-                    if (isBayOpen) {
+                    if (settings.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Open Bay Time Available';
-                            adminBayStatusText.className = 'text-sm font-bold text-emerald-700 mt-0.5';
+                            adminBayStatusText.textContent = 'Open Bay Tonight (Saved)';
+                            adminBayStatusText.className = 'text-base font-bold text-emerald-700 mt-0.5';
                         }
                         if (publicBayCard) {
-                            publicBayCard.className = 'bg-slate-900/90 border border-emerald-500/40 rounded-xl p-4 flex items-start gap-3.5';
+                            publicBayCard.className = 'bg-steelPanel border-2 border-emerald-500/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
                         }
                         if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse';
+                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 shrink-0 animate-pulse';
                         }
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = 'Open Bay Time Available';
+                            publicBayTitle.textContent = '1-Bay Opening Available • By Appointment';
+                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = 'Taking on repairs big and small as time opens up around Charles City. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment, customer-supplied parts, and preferred days.';
+                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${settings.hoursLabel}</span>. Text <strong class="text-flyerGold">641-220-0062</strong> with your vehicle or small engine and parts details to claim it.`;
+                        }
+                    } else if (settings.bayMode === 'booked') {
+                        if (adminBayStatusText) {
+                            adminBayStatusText.textContent = 'Bay Full / Booked (Saved)';
+                            adminBayStatusText.className = 'text-base font-bold text-red-700 mt-0.5';
+                        }
+                        if (publicBayCard) {
+                            publicBayCard.className = 'bg-steelPanel border-2 border-red-500/60 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
+                        }
+                        if (publicBayIndicator) {
+                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-red-400 shrink-0';
+                        }
+                        if (publicBayTitle) {
+                            publicBayTitle.textContent = '1 Bay Currently Booked • Text for Next Opening';
+                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-red-400';
+                        }
+                        if (publicBayDesc) {
+                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${settings.hoursLabel}</span> by appointment—text <strong class="text-flyerGold">641-220-0062</strong> to get on the upcoming schedule.`;
                         }
                     } else {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Currently Booked (Text 641-220-0062 for Openings)';
-                            adminBayStatusText.className = 'text-sm font-bold text-amber-700 mt-0.5';
+                            adminBayStatusText.textContent = 'By Appointment Only — 1 Bay (Saved)';
+                            adminBayStatusText.className = 'text-base font-bold text-amber-700 mt-0.5';
                         }
                         if (publicBayCard) {
-                            publicBayCard.className = 'bg-slate-900/90 border border-amber-500/50 rounded-xl p-4 flex items-start gap-3.5';
+                            publicBayCard.className = 'bg-steelPanel border-2 border-flyerGold/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
                         }
                         if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-amber-400 shrink-0';
+                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-flyerGold shrink-0';
                         }
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = 'Currently Booked — Text for Openings';
+                            publicBayTitle.textContent = 'By Appointment Only • 1-Bay Home Shop';
+                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = 'Garage spots are currently full. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment and parts details to check upcoming openings.';
+                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span class="text-flyerGold font-semibold">${settings.hoursLabel}</span>). Text <strong class="text-flyerGold">641-220-0062</strong> with your vehicle or small engine, parts on hand, and preferred evening to lock in a bay slot.`;
                         }
                     }
                     recalculateQuoteAndReplies();
                 }
 
-                if (toggleBayStatusBtn) {
-                    toggleBayStatusBtn.addEventListener('click', () => {
-                        isBayOpen = !isBayOpen;
+                function setBayMode(mode) {
+                    settings.bayMode = mode;
+                    persistSettings(settings);
+                    syncBayDisplay();
+                    const labels = {
+                        appointment: 'By Appointment Only (1 Bay)',
+                        open: 'Open Bay Tonight',
+                        booked: 'Bay Full / Booked'
+                    };
+                    setAdminBanner(`Saved 1-Bay Status as "${labels[mode]}" on this device.`, 'success');
+                }
+
+                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => setBayMode('appointment'));
+                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => setBayMode('open'));
+                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => setBayMode('booked'));
+
+                if (saveHoursBtn) {
+                    saveHoursBtn.addEventListener('click', () => {
+                        const checkedDays = [];
+                        dayCheckboxes.forEach((cb) => {
+                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
+                        });
+                        settings.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
+                        if (shopOpenTimeInput && shopOpenTimeInput.value) settings.openTime = shopOpenTimeInput.value;
+                        if (shopCloseTimeInput && shopCloseTimeInput.value) settings.closeTime = shopCloseTimeInput.value;
+                        if (shopHoursLabelInput && shopHoursLabelInput.value.trim()) {
+                            settings.hoursLabel = shopHoursLabelInput.value.trim();
+                        } else {
+                            settings.hoursLabel = `${formatTime12(settings.openTime)} – ${formatTime12(settings.closeTime)}`;
+                        }
+                        persistSettings(settings);
+                        syncHoursUI();
                         syncBayDisplay();
-                        setAdminBanner(
-                            isBayOpen ? 'Garage Bay Status set to Open Bay Time Available.' : 'Garage Bay Status set to Currently Booked.',
-                            'success'
-                        );
+                        setAdminBanner(`Saved Shop Hours (${settings.hoursLabel}) & refreshed 1-bay availability slots.`, 'success');
                     });
                 }
 
@@ -1062,7 +1576,7 @@
                     copyEstimateReplyBtn.addEventListener('click', () => {
                         copyToClipboard(estimateReplyText.value, () => {
                             if (copiedEstimateBadge) copiedEstimateBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Estimate & Availability SMS reply to clipboard.', 'success');
+                            setAdminBanner('Copied Estimate & 1-Bay Slot SMS reply to clipboard.', 'success');
                             setTimeout(() => {
                                 if (copiedEstimateBadge) copiedEstimateBadge.classList.add('hidden');
                             }, 2200);
@@ -1074,7 +1588,7 @@
                     copyScheduleReplyBtn.addEventListener('click', () => {
                         copyToClipboard(scheduleReplyText.value, () => {
                             if (copiedScheduleBadge) copiedScheduleBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Schedule Confirmation SMS reply to clipboard.', 'success');
+                            setAdminBanner('Copied Appointment Confirmation SMS reply to clipboard.', 'success');
                             setTimeout(() => {
                                 if (copiedScheduleBadge) copiedScheduleBadge.classList.add('hidden');
                             }, 2200);
@@ -1082,6 +1596,8 @@
                     });
                 }
 
+                syncHoursUI();
+                syncBayDisplay();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
             }

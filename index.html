@@ -1,1 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thompson's Repair Clinic | Charles City, IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        steelSlate: '#1E293B',
+                        shopChalk: '#F8FAFC',
+                        safetyAmber: '#D97706',
+                        concreteGray: '#64748B',
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-shopChalk text-steelSlate font-sans antialiased selection:bg-safetyAmber selection:text-white">
 
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-steelSlate text-shopChalk border-b border-slate-700/80 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded bg-safetyAmber text-steelSlate font-heading font-bold text-lg flex items-center justify-center tracking-tight">
+                    TRC
+                </div>
+                <div>
+                    <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none">Thompson's Repair Clinic</span>
+                    <span class="text-[11px] text-slate-300 tracking-wider uppercase block">Charles City, Iowa</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-200">
+                <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+                <a href="#how-it-works" class="hover:text-amber-400 transition-colors">How It Works</a>
+                <a href="#intake" class="hover:text-amber-400 transition-colors">Text Intake</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
+                    <span>Admin</span>
+                    <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-safetyAmber text-white text-[11px] font-bold">2</span>
+                </button>
+                <a href="sms:6412200062" class="inline-flex items-center gap-1.5 bg-safetyAmber hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition-colors">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span>Text 641-220-0062</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-steelSlate text-shopChalk py-12 sm:py-16 border-b border-slate-700">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+            <div class="max-w-3xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                    Home-Garage Repair • Customer-Supplied Parts Welcome
+                </div>
+                <h1 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-tight text-white">
+                    Honest Local Repairs Big &amp; Small — Without Dealership Overhead.
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    From brakes, alternators, and tune-ups to lawn mowers, tillers, and small engines in Charles City, Iowa. Bring your own parts or message me first so we verify the right fit before you spend a dime.
+                </p>
+            </div>
+
+            <!-- Live Garage Bay Status Banner -->
+            <div id="publicBayCard" class="bg-slate-900/90 border border-emerald-500/40 rounded-xl p-4 flex items-start gap-3.5">
+                <span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse"></span>
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="publicBayTitle" class="font-heading text-sm uppercase tracking-wider text-white">Open Bay Time Available</span>
+                        <span class="text-xs text-slate-400">• Flexible evening &amp; weekend garage hours</span>
+                    </div>
+                    <p id="publicBayDesc" class="text-sm text-slate-300 leading-relaxed">
+                        Taking on repairs big and small as time opens up around Charles City. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment, customer-supplied parts, and preferred days.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="sms:6412200062" class="inline-flex items-center justify-center gap-2 bg-safetyAmber hover:bg-amber-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg transition-colors text-base">
+                    Text 641-220-0062 to Get Started
+                </a>
+                <a href="#intake" class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-5 py-3.5 rounded-xl border border-slate-600 transition-colors text-base">
+                    Build Your Repair Text
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-14 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="space-y-2">
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
+                What I Work On
+            </h2>
+            <p class="text-concreteGray text-sm sm:text-base max-w-2xl">
+                Straightforward hands-on mechanical and small-engine help around Charles City. If you're unsure whether a job fits, shoot a quick text.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
+                    01
+                </div>
+                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Cars, Trucks &amp; SUVs</h3>
+                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                    <li>• Brake pads, rotors, calipers &amp; wheel bearings</li>
+                    <li>• Alternators, starters, batteries &amp; belts</li>
+                    <li>• Tune-ups, spark plugs, coils, sensors &amp; fluids</li>
+                    <li>• Suspension components, shocks, struts &amp; tie rods</li>
+                </ul>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
+                    02
+                </div>
+                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Small Engines &amp; Yard Gear</h3>
+                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                    <li>• Push mowers, riding mowers &amp; garden tractors</li>
+                    <li>• Snowblowers, tillers, trimmers &amp; generators</li>
+                    <li>• Carburetor cleaning, fuel lines &amp; no-start troubleshooting</li>
+                    <li>• Blade sharpening, belts, cables &amp; seasonal prep</li>
+                </ul>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-3">
+                <div class="w-10 h-10 rounded-lg bg-amber-100 text-safetyAmber flex items-center justify-center font-heading font-bold text-lg">
+                    03
+                </div>
+                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">Customer-Supplied Parts</h3>
+                <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                    <li>• Bring the parts you already bought — pay fair labor only</li>
+                    <li>• No parts-counter retail markups</li>
+                    <li>• Message before ordering so we confirm exact fitment</li>
+                    <li>• Clear upfront labor estimate before wrenching starts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-slate-100 border-y border-slate-200 py-14 sm:py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+            <div class="space-y-2">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
+                    How Booking Works
+                </h2>
+                <p class="text-concreteGray text-sm sm:text-base">
+                    Simple text-first scheduling built around real life in Charles City.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 1</span>
+                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Text Vehicle &amp; Job Details</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Send year, make, model, what's going on, and whether you already have parts on hand.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 2</span>
+                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Get Labor Estimate &amp; Slot</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        I'll reply with an estimated labor quote based on the job and confirm open garage bay times.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Step 3</span>
+                    <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">Drop Off &amp; Get Rolling</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Bring your vehicle or equipment with your parts at our agreed time, and I'll text you the moment it's ready.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Intake & Text Builder -->
+    <section id="intake" class="py-14 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="space-y-1.5">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-steelSlate">
+                    Quick Text Intake Helper
+                </h2>
+                <p class="text-concreteGray text-sm sm:text-base">
+                    Fill out your repair details below to format a ready-to-send text for <strong class="text-steelSlate">641-220-0062</strong>.
+                </p>
+            </div>
+            <button id="loadSampleRequestBtn" type="button" class="text-xs sm:text-sm font-semibold bg-slate-200 hover:bg-slate-300 text-steelSlate px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
+                Load Sample Customer Request
+            </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Form Inputs -->
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="custNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Your Name</label>
+                        <input id="custNameInput" type="text" placeholder="e.g., Mike" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                    </div>
+                    <div>
+                        <label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Vehicle or Equipment</label>
+                        <input id="custVehicleInput" type="text" placeholder="e.g., 2012 Chevy Silverado 1500" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="custJobSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Repair / Service Needed</label>
+                    <select id="custJobSelect" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-safetyAmber">
+                        <option value="Front brake pads & rotors">Front brake pads &amp; rotors</option>
+                        <option value="Rear brake pads & rotors">Rear brake pads &amp; rotors</option>
+                        <option value="Alternator / starter / battery replacement">Alternator / starter / battery replacement</option>
+                        <option value="Tune-up / spark plugs / ignition coils">Tune-up / spark plugs / ignition coils</option>
+                        <option value="Suspension / wheel bearing / tie rod">Suspension / wheel bearing / tie rod</option>
+                        <option value="Small engine / mower / snowblower repair">Small engine / mower / snowblower repair</option>
+                        <option value="Diagnostics / other repair">Diagnostics / other repair</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="custPartsStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Parts Status</label>
+                        <select id="custPartsStatusSelect" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-safetyAmber">
+                            <option value="Yes — Have customer-supplied parts on hand">Yes — Have parts on hand</option>
+                            <option value="Need fitment check before ordering parts">Need fitment check before ordering</option>
+                            <option value="Not sure what parts are needed yet">Not sure what parts are needed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="custWindowInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Preferred Days / Times</label>
+                        <input id="custWindowInput" type="text" placeholder="e.g., Weekdays after 4 PM or Saturday" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Notes / Symptoms / Parts Info</label>
+                    <input id="custPartsNoteInput" type="text" placeholder="e.g., Have pads & rotors in box; front right squealing" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-safetyAmber">
+                </div>
+            </div>
+
+            <!-- Live Formatted Text Preview -->
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="customerSmsPreview" class="text-xs font-bold uppercase tracking-wider text-steelSlate">Formatted Text for 641-220-0062</label>
+                        <span class="text-[11px] font-medium text-concreteGray">Live Preview</span>
+                    </div>
+                    <textarea id="customerSmsPreview" rows="6" readonly class="w-full rounded-lg border border-slate-300 bg-white p-3 text-xs sm:text-sm text-steelSlate font-mono leading-relaxed focus:outline-none"></textarea>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <a id="openSmsLinkBtn" href="sms:6412200062" class="inline-flex items-center justify-center gap-1.5 bg-safetyAmber hover:bg-amber-600 text-white font-bold text-sm px-4 py-3 rounded-xl shadow transition-colors text-center">
+                            Open in Messages App
+                        </a>
+                        <button id="copyCustomerSmsBtn" type="button" class="inline-flex items-center justify-center gap-1.5 bg-steelSlate hover:bg-slate-800 text-white font-semibold text-sm px-4 py-3 rounded-xl transition-colors cursor-pointer">
+                            Copy Text Message
+                        </button>
+                    </div>
+                    <button id="sendToQueueBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-steelSlate border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Also Log into Admin Quote Queue (Demo / Shop Use)
+                    </button>
+                    <p id="intakeFeedbackMsg" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Quote & Scheduling Workspace (Passcode Protected: 6412) -->
+    <section id="adminSection" class="hidden bg-slate-900 text-shopChalk py-12 sm:py-16 border-t-4 border-safetyAmber">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Shop Owner Workspace</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                        Quote Calculator &amp; Bay Scheduler
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="adminQuickLockBtn" type="button" class="hidden bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+                        Lock Workspace
+                    </button>
+                    <button id="closeAdminSectionBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+                        Hide Admin
+                    </button>
+                </div>
+            </div>
+
+            <div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5">
+                Admin panel opened. Enter passcode 6412 to unlock.
+            </div>
+
+            <!-- Passcode Gate -->
+            <div id="adminPasscodeGate" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 max-w-md space-y-4">
+                <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
+                <p class="text-xs text-slate-300">Enter passcode <strong class="text-amber-400">6412</strong> to access labor estimation, bay availability toggle, and SMS reply templates.</p>
+                <div class="flex gap-2">
+                    <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-safetyAmber">
+                    <button id="unlockAdminBtn" type="button" class="bg-safetyAmber hover:bg-amber-600 text-white font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
+                        Unlock
+                    </button>
+                </div>
+                <p id="passcodeErrorMsg" class="hidden text-xs font-semibold text-red-400">Incorrect passcode. Try 6412.</p>
+            </div>
+
+            <!-- Unlocked Admin Workspace -->
+            <div id="adminWorkspaceBody" class="hidden space-y-6">
+                <!-- Bay Availability Control -->
+                <div class="bg-white text-steelSlate rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-concreteGray">Public Website Status Banner</span>
+                        <p id="adminBayStatusText" class="text-sm font-bold text-emerald-700 mt-0.5">Open Bay Time Available</p>
+                    </div>
+                    <button id="toggleBayStatusBtn" type="button" class="bg-steelSlate hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+                        Toggle Open / Booked Status
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Queue List -->
+                    <div class="lg:col-span-4 bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-heading text-base font-bold uppercase text-white">Incoming Requests</h3>
+                            <span id="queueCountLabel" class="text-xs font-bold bg-safetyAmber text-white px-2 py-0.5 rounded-full">2</span>
+                        </div>
+                        <div id="quoteQueueList" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Right: Calculator & SMS Builder -->
+                    <div class="lg:col-span-8 bg-white text-steelSlate rounded-2xl p-5 sm:p-6 space-y-5">
+                        <div class="border-b border-slate-200 pb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Selected Job</span>
+                            <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-steelSlate">Mike — 2012 Chevy Silverado 1500</h3>
+                            <p id="activeJobSub" class="text-xs text-concreteGray mt-0.5"></p>
+                        </div>
+
+                        <!-- Labor Inputs -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label for="baseLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Rate ($/hr)</label>
+                                <input id="baseLaborRateInput" type="number" step="5" value="65" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label for="manualHoursInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Hours</label>
+                                <input id="manualHoursInput" type="number" step="0.25" value="1.5" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label for="manualDifficultySelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Difficulty</label>
+                                <select id="manualDifficultySelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
+                                    <option value="easy">Easy (1.0x)</option>
+                                    <option value="moderate">Moderate (1.25x)</option>
+                                    <option value="hard">Hard / Rust (1.5x)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="extraHoursInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Extra Hrs (+/-)</label>
+                                <input id="extraHoursInput" type="number" step="0.25" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat Adj ($ +/-)</label>
+                                <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Proposed Slot</label>
+                                <input id="appointmentSlotInput" type="text" placeholder="Thursday 5:00 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label for="bookingLinkInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Link</label>
+                                <input id="bookingLinkInput" type="text" placeholder="Optional calendar link" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Hidden Multiplier Settings -->
+                        <details class="text-xs text-slate-600 bg-slate-50 rounded-lg p-3 border border-slate-200">
+                            <summary class="font-semibold cursor-pointer text-steelSlate">Difficulty Multipliers (1.00 / 1.25 / 1.50)</summary>
+                            <div class="grid grid-cols-3 gap-3 mt-2.5">
+                                <div>
+                                    <label for="easyMultInput" class="block text-[11px] font-bold">Easy</label>
+                                    <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1">
+                                </div>
+                                <div>
+                                    <label for="moderateMultInput" class="block text-[11px] font-bold">Moderate</label>
+                                    <input id="moderateMultInput" type="number" step="0.05" value="1.25" class="w-full rounded border border-slate-300 px-2 py-1">
+                                </div>
+                                <div>
+                                    <label for="hardMultInput" class="block text-[11px] font-bold">Hard</label>
+                                    <input id="hardMultInput" type="number" step="0.05" value="1.5" class="w-full rounded border border-slate-300 px-2 py-1">
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Calculated Labor Total Box -->
+                        <div class="bg-steelSlate text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Estimated Labor Total</span>
+                                <p id="laborBreakdownFormula" class="text-xs text-slate-300"></p>
+                                <p id="laborSlotSummary" class="text-xs text-slate-400"></p>
+                            </div>
+                            <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-amber-400">
+                                $97.50
+                            </div>
+                        </div>
+
+                        <!-- Ready-to-Copy SMS Replies -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label for="estimateReplyText" class="text-xs font-bold uppercase text-steelSlate">1. Estimate &amp; Availability SMS</label>
+                                    <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                                </div>
+                                <textarea id="estimateReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                <button id="copyEstimateReplyBtn" type="button" class="w-full bg-safetyAmber hover:bg-amber-600 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                                    Copy Estimate Reply
+                                </button>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label for="scheduleReplyText" class="text-xs font-bold uppercase text-steelSlate">2. Schedule Confirmation SMS</label>
+                                    <span id="copiedScheduleBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                                </div>
+                                <textarea id="scheduleReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                <button id="copyScheduleReplyBtn" type="button" class="w-full bg-steelSlate hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
+                                    Copy Confirmation Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-steelSlate text-slate-400 border-t border-slate-800 py-8 text-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-slate-200 font-semibold">Thompson's Repair Clinic • Charles City, IA</p>
+                <p class="mt-0.5">Text or Call: <a href="tel:6412200062" class="text-amber-400 hover:underline">641-220-0062</a> • Customer-Supplied Parts Welcome</p>
+            </div>
+            <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-amber-400 underline cursor-pointer">
+                Shop Admin (6412)
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const ADMIN_PASSCODE = '6412';
+
+            function copyToClipboard(text, onSuccess) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        if (typeof onSuccess === 'function') onSuccess();
+                    }).catch(() => fallbackCopy(text, onSuccess));
+                } else {
+                    fallbackCopy(text, onSuccess);
+                }
+            }
+
+            function fallbackCopy(text, onSuccess) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-2000px';
+                ta.style.left = '-2000px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                try {
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (ok && typeof onSuccess === 'function') onSuccess();
+                } catch (err) {
+                    document.body.removeChild(ta);
+                    console.error('Copy error:', err);
+                }
+            }
+
+            function initApp() {
+                const queueItems = [
+                    {
+                        id: 'sample-1',
+                        customerName: 'Mike',
+                        vehicle: '2012 Chevy Silverado 1500',
+                        job: 'Front brake pads & rotors',
+                        partsStatus: 'Yes — Have customer-supplied parts on hand',
+                        partsNote: 'New front pads & rotors in box',
+                        preferredWindow: 'Thursday after 4 PM',
+                        manualHours: 1.5,
+                        difficulty: 'moderate',
+                        extraHours: 0.0,
+                        flatAdjustment: 0,
+                        slot: 'Thursday, 5:00 PM',
+                        bookingLink: ''
+                    },
+                    {
+                        id: 'sample-2',
+                        customerName: 'Sarah',
+                        vehicle: '2016 Honda CR-V',
+                        job: 'Alternator / starter / battery replacement',
+                        partsStatus: 'Yes — Have customer-supplied parts on hand',
+                        partsNote: 'Remanufactured alternator on hand',
+                        preferredWindow: 'Saturday morning',
+                        manualHours: 1.5,
+                        difficulty: 'easy',
+                        extraHours: 0.0,
+                        flatAdjustment: 0,
+                        slot: 'Saturday, 9:30 AM',
+                        bookingLink: ''
+                    }
+                ];
+
+                let activeQueueId = queueItems[0].id;
+                let isAdminUnlocked = false;
+                let isBayOpen = true;
+
+                // Customer Intake Elements
+                const loadSampleRequestBtn = document.getElementById('loadSampleRequestBtn');
+                const custNameInput = document.getElementById('custNameInput');
+                const custVehicleInput = document.getElementById('custVehicleInput');
+                const custJobSelect = document.getElementById('custJobSelect');
+                const custWindowInput = document.getElementById('custWindowInput');
+                const custPartsStatusSelect = document.getElementById('custPartsStatusSelect');
+                const custPartsNoteInput = document.getElementById('custPartsNoteInput');
+                const customerSmsPreview = document.getElementById('customerSmsPreview');
+                const copyCustomerSmsBtn = document.getElementById('copyCustomerSmsBtn');
+                const openSmsLinkBtn = document.getElementById('openSmsLinkBtn');
+                const sendToQueueBtn = document.getElementById('sendToQueueBtn');
+                const intakeFeedbackMsg = document.getElementById('intakeFeedbackMsg');
+
+                // Admin Elements
+                const headerAdminBtn = document.getElementById('headerAdminBtn');
+                const footerAdminBtn = document.getElementById('footerAdminBtn');
+                const headerQueueBadge = document.getElementById('headerQueueBadge');
+                const adminSection = document.getElementById('adminSection');
+                const closeAdminSectionBtn = document.getElementById('closeAdminSectionBtn');
+                const adminQuickLockBtn = document.getElementById('adminQuickLockBtn');
+                const adminStatusBanner = document.getElementById('adminStatusBanner');
+                const adminPasscodeGate = document.getElementById('adminPasscodeGate');
+                const adminWorkspaceBody = document.getElementById('adminWorkspaceBody');
+                const adminPasscodeInput = document.getElementById('adminPasscodeInput');
+                const unlockAdminBtn = document.getElementById('unlockAdminBtn');
+                const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
+
+                const toggleBayStatusBtn = document.getElementById('toggleBayStatusBtn');
+                const adminBayStatusText = document.getElementById('adminBayStatusText');
+                const publicBayCard = document.getElementById('publicBayCard');
+                const publicBayIndicator = document.getElementById('publicBayIndicator');
+                const publicBayTitle = document.getElementById('publicBayTitle');
+                const publicBayDesc = document.getElementById('publicBayDesc');
+
+                const queueCountLabel = document.getElementById('queueCountLabel');
+                const quoteQueueList = document.getElementById('quoteQueueList');
+                const activeJobTitle = document.getElementById('activeJobTitle');
+                const activeJobSub = document.getElementById('activeJobSub');
+
+                const baseLaborRateInput = document.getElementById('baseLaborRateInput');
+                const manualHoursInput = document.getElementById('manualHoursInput');
+                const manualDifficultySelect = document.getElementById('manualDifficultySelect');
+                const flatAdjustmentInput = document.getElementById('flatAdjustmentInput');
+                const easyMultInput = document.getElementById('easyMultInput');
+                const moderateMultInput = document.getElementById('moderateMultInput');
+                const hardMultInput = document.getElementById('hardMultInput');
+                const extraHoursInput = document.getElementById('extraHoursInput');
+                const appointmentSlotInput = document.getElementById('appointmentSlotInput');
+                const bookingLinkInput = document.getElementById('bookingLinkInput');
+
+                const laborBreakdownFormula = document.getElementById('laborBreakdownFormula');
+                const laborSlotSummary = document.getElementById('laborSlotSummary');
+                const calculatedLaborTotal = document.getElementById('calculatedLaborTotal');
+
+                const estimateReplyText = document.getElementById('estimateReplyText');
+                const scheduleReplyText = document.getElementById('scheduleReplyText');
+                const copyEstimateReplyBtn = document.getElementById('copyEstimateReplyBtn');
+                const copyScheduleReplyBtn = document.getElementById('copyScheduleReplyBtn');
+                const copiedEstimateBadge = document.getElementById('copiedEstimateBadge');
+                const copiedScheduleBadge = document.getElementById('copiedScheduleBadge');
+
+                function showIntakeFeedback(msg) {
+                    if (!intakeFeedbackMsg) return;
+                    intakeFeedbackMsg.textContent = msg;
+                    intakeFeedbackMsg.classList.remove('hidden');
+                }
+
+                function buildCustomerText() {
+                    const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
+                    const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
+                    const job = (custJobSelect && custJobSelect.value) || '[Job Needed]';
+                    const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
+                    const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
+                    const windowPref = (custWindowInput && custWindowInput.value.trim()) || '[Preferred Day / Time]';
+
+                    return (
+                        `Hi Tim, ${name} here near Charles City.\n` +
+                        `Vehicle/Equipment: ${vehicle}\n` +
+                        `Job Needed: ${job}\n` +
+                        `Parts: ${partsStatus} (${partsNote})\n` +
+                        `Preferred Time: ${windowPref}`
+                    );
+                }
+
+                function refreshCustomerPreview() {
+                    const text = buildCustomerText();
+                    if (customerSmsPreview) customerSmsPreview.value = text;
+                    if (openSmsLinkBtn) {
+                        openSmsLinkBtn.href = `sms:6412200062?body=${encodeURIComponent(text)}`;
+                    }
+                }
+
+                [
+                    custNameInput,
+                    custVehicleInput,
+                    custJobSelect,
+                    custWindowInput,
+                    custPartsStatusSelect,
+                    custPartsNoteInput
+                ].forEach((el) => {
+                    if (el) {
+                        el.addEventListener('input', refreshCustomerPreview);
+                        el.addEventListener('change', refreshCustomerPreview);
+                    }
+                });
+                refreshCustomerPreview();
+
+                if (loadSampleRequestBtn) {
+                    loadSampleRequestBtn.addEventListener('click', () => {
+                        if (custNameInput) custNameInput.value = 'Mike';
+                        if (custVehicleInput) custVehicleInput.value = '2012 Chevy Silverado 1500';
+                        if (custJobSelect) custJobSelect.value = 'Front brake pads & rotors';
+                        if (custPartsStatusSelect) custPartsStatusSelect.value = 'Yes — Have customer-supplied parts on hand';
+                        if (custPartsNoteInput) custPartsNoteInput.value = 'New front pads & rotors in box; driver side grinding';
+                        if (custWindowInput) custWindowInput.value = 'Thursday morning or after 4 PM';
+                        refreshCustomerPreview();
+                        showIntakeFeedback('Loaded sample request: 2012 Chevy Silverado 1500 front brake pads & rotors with customer-supplied parts.');
+                    });
+                }
+
+                if (copyCustomerSmsBtn) {
+                    copyCustomerSmsBtn.addEventListener('click', () => {
+                        copyToClipboard(buildCustomerText(), () => {
+                            showIntakeFeedback('✓ Copied text formatted for 641-220-0062.');
+                        });
+                    });
+                }
+
+                function setAdminBanner(msg, tone) {
+                    if (!adminStatusBanner) return;
+                    adminStatusBanner.textContent = msg;
+                    if (tone === 'success') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5';
+                    } else if (tone === 'error') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5';
+                    } else {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5';
+                    }
+                }
+
+                function getActiveItem() {
+                    return queueItems.find((item) => item.id === activeQueueId) || queueItems[0] || null;
+                }
+
+                function getDifficultyMultiplier(key) {
+                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || 1.0);
+                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || 1.25);
+                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || 1.5);
+                    if (key === 'moderate') return { mult: modM, label: 'Moderate' };
+                    if (key === 'hard') return { mult: hardM, label: 'Hard / Rusted or Severe' };
+                    return { mult: easyM, label: 'Easy / Standard' };
+                }
+
+                function recalculateQuoteAndReplies() {
+                    const active = getActiveItem();
+                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || 0);
+                    const manualHrs = Math.max(0, parseFloat(manualHoursInput && manualHoursInput.value) || 0);
+                    const extraHrs = parseFloat(extraHoursInput && extraHoursInput.value) || 0;
+                    const effectiveHrs = Math.max(0, manualHrs + extraHrs);
+                    const diffKey = (manualDifficultySelect && manualDifficultySelect.value) || 'easy';
+                    const diffInfo = getDifficultyMultiplier(diffKey);
+                    const flatAdj = parseFloat(flatAdjustmentInput && flatAdjustmentInput.value) || 0;
+
+                    const total = Math.max(0, effectiveHrs * baseRate * diffInfo.mult + flatAdj);
+                    const totalStr = total.toFixed(2);
+                    const adjStr = flatAdj >= 0 ? `+$${flatAdj.toFixed(2)}` : `-$${Math.abs(flatAdj).toFixed(2)}`;
+                    const extraStr = extraHrs >= 0 ? `+${extraHrs.toFixed(1)} hr` : `${extraHrs.toFixed(1)} hr`;
+
+                    if (active) {
+                        active.manualHours = manualHrs;
+                        active.extraHours = extraHrs;
+                        active.difficulty = diffKey;
+                        active.flatAdjustment = flatAdj;
+                        if (appointmentSlotInput) active.slot = appointmentSlotInput.value;
+                        if (bookingLinkInput) active.bookingLink = bookingLinkInput.value;
+                    }
+
+                    if (laborBreakdownFormula) {
+                        laborBreakdownFormula.textContent =
+                            `Manual ${manualHrs.toFixed(1)} hrs (${extraStr} tweak = ${effectiveHrs.toFixed(1)} hrs) × $${baseRate.toFixed(2)}/hr × ${diffInfo.mult.toFixed(2)} (${diffInfo.label}) ${adjStr} = $${totalStr}`;
+                    }
+
+                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || '[Proposed Day & Time]';
+                    const linkVal = (bookingLinkInput && bookingLinkInput.value.trim()) || '';
+
+                    if (laborSlotSummary) {
+                        laborSlotSummary.textContent = `Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''}`;
+                    }
+
+                    if (calculatedLaborTotal) {
+                        calculatedLaborTotal.textContent = `$${totalStr}`;
+                    }
+
+                    const custName = (active && active.customerName) || 'there';
+                    const vehicleDesc = (active && active.vehicle) || 'your vehicle/equipment';
+                    const jobDesc = (active && active.job) || 'the repair';
+                    const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
+
+                    const availLine = isBayOpen
+                        ? `Bay time is open — looking at ${slotVal}.`
+                        : `Spots are currently tight — checking openings around ${slotVal}.`;
+                    const bookingLine = linkVal ? `\nBooking/calendar link: ${linkVal}` : '';
+
+                    if (estimateReplyText) {
+                        estimateReplyText.value =
+                            `Hi ${custName}, Tim at Thompson's Repair Clinic in Charles City.\n` +
+                            `For ${vehicleDesc} (${jobDesc}; ${partsDesc}), estimated labor is $${totalStr} (${effectiveHrs.toFixed(1)} hrs, ${diffInfo.label}).\n` +
+                            `${availLine}${bookingLine}\n` +
+                            `Final labor can adjust if condition differs. Text 641-220-0062 to confirm!`;
+                    }
+
+                    if (scheduleReplyText) {
+                        scheduleReplyText.value =
+                            `Hi ${custName}, this is Tim at Thompson's Repair Clinic. You're down for ${slotVal} on ${vehicleDesc} (${jobDesc}) — estimated labor $${totalStr} with customer-supplied parts.${bookingLine}\n` +
+                            `Text 641-220-0062 if anything comes up!`;
+                    }
+                }
+
+                function loadItemIntoEditor(id) {
+                    activeQueueId = id;
+                    const item = getActiveItem();
+                    if (!item) return;
+
+                    if (activeJobTitle) {
+                        activeJobTitle.textContent = `${item.customerName} — ${item.vehicle}`;
+                    }
+                    if (activeJobSub) {
+                        activeJobSub.textContent = `${item.job} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''} • Preferred: ${item.preferredWindow}`;
+                    }
+                    if (manualHoursInput) manualHoursInput.value = item.manualHours;
+                    if (manualDifficultySelect) manualDifficultySelect.value = item.difficulty || 'easy';
+                    if (extraHoursInput) extraHoursInput.value = item.extraHours || 0;
+                    if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
+                    if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
+                    if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
+
+                    renderQuoteQueue();
+                    recalculateQuoteAndReplies();
+                }
+
+                function renderQuoteQueue() {
+                    if (headerQueueBadge) headerQueueBadge.textContent = String(queueItems.length);
+                    if (queueCountLabel) queueCountLabel.textContent = String(queueItems.length);
+                    if (!quoteQueueList) return;
+
+                    quoteQueueList.innerHTML = '';
+                    queueItems.forEach((item) => {
+                        const isSelected = item.id === activeQueueId;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = isSelected
+                            ? 'w-full text-left p-3.5 rounded-xl bg-steelSlate text-shopChalk border-2 border-safetyAmber shadow transition-colors cursor-pointer space-y-1'
+                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-steelSlate border border-slate-200 transition-colors cursor-pointer space-y-1';
+
+                        btn.innerHTML =
+                            `<div class="flex items-center justify-between gap-2">` +
+                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-amber-400' : 'text-steelSlate'}">${item.customerName} • ${item.vehicle}</span>` +
+                            `</div>` +
+                            `<p class="text-xs font-medium ${isSelected ? 'text-white' : 'text-slate-700'}">${item.job}</p>` +
+                            `<p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-concreteGray'} truncate">${item.partsStatus}</p>` +
+                            `<p class="text-[11px] ${isSelected ? 'text-amber-200' : 'text-slate-500'}">Prefers: ${item.preferredWindow}</p>`;
+
+                        btn.addEventListener('click', () => {
+                            loadItemIntoEditor(item.id);
+                            setAdminBanner(`Loaded ${item.customerName}'s ${item.vehicle} request into quote & schedule builder.`, 'success');
+                        });
+
+                        quoteQueueList.appendChild(btn);
+                    });
+                }
+
+                if (sendToQueueBtn) {
+                    sendToQueueBtn.addEventListener('click', () => {
+                        const newId = 'req-' + Date.now();
+                        const newEntry = {
+                            id: newId,
+                            customerName: (custNameInput && custNameInput.value.trim()) || 'Neighbor',
+                            vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
+                            job: (custJobSelect && custJobSelect.value) || 'Repair request',
+                            partsStatus: (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts',
+                            partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
+                            preferredWindow: (custWindowInput && custWindowInput.value.trim()) || 'Flexible / text to coordinate',
+                            manualHours: 1.5,
+                            difficulty: 'easy',
+                            extraHours: 0.0,
+                            flatAdjustment: 0,
+                            slot: (custWindowInput && custWindowInput.value.trim()) || 'To be confirmed',
+                            bookingLink: bookingLinkInput ? bookingLinkInput.value.trim() : ''
+                        };
+
+                        queueItems.unshift(newEntry);
+                        activeQueueId = newId;
+                        renderQuoteQueue();
+                        loadItemIntoEditor(newId);
+                        showIntakeFeedback(`✓ Sent ${newEntry.customerName}'s ${newEntry.vehicle} request to the Admin Quote Queue.`);
+                    });
+                }
+
+                function openAdminPanel() {
+                    if (!adminSection) return;
+                    adminSection.classList.remove('hidden');
+                    adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    if (isAdminUnlocked) {
+                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                        setAdminBanner('Admin workspace unlocked. Select a queued request, set manual hours/difficulty, and copy SMS replies.', 'success');
+                        renderQuoteQueue();
+                        loadItemIntoEditor(activeQueueId);
+                    } else {
+                        if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                        setAdminBanner('Admin panel opened. Enter passcode 6412 to unlock.', 'neutral');
+                        setTimeout(() => {
+                            if (adminPasscodeInput) adminPasscodeInput.focus();
+                        }, 100);
+                    }
+                }
+
+                function closeAdminPanel() {
+                    if (!adminSection) return;
+                    adminSection.classList.add('hidden');
+                }
+
+                function unlockAdmin() {
+                    const code = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
+                    if (code === ADMIN_PASSCODE) {
+                        isAdminUnlocked = true;
+                        if (adminPasscodeInput) adminPasscodeInput.value = '';
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                        setAdminBanner('Unlocked Admin Quote & Scheduling Workspace.', 'success');
+                        renderQuoteQueue();
+                        loadItemIntoEditor(activeQueueId);
+                    } else {
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
+                        setAdminBanner('Incorrect passcode. Enter 6412 to unlock.', 'error');
+                        if (adminPasscodeInput) {
+                            adminPasscodeInput.focus();
+                            adminPasscodeInput.select();
+                        }
+                    }
+                }
+
+                function lockAdmin() {
+                    isAdminUnlocked = false;
+                    if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
+                    if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
+                    if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
+                    if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                    setAdminBanner('Admin workspace locked. Enter passcode 6412 to unlock.', 'neutral');
+                }
+
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminPanel);
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminPanel);
+                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', closeAdminPanel);
+                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', unlockAdmin);
+                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdmin);
+
+                if (adminPasscodeInput) {
+                    adminPasscodeInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            unlockAdmin();
+                        }
+                    });
+                }
+
+                function syncBayDisplay() {
+                    if (isBayOpen) {
+                        if (adminBayStatusText) {
+                            adminBayStatusText.textContent = 'Open Bay Time Available';
+                            adminBayStatusText.className = 'text-sm font-bold text-emerald-700 mt-0.5';
+                        }
+                        if (publicBayCard) {
+                            publicBayCard.className = 'bg-slate-900/90 border border-emerald-500/40 rounded-xl p-4 flex items-start gap-3.5';
+                        }
+                        if (publicBayIndicator) {
+                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse';
+                        }
+                        if (publicBayTitle) {
+                            publicBayTitle.textContent = 'Open Bay Time Available';
+                        }
+                        if (publicBayDesc) {
+                            publicBayDesc.innerHTML = 'Taking on repairs big and small as time opens up around Charles City. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment, customer-supplied parts, and preferred days.';
+                        }
+                    } else {
+                        if (adminBayStatusText) {
+                            adminBayStatusText.textContent = 'Currently Booked (Text 641-220-0062 for Openings)';
+                            adminBayStatusText.className = 'text-sm font-bold text-amber-700 mt-0.5';
+                        }
+                        if (publicBayCard) {
+                            publicBayCard.className = 'bg-slate-900/90 border border-amber-500/50 rounded-xl p-4 flex items-start gap-3.5';
+                        }
+                        if (publicBayIndicator) {
+                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-amber-400 shrink-0';
+                        }
+                        if (publicBayTitle) {
+                            publicBayTitle.textContent = 'Currently Booked — Text for Openings';
+                        }
+                        if (publicBayDesc) {
+                            publicBayDesc.innerHTML = 'Garage spots are currently full. Text <strong class="text-amber-400">641-220-0062</strong> with your vehicle or equipment and parts details to check upcoming openings.';
+                        }
+                    }
+                    recalculateQuoteAndReplies();
+                }
+
+                if (toggleBayStatusBtn) {
+                    toggleBayStatusBtn.addEventListener('click', () => {
+                        isBayOpen = !isBayOpen;
+                        syncBayDisplay();
+                        setAdminBanner(
+                            isBayOpen ? 'Garage Bay Status set to Open Bay Time Available.' : 'Garage Bay Status set to Currently Booked.',
+                            'success'
+                        );
+                    });
+                }
+
+                [
+                    baseLaborRateInput,
+                    manualHoursInput,
+                    manualDifficultySelect,
+                    flatAdjustmentInput,
+                    easyMultInput,
+                    moderateMultInput,
+                    hardMultInput,
+                    extraHoursInput,
+                    appointmentSlotInput,
+                    bookingLinkInput
+                ].forEach((el) => {
+                    if (el) {
+                        el.addEventListener('input', recalculateQuoteAndReplies);
+                        el.addEventListener('change', recalculateQuoteAndReplies);
+                    }
+                });
+
+                if (copyEstimateReplyBtn && estimateReplyText) {
+                    copyEstimateReplyBtn.addEventListener('click', () => {
+                        copyToClipboard(estimateReplyText.value, () => {
+                            if (copiedEstimateBadge) copiedEstimateBadge.classList.remove('hidden');
+                            setAdminBanner('Copied Estimate & Availability SMS reply to clipboard.', 'success');
+                            setTimeout(() => {
+                                if (copiedEstimateBadge) copiedEstimateBadge.classList.add('hidden');
+                            }, 2200);
+                        });
+                    });
+                }
+
+                if (copyScheduleReplyBtn && scheduleReplyText) {
+                    copyScheduleReplyBtn.addEventListener('click', () => {
+                        copyToClipboard(scheduleReplyText.value, () => {
+                            if (copiedScheduleBadge) copiedScheduleBadge.classList.remove('hidden');
+                            setAdminBanner('Copied Schedule Confirmation SMS reply to clipboard.', 'success');
+                            setTimeout(() => {
+                                if (copiedScheduleBadge) copiedScheduleBadge.classList.add('hidden');
+                            }, 2200);
+                        });
+                    });
+                }
+
+                renderQuoteQueue();
+                loadItemIntoEditor(activeQueueId);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+                  </html>

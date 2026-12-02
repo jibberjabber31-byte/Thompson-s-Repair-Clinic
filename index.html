@@ -485,6 +485,220 @@
                 const custNameInput = document.getElementById('custNameInput');
                 const custVehicleInput = document.getElementById('custVehicleInput');
                 const custJobSelect = document
+                                const custWindowInput = document.getElementById('custWindowInput');
+                const custPartsStatusSelect = document.getElementById('custPartsStatusSelect');
+                const custPartsNoteInput = document.getElementById('custPartsNoteInput');
+                const customerSmsPreview = document.getElementById('customerSmsPreview');
+                const copyCustomerSmsBtn = document.getElementById('copyCustomerSmsBtn');
+                const openSmsLinkBtn = document.getElementById('openSmsLinkBtn');
+                const sendToQueueBtn = document.getElementById('sendToQueueBtn');
+                const intakeFeedbackMsg = document.getElementById('intakeFeedbackMsg');
+
+                // --- Admin & Queue Elements ---
+                const headerAdminBtn = document.getElementById('headerAdminBtn');
+                const footerAdminBtn = document.getElementById('footerAdminBtn');
+                const headerQueueBadge = document.getElementById('headerQueueBadge');
+                const adminSection = document.getElementById('adminSection');
+                const closeAdminSectionBtn = document.getElementById('closeAdminSectionBtn');
+                const adminQuickLockBtn = document.getElementById('adminQuickLockBtn');
+                const adminStatusBanner = document.getElementById('adminStatusBanner');
+                const adminPasscodeGate = document.getElementById('adminPasscodeGate');
+                const adminWorkspaceBody = document.getElementById('adminWorkspaceBody');
+                const adminPasscodeInput = document.getElementById('adminPasscodeInput');
+                const unlockAdminBtn = document.getElementById('unlockAdminBtn');
+                const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
+
+                const toggleBayStatusBtn = document.getElementById('toggleBayStatusBtn');
+                const adminBayStatusText = document.getElementById('adminBayStatusText');
+                const publicBayCard = document.getElementById('publicBayCard');
+                const publicBayIndicator = document.getElementById('publicBayIndicator');
+                const publicBayTitle = document.getElementById('publicBayTitle');
+                const publicBayDesc = document.getElementById('publicBayDesc');
+
+                const queueCountLabel = document.getElementById('queueCountLabel');
+                const quoteQueueList = document.getElementById('quoteQueueList');
+                const activeJobTitle = document.getElementById('activeJobTitle');
+                const activeJobSub = document.getElementById('activeJobSub');
+
+                const baseLaborRateInput = document.getElementById('baseLaborRateInput');
+                const manualHoursInput = document.getElementById('manualHoursInput');
+                const manualDifficultySelect = document.getElementById('manualDifficultySelect');
+                const flatAdjustmentInput = document.getElementById('flatAdjustmentInput');
+                const easyMultInput = document.getElementById('easyMultInput');
+                const moderateMultInput = document.getElementById('moderateMultInput');
+                const hardMultInput = document.getElementById('hardMultInput');
+                const extraHoursInput = document.getElementById('extraHoursInput');
+                const appointmentSlotInput = document.getElementById('appointmentSlotInput');
+                const bookingLinkInput = document.getElementById('bookingLinkInput');
+
+                const laborBreakdownFormula = document.getElementById('laborBreakdownFormula');
+                const laborSlotSummary = document.getElementById('laborSlotSummary');
+                const calculatedLaborTotal = document.getElementById('calculatedLaborTotal');
+
+                const estimateReplyText = document.getElementById('estimateReplyText');
+                const scheduleReplyText = document.getElementById('scheduleReplyText');
+                const copyEstimateReplyBtn = document.getElementById('copyEstimateReplyBtn');
+                const copyScheduleReplyBtn = document.getElementById('copyScheduleReplyBtn');
+                const copiedEstimateBadge = document.getElementById('copiedEstimateBadge');
+                const copiedScheduleBadge = document.getElementById('copiedScheduleBadge');
+
+                function showIntakeFeedback(msg) {
+                    if (!intakeFeedbackMsg) return;
+                    intakeFeedbackMsg.textContent = msg;
+                    intakeFeedbackMsg.classList.remove('hidden');
+                }
+
+                function buildCustomerText() {
+                    const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
+                    const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
+                    const job = (custJobSelect && custJobSelect.value) || '[Job Needed]';
+                    const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
+                    const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
+                    const windowPref = (custWindowInput && custWindowInput.value.trim()) || '[Preferred Day / Time]';
+
+                    return (
+                        `Hi Tim, ${name} here near Charles City.\n` +
+                        `Vehicle/Equipment: ${vehicle}\n` +
+                        `Job Needed: ${job}\n` +
+                        `Parts: ${partsStatus} (${partsNote})\n` +
+                        `Preferred Time: ${windowPref}`
+                    );
+                }
+
+                function refreshCustomerPreview() {
+                    const text = buildCustomerText();
+                    if (customerSmsPreview) customerSmsPreview.value = text;
+                    if (openSmsLinkBtn) {
+                        openSmsLinkBtn.href = `sms:6412200062?body=${encodeURIComponent(text)}`;
+                    }
+                }
+
+                [
+                    custNameInput,
+                    custVehicleInput,
+                    custJobSelect,
+                    custWindowInput,
+                    custPartsStatusSelect,
+                    custPartsNoteInput
+                ].forEach((el) => {
+                    if (el) {
+                        el.addEventListener('input', refreshCustomerPreview);
+                        el.addEventListener('change', refreshCustomerPreview);
+                    }
+                });
+                refreshCustomerPreview();
+
+                if (loadSampleRequestBtn) {
+                    loadSampleRequestBtn.addEventListener('click', () => {
+                        if (custNameInput) custNameInput.value = 'Mike';
+                        if (custVehicleInput) custVehicleInput.value = '2012 Chevy Silverado 1500';
+                        if (custJobSelect) custJobSelect.value = 'Front brake pads & rotors';
+                        if (custPartsStatusSelect) custPartsStatusSelect.value = 'Yes — Have customer-supplied parts on hand';
+                        if (custPartsNoteInput) custPartsNoteInput.value = 'New front pads & rotors in box; driver side grinding';
+                        if (custWindowInput) custWindowInput.value = 'Thursday morning or after 4 PM';
+                        refreshCustomerPreview();
+                        showIntakeFeedback('Loaded sample request: 2012 Chevy Silverado 1500 front brake pads & rotors with customer-supplied parts.');
+                    });
+                }
+
+                if (copyCustomerSmsBtn) {
+                    copyCustomerSmsBtn.addEventListener('click', () => {
+                        copyToClipboard(buildCustomerText(), () => {
+                            showIntakeFeedback('✓ Copied text formatted for 641-220-0062.');
+                        });
+                    });
+                }
+
+                function setAdminBanner(msg, tone) {
+                    if (!adminStatusBanner) return;
+                    adminStatusBanner.textContent = msg;
+                    if (tone === 'success') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5';
+                    } else if (tone === 'error') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5';
+                    } else {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5';
+                    }
+                }
+
+                function getActiveItem() {
+                    return queueItems.find((item) => item.id === activeQueueId) || queueItems[0] || null;
+                }
+
+                function getDifficultyMultiplier(key) {
+                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || 1.0);
+                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || 1.25);
+                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || 1.5);
+                    if (key === 'moderate') return { mult: modM, label: 'Moderate' };
+                    if (key === 'hard') return { mult: hardM, label: 'Hard / Rusted or Severe' };
+                    return { mult: easyM, label: 'Easy / Standard' };
+                }
+
+                function recalculateQuoteAndReplies() {
+                    const active = getActiveItem();
+                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || 0);
+                    const manualHrs = Math.max(0, parseFloat(manualHoursInput && manualHoursInput.value) || 0);
+                    const extraHrs = parseFloat(extraHoursInput && extraHoursInput.value) || 0;
+                    const effectiveHrs = Math.max(0, manualHrs + extraHrs);
+                    const diffKey = (manualDifficultySelect && manualDifficultySelect.value) || 'easy';
+                    const diffInfo = getDifficultyMultiplier(diffKey);
+                    const flatAdj = parseFloat(flatAdjustmentInput && flatAdjustmentInput.value) || 0;
+
+                    const total = Math.max(0, effectiveHrs * baseRate * diffInfo.mult + flatAdj);
+                    const totalStr = total.toFixed(2);
+                    const adjStr = flatAdj >= 0 ? `+$${flatAdj.toFixed(2)}` : `-$${Math.abs(flatAdj).toFixed(2)}`;
+                    const extraStr = extraHrs >= 0 ? `+${extraHrs.toFixed(1)} hr` : `${extraHrs.toFixed(1)} hr`;
+
+                    if (active) {
+                        active.manualHours = manualHrs;
+                        active.extraHours = extraHrs;
+                        active.difficulty = diffKey;
+                        active.flatAdjustment = flatAdj;
+                        if (appointmentSlotInput) active.slot = appointmentSlotInput.value;
+                        if (bookingLinkInput) active.bookingLink = bookingLinkInput.value;
+                    }
+
+                    if (laborBreakdownFormula) {
+                        laborBreakdownFormula.textContent =
+                            `Manual ${manualHrs.toFixed(1)} hrs (${extraStr} tweak = ${effectiveHrs.toFixed(1)} hrs) × $${baseRate.toFixed(2)}/hr × ${diffInfo.mult.toFixed(2)} (${diffInfo.label}) ${adjStr} = $${totalStr}`;
+                    }
+
+                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || '[Proposed Day & Time]';
+                    const linkVal = (bookingLinkInput && bookingLinkInput.value.trim()) || '';
+
+                    if (laborSlotSummary) {
+                        laborSlotSummary.textContent = `Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''}`;
+                    }
+
+                    if (calculatedLaborTotal) {
+                        calculatedLaborTotal.textContent = `$${totalStr}`;
+                    }
+
+                    const custName = (active && active.customerName) || 'there';
+                    const vehicleDesc = (active && active.vehicle) || 'your vehicle/equipment';
+                    const jobDesc = (active && active.job) || 'the repair';
+                    const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
+
+                    const availLine = isBayOpen
+                        ? `Bay time is open — looking at ${slotVal}.`
+                        : `Spots are currently tight — checking openings around ${slotVal}.`;
+                    const bookingLine = linkVal ? `\nBooking/calendar link: ${linkVal}` : '';
+
+                    if (estimateReplyText) {
+                        estimateReplyText.value =
+                            `Hi ${custName}, Tim at Thompson's Repair Clinic in Charles City.\n` +
+                            `For ${vehicleDesc} (${jobDesc}; ${partsDesc}), estimated labor is $${totalStr} (${effectiveHrs.toFixed(1)} hrs, ${diffInfo.label}).\n` +
+                            `${availLine}${bookingLine}\n` +
+                            `Final labor can adjust if condition differs. Text 641-220-0062 to confirm!`;
+                    }
+
+                    if (scheduleReplyText) {
+                        scheduleReplyText.value =
+                            `Hi ${custName}, this is Tim at Thompson's Repair Clinic. You're down for ${slotVal} on ${vehicleDesc} (${jobDesc}) — estimated labor $${totalStr} with customer-supplied parts.${bookingLine}\n` +
+                            `Text 641-220-0062 if anything comes up!`;
+                    }
+                }
+
                 function loadItemIntoEditor(id) {
                     activeQueueId = id;
                     const item = getActiveItem();

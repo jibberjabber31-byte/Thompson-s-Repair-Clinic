@@ -1,1 +1,91 @@
+html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thompson's Repair Clinic | Charles City, Iowa</title>
+    <!-- Load Oswald (700) for headings and Inter (400/500/600/700) for body text via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        steelSlate: '#1E293B',      // Primary
+                        safetyAmber: '#D97706',     // Accent
+                        amberHover: '#B45309',
+                        shopChalk: '#F8FAFC',       // Surface
+                        concreteGray: '#64748B',    // Secondary
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+        .metallic-card-surface {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.02) 0px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(0, 0, 0, 0.05) 2px,
+                    rgba(0, 0, 0, 0.05) 4px
+                ),
+                linear-gradient(145deg, #0F172A 0%, #1E293B 55%, #334155 100%);
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-safetyAmber selection:text-white">
+
+    <!-- Top Safety Amber Accent Strip -->
+    <div class="h-1.5 w-full bg-safetyAmber"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-steelSlate/95 backdrop-blur-md text-shopChalk border-b border-slate-700 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Emblem + Title -->
+            <a href="#top" class="flex items-center gap-3 group min-w-0">
+                <!-- Red Shield + Wrench + Spark-Plug Emblem -->
+                <svg class="w-11 h-11 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 5L55 13.5V31C55 45 45.2 55.5 32 59.5C18.8 55.5 9 45 9 31V13.5L32 5Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5"/>
+                    <path d="M32 9.5L51 16.5V30.8C51 42.4 42.8 51.4 32 55.1C21.2 51.4 13 42.4 13 30.8V16.5L32 9.5Z" fill="#DC2626"/>
+                    <g transform="rotate(-45 32 32)">
+                        <rect x="28.5" y="13" width="7" height="38" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+                        <path d="M25 11C25 8.5 28 6.5 32 6.5C36 6.5 39 8.5 39 11C39 13.5 37 15.5 35 16V12H29V16C27 15.5 25 13.5 25 11Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+                        <path d="M25 53C25 55.5 28 57.5 32 57.5C36 57.5 39 55.5 39 53C39 50.5 37 48.5 35 48V52H29V48C27 48.5 25 50.5 25 53Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+                    </g>
+                    <g transform="rotate(45 32 32)">
+                        <rect x="30" y="7" width="4" height="5" rx="1" fill="#94A3B8" stroke="#0F172A" stroke-width="1.5"/>
+                        <rect x="27.5" y="12" width="9" height="15" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="28" y1="16" x2="36" y2="16" stroke="#94A3B8" stroke-width="1.5"/>
+                        <line x1="28" y1="20" x2="36" y2="20" stroke="#94A3B8" stroke-width="1.5"/>
+                        <rect x="26" y="27" width="12" height="10" rx="1.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="2"/>
+                        <rect x="28.5" y="37" width="7" height="12" fill="#94A3B8" stroke="#0F172A" stroke-width="2"/>
+                        <path d="M30 49V54H35" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+                </svg>
+                <div class="min-w-0">
+                    <span class="font-heading text-lg sm:text-xl font-bold uppercase tracking-wide block leading-none text-white truncate">
+                        Thompson's Repair Clinic
+                    </span>
+                    <span class="text-xs text-amber-400 font-medium block truncate">
+                        Tim Thompson • Charles City, Iowa
+                    </span>
+                </div>
+ 
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -98,6 +97,478 @@
 
             <!-- Text Only Line + Admin Button -->
             <div class="flex items-center gap-2">
-                <a href="sms:6412200062" class="inline-
- 
+                <a href="sms:6412200062" class="inline-flex items-center gap-2 bg-safetyAmber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow transition-all active:scale-95">
+                    <span>TEXT ONLY: 641-220-0062</span>
+                </a>
+                <button id="headerAdminBtn" type="button" aria-label="Open Admin Quote & Scheduling Workspace" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-600 text-xs font-medium px-3 py-2.5 rounded-xl transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Admin</span>
+                    <span id="headerQueueBadge" class="bg-amber-500/20 text-amber-300 border border-amber-400/40 rounded-full px-1.5 py-0.2 text-[11px] font-bold">2</span>
+                </button>
+            </div>
+        </div>
+    </header>
 
+    <!-- Passcode-Gated Admin Quote & Scheduling Workspace (Passcode: 6412) -->
+    <section id="adminSection" class="hidden bg-slate-200/80 border-b-2 border-steelSlate py-8 sm:py-10 px-4 sm:px-6" aria-live="polite">
+        <div class="max-w-6xl mx-auto bg-white border-2 border-steelSlate rounded-2xl shadow-xl overflow-hidden">
+            <!-- Admin Header -->
+            <div class="bg-steelSlate text-shopChalk px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block">
+                        Thompson's Repair Clinic • Owner Quote &amp; Scheduling Desk
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                        Admin Quote &amp; Scheduling Workspace
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="adminQuickLockBtn" type="button" class="hidden bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-500 transition-colors cursor-pointer">
+                        Lock Panel
+                    </button>
+                    <button id="closeAdminSectionBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-600 transition-colors cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Convenience Lock Notice -->
+            <div class="bg-amber-50 border-b border-amber-200 px-5 sm:px-7 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <strong>Convenience Lock Note:</strong> A browser passcode on a static HTML page is a quick convenience lock rather than strong security—anyone inspecting page code can see front-end logic. Keep sensitive customer records off browser storage.
+            </div>
+
+            <!-- Live Status Banner -->
+            <div class="px-5 sm:px-7 pt-4">
+                <div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-steelSlate bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5">
+                    Admin panel closed. Click Admin to open or enter passcode 6412 to unlock.
+                </div>
+            </div>
+
+            <!-- Passcode Gate -->
+            <div id="adminPasscodeGate" class="p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
+                <h3 class="font-heading text-xl font-bold uppercase text-steelSlate">
+                    Unlock Admin Workspace
+                </h3>
+                <p class="text-sm text-concreteGray">
+                    Enter passcode <code class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-steelSlate">6412</code> and press Enter or click Unlock.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                    <label for="adminPasscodeInput" class="sr-only">Admin Passcode</label>
+                    <input id="adminPasscodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Passcode (6412)" class="px-4 py-2.5 rounded-xl bg-shopChalk border border-slate-300 text-steelSlate text-center font-semibold tracking-widest focus:outline-none focus:border-safetyAmber">
+                    <button id="unlockAdminBtn" type="button" class="bg-safetyAmber hover:bg-amberHover text-white font-semibold px-5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Unlock
+                    </button>
+                </div>
+                <p id="passcodeErrorMsg" class="hidden text-xs font-semibold text-red-600">
+                    Incorrect passcode. Enter 6412 to unlock.
+                </p>
+            </div>
+
+            <!-- Unlocked Admin Workspace -->
+            <div id="adminWorkspaceBody" class="hidden p-5 sm:p-7 space-y-6">
+                <!-- Garage Bay Status Bar -->
+                <div class="bg-shopChalk border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-concreteGray block">
+                            Garage Bay Status (Updates Public Page)
+                        </span>
+                        <p id="adminBayStatusText" class="text-sm font-bold text-emerald-700 mt-0.5">
+                            Open Bay Time Available
+                        </p>
+                    </div>
+                    <button id="toggleBayStatusBtn" type="button" class="bg-steelSlate hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                        Toggle Open Bay / Currently Booked
+                    </button>
+                </div>
+
+                <!-- Main Grid: Left = Quote Queue (4 cols), Right = Labor Calc & Scheduling (8 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Quote Queue -->
+                    <div class="lg:col-span-4 bg-shopChalk border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="font-heading text-lg font-bold uppercase text-steelSlate">
+                                Quote Queue (<span id="queueCountLabel">2</span>)
+                            </h3>
+                            <span class="text-xs text-concreteGray">Click to load</span>
+                        </div>
+                        <div id="quoteQueueList" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-0.5"></div>
+                    </div>
+
+                    <!-- Labor Calculator & Scheduling Builder -->
+                    <div class="lg:col-span-8 bg-shopChalk border border-slate-200 rounded-xl p-4 sm:p-5 space-y-5">
+                        <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber block">
+                                    Active Job Under Review
+                                </span>
+                                <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-steelSlate">
+                                    Select or Load a Request
+                                </h3>
+                                <p id="activeJobSub" class="text-xs text-concreteGray mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <!-- Rate, Manual Hours, Difficulty & Tweaks -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <div>
+                                <label for="baseLaborRateInput" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Base Labor Rate ($/hr)
+                                </label>
+                                <input id="baseLaborRateInput" type="number" min="0" max="500" step="1" value="65" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate font-semibold text-sm focus:outline-none focus:border-safetyAmber">
+                            </div>
+
+                            <div>
+                                <label for="manualHoursInput" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Manual Labor Hours
+                                </label>
+                                <input id="manualHoursInput" type="number" min="0.1" max="100" step="0.1" value="1.5" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate font-semibold text-sm focus:outline-none focus:border-safetyAmber">
+                            </div>
+
+                            <div>
+                                <label for="manualDifficultySelect" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Manual Difficulty
+                                </label>
+                                <select id="manualDifficultySelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate font-medium text-sm focus:outline-none focus:border-safetyAmber">
+                                    <option value="easy">Easy / Standard</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="hard">Hard / Rusted or Severe</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="flatAdjustmentInput" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Labor Tweaks ($ +/-)
+                                </label>
+                                <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate font-semibold text-sm focus:outline-none focus:border-safetyAmber">
+                            </div>
+                        </div>
+
+                        <!-- Editable Difficulty Multipliers & Extra Hours Tweaks -->
+                        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-steelSlate">
+                                Difficulty Multipliers &amp; Manual Hour Adjustments
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                <div>
+                                    <label for="easyMultInput" class="block text-[11px] font-semibold text-concreteGray mb-1">
+                                        Easy / Standard (x)
+                                    </label>
+                                    <input id="easyMultInput" type="number" min="0.1" max="5" step="0.05" value="1.00" class="w-full px-2.5 py-1.5 rounded-lg bg-shopChalk border border-slate-300 text-steelSlate text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label for="moderateMultInput" class="block text-[11px] font-semibold text-concreteGray mb-1">
+                                        Moderate (x)
+                                    </label>
+                                    <input id="moderateMultInput" type="number" min="0.1" max="5" step="0.05" value="1.25" class="w-full px-2.5 py-1.5 rounded-lg bg-shopChalk border border-slate-300 text-steelSlate text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label for="hardMultInput" class="block text-[11px] font-semibold text-concreteGray mb-1">
+                                        Hard / Rusted (x)
+                                    </label>
+                                    <input id="hardMultInput" type="number" min="0.1" max="5" step="0.05" value="1.50" class="w-full px-2.5 py-1.5 rounded-lg bg-shopChalk border border-slate-300 text-steelSlate text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label for="extraHoursInput" class="block text-[11px] font-semibold text-concreteGray mb-1">
+                                        Extra / Reduced Hrs (+/-)
+                                    </label>
+                                    <input id="extraHoursInput" type="number" min="-20" max="50" step="0.1" value="0.0" class="w-full px-2.5 py-1.5 rounded-lg bg-shopChalk border border-slate-300 text-steelSlate text-xs font-semibold">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appointment Slot & Calendar/Booking Link -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label for="appointmentSlotInput" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Proposed / Confirmed Appointment Slot
+                                </label>
+                                <input id="appointmentSlotInput" type="text" placeholder="e.g., Thursday, Dec 3 • 9:00 AM – 11:00 AM" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate text-sm focus:outline-none focus:border-safetyAmber">
+                            </div>
+                            <div>
+                                <label for="bookingLinkInput" class="block text-xs font-bold uppercase tracking-wider text-steelSlate mb-1">
+                                    Calendar / Booking Link (Optional)
+                                </label>
+                                <input id="bookingLinkInput" type="url" placeholder="https://calendar.app.google/your-booking-link" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-steelSlate text-sm focus:outline-none focus:border-safetyAmber">
+                            </div>
+                        </div>
+
+                        <!-- Live Calculated Labor Estimate Breakdown -->
+                        <div class="bg-steelSlate text-shopChalk rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div class="space-y-1">
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block">
+                                    Calculated Labor Estimate
+                                </span>
+                                <p id="laborBreakdownFormula" class="text-xs text-slate-300 leading-relaxed"></p>
+                                <p id="laborSlotSummary" class="text-xs text-amber-200 font-medium"></p>
+                            </div>
+                            <div class="text-left sm:text-right shrink-0">
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Labor Total</span>
+                                <span id="calculatedLaborTotal" class="font-heading text-3xl sm:text-4xl font-bold text-white">$0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Ready-to-Send SMS Replies -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                            <!-- Estimate & Availability SMS -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="estimateReplyText" class="font-heading text-base font-bold uppercase text-steelSlate">
+                                        Estimate &amp; Availability SMS
+                                    </label>
+                                    <span id="copiedEstimateBadge" class="hidden text-xs font-semibold text-emerald-700">✓ Copied</span>
+                                </div>
+                                <textarea id="estimateReplyText" rows="6" class="w-full px-3 py-2 rounded-xl bg-shopChalk border border-slate-300 text-steelSlate text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-safetyAmber"></textarea>
+                                <button id="copyEstimateReplyBtn" type="button" class="w-full bg-safetyAmber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors cursor-pointer">
+                                    Copy Estimate &amp; Availability SMS
+                                </button>
+                            </div>
+
+                            <!-- Schedule Confirmation SMS -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="scheduleReplyText" class="font-heading text-base font-bold uppercase text-steelSlate">
+                                        Schedule Confirmation SMS
+                                    </label>
+                                    <span id="copiedScheduleBadge" class="hidden text-xs font-semibold text-emerald-700">✓ Copied</span>
+                                </div>
+                                <textarea id="scheduleReplyText" rows="6" class="w-full px-3 py-2 rounded-xl bg-shopChalk border border-slate-300 text-steelSlate text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-safetyAmber"></textarea>
+                                <button id="copyScheduleReplyBtn" type="button" class="w-full bg-steelSlate hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors cursor-pointer">
+                                    Copy Schedule Confirmation SMS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Main Public Customer Site -->
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="metallic-card-surface text-shopChalk border-b border-slate-700">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-600 text-amber-400 text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                        <span>Charles City, Iowa • Neighborly Side-Job Repair</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-none text-white">
+                        Thompson's Repair Clinic
+                    </h1>
+
+                    <!-- Slogan Banner -->
+                    <div class="inline-block bg-safetyAmber text-slate-950 font-heading font-bold text-lg sm:text-2xl px-5 py-2 rounded-xl shadow-md">
+                        Skip the shop prices, keep the quality.
+                    </div>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Plain-spoken side-job repair work in <strong class="text-white">Charles City, Iowa</strong> with <strong class="text-white">Tim Thompson</strong>. Taking on repairs big and small with customer-supplied parts priced by difficulty when time opens up.
+                    </p>
+
+                    <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+                        <a href="sms:6412200062" class="inline-flex items-center justify-center bg-safetyAmber hover:bg-amberHover text-white font-heading font-bold uppercase tracking-wider text-lg px-6 py-3.5 rounded-xl shadow-lg transition-all active:scale-95">
+                            <span>Text Only: 641-220-0062</span>
+                        </a>
+                        <a href="#intake-helper" class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-shopChalk border border-slate-600 font-semibold px-5 py-3.5 rounded-xl transition-colors text-base">
+                            <span>Start Request Helper</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Garage Bay Status Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/90 border border-slate-600 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                            <span class="font-heading uppercase tracking-wider text-sm text-amber-400 font-bold">
+                                Charles City Garage Status
+                            </span>
+                            <span class="text-xs text-slate-400">Text Only: 641-220-0062</span>
+                        </div>
+
+                        <div id="publicBayCard" class="bg-slate-900/90 border border-emerald-500/40 rounded-xl p-4 flex items-start gap-3.5">
+                            <span id="publicBay
+    <!-- Footer -->
+    <footer class="bg-steelSlate text-shopChalk border-t-4 border-safetyAmber">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-heading text-xl font-bold uppercase tracking-wide text-white">
+                    Thompson's Repair Clinic
+                </p>
+                <p class="text-amber-400 text-sm font-medium">
+                    Skip the shop prices, keep the quality.
+                </p>
+                <p class="text-slate-400 text-xs mt-1">
+                    Tim Thompson • Charles City, Iowa • Text Only: 641-220-0062
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="sms:6412200062" class="bg-safetyAmber hover:bg-amberHover text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
+                    Text Only: 641-220-0062
+                </a>
+                <button id="footerAdminBtn" type="button" aria-label="Open Admin Quote & Scheduling Workspace" class="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-600 text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer">
+                    Admin
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const ADMIN_PASSCODE = '6412';
+
+            function copyToClipboard(text, onDone) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                try {
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (ok && typeof onDone === 'function') onDone();
+                } catch (err) {
+                    document.body.removeChild(ta);
+                    console.error('Copy error:', err);
+                }
+            }
+
+            function initApp() {
+                // Pre-loaded sample jobs in Quote Queue so user can test immediately
+                let queueItems = [
+                    {
+                        id: 'sample-1',
+                        customerName: 'Mike',
+                        vehicle: '2012 Chevy Silverado 1500',
+                        job: 'Front brake pads & rotors',
+                        partsStatus: 'Yes — Have customer-supplied parts on hand',
+                        partsNote: 'New front pads & rotors ready; driver side grinding',
+                        preferredWindow: 'Thursday morning or after 4 PM',
+                        manualHours: 1.5,
+                        difficulty: 'moderate',
+                        extraHours: 0.0,
+                        flatAdjustment: 0,
+                        slot: 'Thursday, Dec 3 • 9:00 AM',
+                        bookingLink: ''
+                    },
+                    {
+                        id: 'sample-2',
+                        customerName: 'Sarah',
+                        vehicle: '2016 Honda CR-V',
+                        job: 'Alternator / starter / battery',
+                        partsStatus: 'Yes — Have customer-supplied parts on hand',
+                        partsNote: 'Customer-supplied alternator in trunk',
+                        preferredWindow: 'Saturday morning',
+                        manualHours: 1.8,
+                        difficulty: 'easy',
+                        extraHours: 0.0,
+                        flatAdjustment: 0,
+                        slot: 'Saturday, Dec 5 • 8:30 AM',
+                        bookingLink: ''
+                    }
+                ];
+
+                let activeQueueId = queueItems[0].id;
+                let isAdminUnlocked = false;
+                let isBayOpen = true;
+
+                // --- Public Intake Elements ---
+                const loadSampleRequestBtn = document.getElementById('loadSampleRequestBtn');
+                const custNameInput = document.getElementById('custNameInput');
+                const custVehicleInput = document.getElementById('custVehicleInput');
+                const custJobSelect = document
+                function loadItemIntoEditor(id) {
+                    activeQueueId = id;
+                    const item = getActiveItem();
+                    if (!item) return;
+
+                    if (activeJobTitle) {
+                        activeJobTitle.textContent = `${item.customerName} — ${item.vehicle}`;
+                    }
+                    if (activeJobSub) {
+                        activeJobSub.textContent = `${item.job} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''} • Preferred: ${item.preferredWindow}`;
+                    }
+                    if (manualHoursInput) manualHoursInput.value = item.manualHours;
+                    if (manualDifficultySelect) manualDifficultySelect.value = item.difficulty || 'easy';
+                    if (extraHoursInput) extraHoursInput.value = item.extraHours || 0;
+                    if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
+                    if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
+                    if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
+
+                    renderQuoteQueue();
+                    recalculateQuoteAndReplies();
+                }
+
+                function renderQuoteQueue() {
+                    if (headerQueueBadge) headerQueueBadge.textContent = String(queueItems.length);
+                    if (queueCountLabel) queueCountLabel.textContent = String(queueItems.length);
+                    if (!quoteQueueList) return;
+
+                    quoteQueueList.innerHTML = '';
+                    queueItems.forEach((item) => {
+                        const isSelected = item.id === activeQueueId;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = isSelected
+                            ? 'w-full text-left p-3.5 rounded-xl bg-steelSlate text-shopChalk border-2 border-safetyAmber shadow transition-colors cursor-pointer space-y-1'
+                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-steelSlate border border-slate-200 transition-colors cursor-pointer space-y-1';
+
+                        btn.innerHTML =
+                            `<div class="flex items-center justify-between gap-2">` +
+                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-amber-400' : 'text-steelSlate'}">${item.customerName} • ${item.vehicle}</span>` +
+                            `</div>` +
+                            `<p class="text-xs font-medium ${isSelected ? 'text-white' : 'text-slate-700'}">${item.job}</p>` +
+                            `<p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-concreteGray'} truncate">${item.partsStatus}</p>` +
+                            `<p class="text-[11px] ${isSelected ? 'text-amber-200' : 'text-slate-500'}">Prefers: ${item.preferredWindow}</p>`;
+
+                        btn.addEventListener('click', () => {
+                            loadItemIntoEditor(item.id);
+                            setAdminBanner(`Loaded ${item.customerName}'s ${item.vehicle} request into quote & schedule builder.`, 'success');
+                        });
+
+                        quoteQueueList.appendChild(btn);
+                    });
+                }
+
+                if (sendToQueueBtn) {
+                    sendToQueueBtn.addEventListener('click', () => {
+                        const newId = 'req-' + Date.now();
+                        const newEntry = {
+                            id: newId,
+                            customerName: (custNameInput && custNameInput.value.trim()) || 'Neighbor',
+                            vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
+                            job: (custJobSelect && custJobSelect.value) || 'Repair request',
+                            partsStatus: (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts',
+                            partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
+                            preferredWindow: (custWindowInput && custWindowInput.value.trim()) || 'Flexible / text to coordinate',
+                            manualHours: 1.5,
+                            difficulty: 'easy',
+                            extraHours: 0.0,
+                            flatAdjustment: 0,
+                            slot: (custWindowInput && custWindowInput.value.trim()) || 'To be confirmed',
+                            bookingLink: bookingLinkInput ? bookingLinkInput.value.trim() : ''
+                        };
+
+                        queueItems.unshift(newEntry);
+                        activeQueueId = newId;
+                        renderQuoteQueue();
+                        loadItemIntoEditor(newId);
+                        showIntakeFeedback(`✓ Sent ${newEntry.customerName}'s ${newEntry.vehicle} request to the Admin Quote Queue.`);
+                    });
+                }
+
+                function openAdminPanel() {
+                    if (!adminSection) return;
+                    adminSection.classList.remove('hidden');
+                    adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    if (isAdminUnlocked) {
+                        if (adminPasscodeGate) adminPasscodeGate.classList.add('

@@ -845,9 +845,13 @@
                     });
                 }
 
-                function openAdminPanel() {
+                function openAdminPanel(fromPopstate) {
                     if (!adminSection) return;
+                    const wasHidden = adminSection.classList.contains('hidden');
                     adminSection.classList.remove('hidden');
+                    if (wasHidden && !fromPopstate && window.history && window.history.pushState) {
+                        window.history.pushState({ adminOpen: true }, '', '#admin');
+                    }
                     adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
                     if (isAdminUnlocked) {
@@ -869,10 +873,19 @@
                     }
                 }
 
-                function closeAdminPanel() {
+                function closeAdminPanel(fromPopstate) {
                     if (!adminSection) return;
                     adminSection.classList.add('hidden');
+                    if (!fromPopstate && window.history && window.history.state && window.history.state.adminOpen) {
+                        window.history.back();
+                    }
                 }
+
+                window.addEventListener('popstate', () => {
+                    if (adminSection && !adminSection.classList.contains('hidden')) {
+                        closeAdminPanel(true);
+                    }
+                });
 
                 function unlockAdmin() {
                     const code = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
@@ -905,9 +918,9 @@
                     setAdminBanner('Admin workspace locked. Enter passcode 6412 to unlock.', 'neutral');
                 }
 
-                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminPanel);
-                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminPanel);
-                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', closeAdminPanel);
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminPanel(false));
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => openAdminPanel(false));
+                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', () => closeAdminPanel(false));
                 if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', unlockAdmin);
                 if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdmin);
 
@@ -1016,12 +1029,20 @@
                 loadItemIntoEditor(activeQueueId);
             }
 
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initApp);
-            } else {
+            function startWithHashCheck() {
                 initApp();
+                if (window.location.hash === '#admin') {
+                    const sec = document.getElementById('adminSection');
+                    if (sec) sec.classList.remove('hidden');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', startWithHashCheck);
+            } else {
+                startWithHashCheck();
             }
         })();
     </script>
 </body>
-                  </html>
+                                                    </html>

@@ -109,7 +109,7 @@
             <div class="flex items-center gap-2">
                 <button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
                     <span>Admin</span>
-                    <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">2</span>
+                    <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">0</span>
                 </button>
                 <a href="sms:6412200062" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition-colors">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
@@ -415,8 +415,8 @@
                     Build a ready-to-send appointment request for <strong class="text-flyerGold">641-220-0062</strong> (Mon–Fri, 4:00 PM – 10:00 PM).
                 </p>
             </div>
-            <button id="loadSampleRequestBtn" type="button" class="text-xs sm:text-sm font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
-                Load Sample Request
+            <button id="clearIntakeBtn" type="button" class="text-xs sm:text-sm font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
+                Clear Fields
             </button>
         </div>
 
@@ -425,11 +425,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="custNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Your Name</label>
-                        <input id="custNameInput" type="text" placeholder="e.g., Mike" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                        <input id="custNameInput" type="text" placeholder="Customer name" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                     <div>
                         <label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Vehicle or Equipment</label>
-                        <input id="custVehicleInput" type="text" placeholder="e.g., 2012 Chevy Silverado 1500" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                        <input id="custVehicleInput" type="text" placeholder="Year, make, model, or equipment" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                 </div>
 
@@ -437,11 +437,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-flyerGold mb-1">Engine / Powerplant Description</label>
-                        <input id="custEngineDescInput" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, Tecumseh 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                        <input id="custEngineDescInput" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                     <div>
                         <label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Model / VIN Notes (Optional)</label>
-                        <input id="custEngineSpecInput" type="text" placeholder="e.g., Auto trans, 4x4, or engine code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                        <input id="custEngineSpecInput" type="text" placeholder="Drivetrain, trans, or model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
                 </div>
 
@@ -475,7 +475,7 @@
 
                 <div>
                     <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Notes / Symptoms / Parts Info</label>
-                    <input id="custPartsNoteInput" type="text" placeholder="e.g., Have pads & rotors in box; front right squealing" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                    <input id="custPartsNoteInput" type="text" placeholder="Parts on hand, symptoms, or notes" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                 </div>
                 <p class="text-[11px] text-concreteGray leading-relaxed">
                     1-Bay Shop • By Appointment Only (Mon–Fri 4 PM–10 PM). Cash upon pickup only; $50/day storage fee after 24 hrs. Customer-supplied parts carry manufacturer/seller warranties only.
@@ -501,7 +501,7 @@
                         </button>
                     </div>
                     <button id="sendToQueueBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
-                        Log into Admin 1-Bay Quote Queue (Shop Use)
+                        Log &amp; Save to Admin 1-Bay Quote Queue
                     </button>
                     <p id="intakeFeedbackMsg" class="hidden text-xs font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-700 rounded-lg px-3 py-2"></p>
                 </div>
@@ -523,6 +523,16 @@
                     <select aria-label="Filter ledger by year" class="ledger-year-select bg-steelPanel text-white border border-slate-600 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
                         <option value="all">All Years</option>
                     </select>
+                    <button id="saveAllShopDataBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                        Save All Data
+                    </button>
+                    <button id="exportBackupJsonBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-flyerGold border border-flyerGold/50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                        Backup JSON
+                    </button>
+                    <button id="importBackupJsonBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                        Restore JSON
+                    </button>
+                    <input id="importBackupFileInput" type="file" accept="application/json,.json" class="hidden">
                     <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
                         Export Tax CSV
                     </button>
@@ -542,7 +552,7 @@
             <!-- Passcode Gate -->
             <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Enter your shop passcode to manage 1-bay availability, hours of operation, labor quotes, completed jobs, and financial splits.</p>
+                <p class="text-xs text-slate-300">Enter your shop passcode to manage 1-bay availability, hours of operation, $85/hr labor quotes, completed jobs, and financial splits.</p>
                 <div class="flex gap-2">
                     <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
                     <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
@@ -558,7 +568,7 @@
                 <!-- Admin Navigation Tabs -->
                 <div class="flex flex-wrap gap-2 bg-steelPanel p-2 rounded-xl border border-brushedSteel">
                     <button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
-                        1-Bay Queue &amp; Quotes (<span id="tabQueueCount">2</span>)
+                        1-Bay Queue &amp; Quotes (<span id="tabQueueCount">0</span>)
                     </button>
                     <button id="tabCompletedBtn" type="button" data-admin-tab="completed" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
                         Completed Work (<span id="tabCompletedCount">0</span>)
@@ -653,7 +663,7 @@
                         <div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="font-heading text-base font-bold uppercase text-white">Incoming Requests</h3>
-                                <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2 py-0.5 rounded-full">2</span>
+                                <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2 py-0.5 rounded-full">0</span>
                             </div>
                             <div id="quoteQueueList" class="space-y-2.5"></div>
                         </div>
@@ -662,18 +672,23 @@
                             <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Selected 1-Bay Job</span>
-                                    <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">Mike — 2012 Chevy Silverado 1500</h3>
-                                    <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5"></p>
+                                    <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">No Active Jobs in Queue</h3>
+                                    <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5">Log a customer request from Text Intake to build a quote or book a 1-bay slot.</p>
                                 </div>
-                                <button id="markJobCompleteBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer shrink-0">
-                                    ✓ Mark Completed &amp; Log Pay
-                                </button>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button id="saveJobQuoteBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                                        Save Job
+                                    </button>
+                                    <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                                        ✓ Mark Completed &amp; Log Pay
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <div>
                                     <label for="baseLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Rate ($/hr)</label>
-                                    <input id="baseLaborRateInput" type="number" step="5" value="65" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                                    <input id="baseLaborRateInput" type="number" step="5" value="85" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
                                 </div>
                                 <div>
                                     <label for="manualHoursInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Hours</label>
@@ -746,7 +761,7 @@
                                     <p id="laborSlotSummary" class="text-xs text-slate-400"></p>
                                 </div>
                                 <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-flyerGold">
-                                    $97.50
+                                    $127.50
                                 </div>
                             </div>
 
@@ -941,7 +956,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v11';
+            const STORAGE_KEY = 'trc_shop_settings_v12';
 
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -989,47 +1004,85 @@
                 return match ? match[1] : '';
             }
 
-            function loadSavedState() {
-                const defaults = {
+            function getDefaultState() {
+                return {
                     bayMode: 'appointment',
                     activeDays: [1, 2, 3, 4, 5],
                     openTime: '16:00',
                     closeTime: '22:00',
                     hoursLabel: 'Mon – Fri: 4:00 PM – 10:00 PM',
+                    baseLaborRate: 85,
+                    easyMult: 1.0,
+                    moderateMult: 1.25,
+                    hardMult: 1.5,
+                    paymentMethod: 'Cash upon pickup only',
+                    paymentHandle: '',
                     taxPercent: 25,
                     shopFeePercent: 15,
                     takeHomePercent: 60,
                     fedBracket: 0.12,
                     selectedYear: String(new Date().getFullYear()),
+                    queueItems: [],
                     completedJobs: []
                 };
+            }
+
+            function sanitizeState(rawObj) {
+                const defaults = getDefaultState();
+                const parsed = rawObj && typeof rawObj === 'object' ? rawObj : {};
+                const cleanQueue = Array.isArray(parsed.queueItems)
+                    ? parsed.queueItems.filter((item) => item && typeof item === 'object')
+                    : defaults.queueItems;
+                const cleanCompleted = Array.isArray(parsed.completedJobs)
+                    ? parsed.completedJobs.filter((job) => job && typeof job === 'object')
+                    : defaults.completedJobs;
+
+                return {
+                    bayMode: ['appointment', 'open', 'booked'].includes(parsed.bayMode) ? parsed.bayMode : defaults.bayMode,
+                    activeDays: Array.isArray(parsed.activeDays) && parsed.activeDays.length ? parsed.activeDays : defaults.activeDays,
+                    openTime: parsed.openTime || defaults.openTime,
+                    closeTime: parsed.closeTime || defaults.closeTime,
+                    hoursLabel: parsed.hoursLabel || defaults.hoursLabel,
+                    baseLaborRate: Number.isFinite(Number(parsed.baseLaborRate)) && Number(parsed.baseLaborRate) > 0
+                        ? Number(parsed.baseLaborRate)
+                        : defaults.baseLaborRate,
+                    easyMult: Number.isFinite(Number(parsed.easyMult)) && Number(parsed.easyMult) > 0
+                        ? Number(parsed.easyMult)
+                        : defaults.easyMult,
+                    moderateMult: Number.isFinite(Number(parsed.moderateMult)) && Number(parsed.moderateMult) > 0
+                        ? Number(parsed.moderateMult)
+                        : defaults.moderateMult,
+                    hardMult: Number.isFinite(Number(parsed.hardMult)) && Number(parsed.hardMult) > 0
+                        ? Number(parsed.hardMult)
+                        : defaults.hardMult,
+                    paymentMethod: parsed.paymentMethod || defaults.paymentMethod,
+                    paymentHandle: typeof parsed.paymentHandle === 'string' ? parsed.paymentHandle : defaults.paymentHandle,
+                    taxPercent: Number.isFinite(Number(parsed.taxPercent)) ? Number(parsed.taxPercent) : defaults.taxPercent,
+                    shopFeePercent: Number.isFinite(Number(parsed.shopFeePercent)) ? Number(parsed.shopFeePercent) : defaults.shopFeePercent,
+                    takeHomePercent: Number.isFinite(Number(parsed.takeHomePercent)) ? Number(parsed.takeHomePercent) : defaults.takeHomePercent,
+                    fedBracket: Number.isFinite(Number(parsed.fedBracket)) ? Number(parsed.fedBracket) : defaults.fedBracket,
+                    selectedYear: parsed.selectedYear ? String(parsed.selectedYear) : defaults.selectedYear,
+                    queueItems: cleanQueue,
+                    completedJobs: cleanCompleted
+                };
+            }
+
+            function loadSavedState() {
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('trc_shop_settings_v10');
-                    if (!raw) return defaults;
-                    const parsed = JSON.parse(raw);
-                    return {
-                        bayMode: ['appointment', 'open', 'booked'].includes(parsed.bayMode) ? parsed.bayMode : defaults.bayMode,
-                        activeDays: Array.isArray(parsed.activeDays) && parsed.activeDays.length ? parsed.activeDays : defaults.activeDays,
-                        openTime: parsed.openTime || defaults.openTime,
-                        closeTime: parsed.closeTime || defaults.closeTime,
-                        hoursLabel: parsed.hoursLabel || defaults.hoursLabel,
-                        taxPercent: Number.isFinite(Number(parsed.taxPercent)) ? Number(parsed.taxPercent) : defaults.taxPercent,
-                        shopFeePercent: Number.isFinite(Number(parsed.shopFeePercent)) ? Number(parsed.shopFeePercent) : defaults.shopFeePercent,
-                        takeHomePercent: Number.isFinite(Number(parsed.takeHomePercent)) ? Number(parsed.takeHomePercent) : defaults.takeHomePercent,
-                        fedBracket: Number.isFinite(Number(parsed.fedBracket)) ? Number(parsed.fedBracket) : defaults.fedBracket,
-                        selectedYear: parsed.selectedYear ? String(parsed.selectedYear) : defaults.selectedYear,
-                        completedJobs: Array.isArray(parsed.completedJobs) ? parsed.completedJobs : defaults.completedJobs
-                    };
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return getDefaultState();
+                    return sanitizeState(JSON.parse(raw));
                 } catch (e) {
-                    return defaults;
+                    return getDefaultState();
                 }
             }
 
             function persistState(state) {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    return true;
                 } catch (e) {
-                    // Ignore storage errors
+                    return false;
                 }
             }
 
@@ -1097,50 +1150,12 @@
             }
 
             function initApp() {
-                const state = loadSavedState();
-
-                const queueItems = [
-                    {
-                        id: 'sample-1',
-                        customerName: 'Mike',
-                        vehicle: '2012 Chevy Silverado 1500',
-                        engineDesc: '5.3L V8',
-                        engineSpec: '4x4 Crew Cab',
-                        job: 'Front brake pads & rotors',
-                        partsStatus: 'Yes — Have customer-supplied parts on hand',
-                        partsNote: 'New front pads & rotors in box',
-                        preferredWindow: 'Next available Mon–Fri evening (4 PM – 10 PM)',
-                        manualHours: 1.5,
-                        difficulty: 'moderate',
-                        extraHours: 0.0,
-                        flatAdjustment: 0,
-                        slot: '',
-                        bookingLink: ''
-                    },
-                    {
-                        id: 'sample-2',
-                        customerName: 'Sarah',
-                        vehicle: '2016 Honda CR-V',
-                        engineDesc: '2.4L 4-Cyl',
-                        engineSpec: 'EX AWD',
-                        job: 'Alternator / starter / battery replacement',
-                        partsStatus: 'Yes — Have customer-supplied parts on hand',
-                        partsNote: 'Remanufactured alternator on hand',
-                        preferredWindow: 'Weekday evening after 5:00 PM',
-                        manualHours: 1.5,
-                        difficulty: 'easy',
-                        extraHours: 0.0,
-                        flatAdjustment: 0,
-                        slot: '',
-                        bookingLink: ''
-                    }
-                ];
-
-                let activeQueueId = queueItems[0].id;
+                let state = loadSavedState();
+                let activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
                 let isAdminUnlocked = false;
                 let activeAdminTab = 'queue';
 
-                const loadSampleRequestBtn = document.getElementById('loadSampleRequestBtn');
+                const clearIntakeBtn = document.getElementById('clearIntakeBtn');
                 const custNameInput = document.getElementById('custNameInput');
                 const custVehicleInput = document.getElementById('custVehicleInput');
                 const custEngineDescInput = document.getElementById('custEngineDescInput');
@@ -1161,6 +1176,10 @@
                 const adminSection = document.getElementById('adminSection');
                 const closeAdminSectionBtn = document.getElementById('closeAdminSectionBtn');
                 const adminQuickLockBtn = document.getElementById('adminQuickLockBtn');
+                const saveAllShopDataBtn = document.getElementById('saveAllShopDataBtn');
+                const exportBackupJsonBtn = document.getElementById('exportBackupJsonBtn');
+                const importBackupJsonBtn = document.getElementById('importBackupJsonBtn');
+                const importBackupFileInput = document.getElementById('importBackupFileInput');
                 const adminStatusBanner = document.getElementById('adminStatusBanner');
                 const adminPasscodeGate = document.getElementById('adminPasscodeGate');
                 const adminWorkspaceBody = document.getElementById('adminWorkspaceBody');
@@ -1197,6 +1216,7 @@
                 const quoteQueueList = document.getElementById('quoteQueueList');
                 const activeJobTitle = document.getElementById('activeJobTitle');
                 const activeJobSub = document.getElementById('activeJobSub');
+                const saveJobQuoteBtn = document.getElementById('saveJobQuoteBtn');
                 const markJobCompleteBtn = document.getElementById('markJobCompleteBtn');
 
                 const baseLaborRateInput = document.getElementById('baseLaborRateInput');
@@ -1257,6 +1277,112 @@
 
                 if (compDateInput && !compDateInput.value) {
                     compDateInput.value = new Date().toISOString().slice(0, 10);
+                }
+
+                function syncRateAndPricingInputsFromState() {
+                    if (baseLaborRateInput) baseLaborRateInput.value = state.baseLaborRate;
+                    if (easyMultInput) easyMultInput.value = state.easyMult;
+                    if (moderateMultInput) moderateMultInput.value = state.moderateMult;
+                    if (hardMultInput) hardMultInput.value = state.hardMult;
+                    if (paymentMethodSelect) paymentMethodSelect.value = state.paymentMethod;
+                    if (paymentHandleInput) paymentHandleInput.value = state.paymentHandle;
+                }
+
+                function saveAllCurrentShopData(customMsg) {
+                    const active = getActiveItem();
+                    const calc = computeCurrentLaborTotal();
+                    state.baseLaborRate = calc.baseRate;
+                    state.easyMult = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || 1.0);
+                    state.moderateMult = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || 1.25);
+                    state.hardMult = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || 1.5);
+                    state.paymentMethod = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
+                    state.paymentHandle = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
+
+                    if (active) {
+                        active.manualHours = calc.manualHrs;
+                        active.extraHours = calc.extraHrs;
+                        active.difficulty = calc.diffKey;
+                        active.flatAdjustment = calc.flatAdj;
+                        active.slot = appointmentSlotInput ? appointmentSlotInput.value.trim() : active.slot;
+                        active.bookingLink = bookingLinkInput ? bookingLinkInput.value.trim() : active.bookingLink;
+                    }
+
+                    const ok = persistState(state);
+                    if (ok) {
+                        setAdminBanner(customMsg || 'Saved all shop settings, $85/hr rate, queue, completed work, and financials on this device.', 'success');
+                    } else {
+                        setAdminBanner('Could not write to browser storage.', 'error');
+                    }
+                }
+
+                if (saveAllShopDataBtn) {
+                    saveAllShopDataBtn.addEventListener('click', () => saveAllCurrentShopData());
+                }
+
+                if (saveJobQuoteBtn) {
+                    saveJobQuoteBtn.addEventListener('click', () => {
+                        recalculateQuoteAndReplies();
+                        saveAllCurrentShopData('Saved active job quote, slot, and $85/hr pricing to storage.');
+                    });
+                }
+
+                if (exportBackupJsonBtn) {
+                    exportBackupJsonBtn.addEventListener('click', () => {
+                        saveAllCurrentShopData();
+                        const payload = {
+                            app: 'ThompsonsRepairClinic',
+                            version: 12,
+                            exportedAt: new Date().toISOString(),
+                            data: state
+                        };
+                        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        const stamp = new Date().toISOString().slice(0, 10);
+                        link.href = url;
+                        link.download = `Thompsons-Repair-Clinic-Backup-${stamp}.json`;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(url);
+                        setAdminBanner(`Exported full JSON backup (${stamp}). Keep this file to restore anytime without re-entering data.`, 'success');
+                    });
+                }
+
+                if (importBackupJsonBtn && importBackupFileInput) {
+                    importBackupJsonBtn.addEventListener('click', () => {
+                        importBackupFileInput.value = '';
+                        importBackupFileInput.click();
+                    });
+
+                    importBackupFileInput.addEventListener('change', (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = (ev) => {
+                            try {
+                                const parsed = JSON.parse(String(ev.target.result || '{}'));
+                                const rawData = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+                                state = sanitizeState(rawData);
+                                persistState(state);
+                                activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+
+                                syncYearDropdowns();
+                                syncSplitInputsFromState();
+                                syncRateAndPricingInputsFromState();
+                                syncHoursUI();
+                                syncBayDisplay();
+                                renderQuoteQueue();
+                                loadItemIntoEditor(activeQueueId);
+                                renderCompletedWork();
+                                renderFinancials();
+                                setAdminBanner(`Restored backup from "${file.name}" (${state.completedJobs.length} completed jobs, ${state.queueItems.length} queue items).`, 'success');
+                            } catch (err) {
+                                setAdminBanner('Invalid backup file. Please select a valid JSON backup.', 'error');
+                            }
+                        };
+                        reader.readAsText(file);
+                    });
                 }
 
                 function getAvailableYears() {
@@ -1438,12 +1564,6 @@
 
                 function populateCustomerAndAdminSlots() {
                     const upcoming = generateUpcomingSlots(state, 6);
-                    if (upcoming.length > 0 && queueItems.length > 0) {
-                        if (!queueItems[0].slot) queueItems[0].slot = upcoming[0].earlySlot;
-                        if (queueItems[1] && !queueItems[1].slot) {
-                            queueItems[1].slot = upcoming[Math.min(1, upcoming.length - 1)].midSlot;
-                        }
-                    }
 
                     if (custWindowSelect) {
                         const prevVal = custWindowSelect.value;
@@ -1490,7 +1610,8 @@
                                 if (appointmentSlotInput && chosen) {
                                     appointmentSlotInput.value = chosen;
                                     recalculateQuoteAndReplies();
-                                    setAdminBanner(`Assigned 1-bay slot "${chosen}" to active job & updated SMS replies.`, 'success');
+                                    persistState(state);
+                                    setAdminBanner(`Assigned & saved 1-bay slot "${chosen}" to active job.`, 'success');
                                 }
                             });
                         });
@@ -1568,17 +1689,15 @@
                     }
                 });
 
-                if (loadSampleRequestBtn) {
-                    loadSampleRequestBtn.addEventListener('click', () => {
-                        if (custNameInput) custNameInput.value = 'Mike';
-                        if (custVehicleInput) custVehicleInput.value = '2012 Chevy Silverado 1500';
-                        if (custEngineDescInput) custEngineDescInput.value = '5.3L V8';
-                        if (custEngineSpecInput) custEngineSpecInput.value = '4x4 Crew Cab';
-                        if (custJobSelect) custJobSelect.value = 'Front brake pads & rotors';
-                        if (custPartsStatusSelect) custPartsStatusSelect.value = 'Yes — Have customer-supplied parts on hand';
-                        if (custPartsNoteInput) custPartsNoteInput.value = 'New front pads & rotors in box; driver side grinding';
+                if (clearIntakeBtn) {
+                    clearIntakeBtn.addEventListener('click', () => {
+                        if (custNameInput) custNameInput.value = '';
+                        if (custVehicleInput) custVehicleInput.value = '';
+                        if (custEngineDescInput) custEngineDescInput.value = '';
+                        if (custEngineSpecInput) custEngineSpecInput.value = '';
+                        if (custPartsNoteInput) custPartsNoteInput.value = '';
                         refreshCustomerPreview();
-                        showIntakeFeedback('Loaded sample request with engine description (5.3L V8).');
+                        showIntakeFeedback('Cleared text intake fields.');
                     });
                 }
 
@@ -1603,20 +1722,20 @@
                 }
 
                 function getActiveItem() {
-                    return queueItems.find((item) => item.id === activeQueueId) || queueItems[0] || null;
+                    return state.queueItems.find((item) => item.id === activeQueueId) || state.queueItems[0] || null;
                 }
 
                 function getDifficultyMultiplier(key) {
-                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || 1.0);
-                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || 1.25);
-                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || 1.5);
+                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || state.easyMult || 1.0);
+                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || state.moderateMult || 1.25);
+                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || state.hardMult || 1.5);
                     if (key === 'moderate') return { mult: modM, label: 'Moderate' };
                     if (key === 'hard') return { mult: hardM, label: 'Hard / Rusted or Severe' };
                     return { mult: easyM, label: 'Easy / Standard' };
                 }
 
                 function computeCurrentLaborTotal() {
-                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || 0);
+                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || state.baseLaborRate || 85);
                     const manualHrs = Math.max(0, parseFloat(manualHoursInput && manualHoursInput.value) || 0);
                     const extraHrs = parseFloat(extraHoursInput && extraHoursInput.value) || 0;
                     const effectiveHrs = Math.max(0, manualHrs + extraHrs);
@@ -1633,6 +1752,8 @@
                     const totalStr = calc.total.toFixed(2);
                     const adjStr = calc.flatAdj >= 0 ? `+$${calc.flatAdj.toFixed(2)}` : `-$${Math.abs(calc.flatAdj).toFixed(2)}`;
                     const extraStr = calc.extraHrs >= 0 ? `+${calc.extraHrs.toFixed(1)} hr` : `${calc.extraHrs.toFixed(1)} hr`;
+
+                    state.baseLaborRate = calc.baseRate;
 
                     if (active) {
                         active.manualHours = calc.manualHrs;
@@ -1694,7 +1815,7 @@
                 }
 
                 function updateBadges() {
-                    const qLen = queueItems.length;
+                    const qLen = state.queueItems.length;
                     const cLen = getYearFilteredJobs().length;
                     if (headerQueueBadge) headerQueueBadge.textContent = String(qLen);
                     if (queueCountLabel) queueCountLabel.textContent = String(qLen);
@@ -1707,7 +1828,7 @@
                     const item = getActiveItem();
                     if (!item) {
                         if (activeJobTitle) activeJobTitle.textContent = 'No Active Jobs in Queue';
-                        if (activeJobSub) activeJobSub.textContent = 'New requests from Text Intake or sample queue will appear here.';
+                        if (activeJobSub) activeJobSub.textContent = 'Log a customer request from Text Intake to build a quote or book a 1-bay slot.';
                         if (markJobCompleteBtn) markJobCompleteBtn.classList.add('hidden');
                         recalculateQuoteAndReplies();
                         return;
@@ -1737,12 +1858,12 @@
                     if (!quoteQueueList) return;
                     quoteQueueList.innerHTML = '';
 
-                    if (queueItems.length === 0) {
-                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">Queue is empty. Log a request from Text Intake above.</p>';
+                    if (state.queueItems.length === 0) {
+                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">No jobs in queue. Use Quick Text Intake to log and save a request.</p>';
                         return;
                     }
 
-                    queueItems.forEach((item) => {
+                    state.queueItems.forEach((item) => {
                         const isSelected = item.id === activeQueueId;
                         const btn = document.createElement('button');
                         btn.type = 'button';
@@ -1787,12 +1908,12 @@
                             partsCost: 0,
                             transferred: false
                         });
+
+                        const idx = state.queueItems.findIndex((q) => q.id === active.id);
+                        if (idx !== -1) state.queueItems.splice(idx, 1);
+                        activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+
                         persistState(state);
-
-                        const idx = queueItems.findIndex((q) => q.id === active.id);
-                        if (idx !== -1) queueItems.splice(idx, 1);
-                        activeQueueId = queueItems.length ? queueItems[0].id : null;
-
                         syncYearDropdowns();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
@@ -1808,7 +1929,7 @@
                         const chosenSlot = (custWindowSelect && custWindowSelect.value) || state.hoursLabel;
                         const newEntry = {
                             id: newId,
-                            customerName: (custNameInput && custNameInput.value.trim()) || 'Neighbor',
+                            customerName: (custNameInput && custNameInput.value.trim()) || 'Customer',
                             vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
                             engineDesc: (custEngineDescInput && custEngineDescInput.value.trim()) || 'Engine not listed',
                             engineSpec: (custEngineSpecInput && custEngineSpecInput.value.trim()) || '',
@@ -1824,11 +1945,12 @@
                             bookingLink: bookingLinkInput ? bookingLinkInput.value.trim() : ''
                         };
 
-                        queueItems.unshift(newEntry);
+                        state.queueItems.unshift(newEntry);
                         activeQueueId = newId;
+                        persistState(state);
                         renderQuoteQueue();
                         loadItemIntoEditor(newId);
-                        showIntakeFeedback(`✓ Logged ${newEntry.customerName}'s ${newEntry.vehicle} (${newEntry.engineDesc}) into Admin Queue.`);
+                        showIntakeFeedback(`✓ Saved ${newEntry.customerName}'s ${newEntry.vehicle} (${newEntry.engineDesc}) into Admin Queue.`);
                     });
                 }
 
@@ -1904,7 +2026,7 @@
                 if (addCompletedJobBtn) {
                     addCompletedJobBtn.addEventListener('click', () => {
                         const chosenDate = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
-                        const cust = (compCustomerInput && compCustomerInput.value.trim()) || 'Walk-In Customer';
+                        const cust = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
                         const veh = (compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment';
                         const eng = (compEngineInput && compEngineInput.value.trim()) || 'Not specified';
                         const desc = (compJobInput && compJobInput.value.trim()) || 'Light repair / maintenance';
@@ -2156,7 +2278,7 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Unlocked Admin Queue, Completed Work & Financials Workspace.', 'success');
+                        setAdminBanner('Unlocked Admin Queue, Completed Work & Financials Workspace ($85/hr base rate).', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderCompletedWork();
@@ -2307,8 +2429,14 @@
                     paymentHandleInput
                 ].forEach((el) => {
                     if (el) {
-                        el.addEventListener('input', recalculateQuoteAndReplies);
-                        el.addEventListener('change', recalculateQuoteAndReplies);
+                        el.addEventListener('input', () => {
+                            recalculateQuoteAndReplies();
+                            persistState(state);
+                        });
+                        el.addEventListener('change', () => {
+                            recalculateQuoteAndReplies();
+                            persistState(state);
+                        });
                     }
                 });
 
@@ -2338,6 +2466,7 @@
 
                 syncYearDropdowns();
                 syncSplitInputsFromState();
+                syncRateAndPricingInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
                 renderQuoteQueue();

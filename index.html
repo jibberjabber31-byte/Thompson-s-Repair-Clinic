@@ -561,7 +561,7 @@
                         1-Bay Queue &amp; Quotes (<span id="tabQueueCount">2</span>)
                     </button>
                     <button id="tabCompletedBtn" type="button" data-admin-tab="completed" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                        Completed Work (<span id="tabCompletedCount">1</span>)
+                        Completed Work (<span id="tabCompletedCount">0</span>)
                     </button>
                     <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
                         Financials &amp; Payout Split
@@ -923,7 +923,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v9';
+            const STORAGE_KEY = 'trc_shop_settings_v10';
 
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -983,19 +983,7 @@
                     takeHomePercent: 60,
                     fedBracket: 0.12,
                     selectedYear: String(new Date().getFullYear()),
-                    completedJobs: [
-                        {
-                            id: 'done-1',
-                            date: '2026-12-01',
-                            customerName: 'Dave',
-                            vehicle: '2008 GMC Savana 2500',
-                            engineDesc: '6.0L V8',
-                            job: 'Alternator / starter / battery replacement',
-                            grossPaid: 140,
-                            partsCost: 0,
-                            transferred: false
-                        }
-                    ]
+                    completedJobs: []
                 };
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1801,6 +1789,18 @@
                     });
                 }
 
+                function deleteCompletedJob(jobId) {
+                    const idx = state.completedJobs.findIndex((j) => j.id === jobId);
+                    if (idx === -1) return;
+                    const removed = state.completedJobs[idx];
+                    state.completedJobs.splice(idx, 1);
+                    persistState(state);
+                    syncYearDropdowns();
+                    renderCompletedWork();
+                    renderFinancials();
+                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed ledger and tax calculations.`, 'success');
+                }
+
                 function renderCompletedWork() {
                     updateBadges();
                     if (!completedWorkList) return;
@@ -1815,7 +1815,7 @@
 
                     if (filtered.length === 0) {
                         const yrText = state.selectedYear === 'all' ? '' : ` for ${state.selectedYear}`;
-                        completedWorkList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No matching completed work records found${yrText}.</p>`;
+                        completedWorkList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No completed work records${yrText}.</p>`;
                         return;
                     }
 
@@ -1834,11 +1834,21 @@
                             `</div>` +
                             `<p class="text-xs text-slate-700">${job.job}</p>` +
                             `</div>` +
-                            `<div class="text-left sm:text-right shrink-0 space-y-0.5">` +
+                            `<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">` +
+                            `<div class="text-left sm:text-right space-y-0.5">` +
                             `<div class="font-heading text-lg font-bold text-gunmetal">$${c.gross.toFixed(2)} Collected</div>` +
                             `<div class="text-[11px] text-slate-500">Parts: $${c.parts.toFixed(2)} • Net: $${c.net.toFixed(2)} • Est. SE+Fed Tax: $${c.estCombinedTax.toFixed(2)}</div>` +
+                            `</div>` +
+                            `<button type="button" data-delete-job="${job.id}" class="delete-job-btn bg-red-100 hover:bg-red-200 text-red-800 border border-red-300 font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>` +
                             `</div>`;
                         completedWorkList.appendChild(row);
+                    });
+
+                    completedWorkList.querySelectorAll('.delete-job-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const jid = btn.getAttribute('data-delete-job');
+                            if (jid) deleteCompletedJob(jid);
+                        });
                     });
                 }
 
@@ -2278,4 +2288,4 @@
         })();
     </script>
 </body>
-    </html>
+                            </html>

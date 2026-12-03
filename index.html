@@ -186,7 +186,7 @@
                                 </span>
                             </div>
                             <p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
-                                Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will send you open bay times.
+                                Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.
                             </p>
                         </div>
                     </div>
@@ -235,9 +235,9 @@
                     <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Booking Process</h3>
                     <ul class="text-sm text-slate-200 space-y-1.5">
                         <li>• Submit your request online (no texting)</li>
-                        <li>• Share when you're generally available</li>
+                        <li>• Include your email &amp; general availability</li>
                         <li>• Bring your parts—no retail parts markup</li>
-                        <li>• Confirm an open 1-bay slot &amp; labor quote</li>
+                        <li>• Receive your labor estimate &amp; open times via email</li>
                         <li>• Pay cash upon pickup</li>
                     </ul>
                 </div>
@@ -315,7 +315,7 @@
                         Request Service
                     </h2>
                     <p class="text-concreteGray text-sm">
-                        Online requests only—share your vehicle or small engine details and general availability.
+                        Online requests only—I will <strong class="text-white">email your labor estimate and available bay times</strong> once reviewed.
                     </p>
                 </div>
                 <button id="clearIntakeBtn" type="button" class="text-xs font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
@@ -337,8 +337,8 @@
                     </div>
 
                     <div>
-                        <label for="custReplyContactInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Email or Best Callback Window</label>
-                        <input id="custReplyContactInput" name="reply_contact" type="text" placeholder="you@example.com or best time to call" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                        <label for="custReplyContactInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Email Address (For Estimate &amp; Open Bay Times)</label>
+                        <input id="custReplyContactInput" name="reply_contact" type="email" placeholder="you@example.com" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
 
                     <div>
@@ -412,10 +412,13 @@
 
                 <div class="bg-gunmetal rounded-xl border border-brushedSteel p-4 sm:p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between gap-2">
                             <label for="customerRequestPreview" class="text-xs font-bold uppercase tracking-wider text-flyerGold">Request Summary</label>
-                            <span class="text-[11px] text-concreteGray">Shop Sends Open Times</span>
+                            <span class="text-[11px] text-concreteGray">Estimate &amp; Times Emailed</span>
                         </div>
+                        <p class="text-xs text-slate-300">
+                            Once submitted, I will review your request and <strong class="text-white">email your labor estimate and available 1-bay appointment times</strong>.
+                        </p>
                         <textarea id="customerRequestPreview" rows="10" readonly class="w-full rounded-lg border border-slate-700 bg-steelPanel p-3 text-xs text-white font-mono leading-relaxed focus:outline-none"></textarea>
                     </div>
 
@@ -940,7 +943,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v22';
+            const STORAGE_KEY = 'trc_shop_settings_v23';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
@@ -1089,6 +1092,7 @@
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY)
+                        || localStorage.getItem('trc_shop_settings_v22')
                         || localStorage.getItem('trc_shop_settings_v21')
                         || localStorage.getItem('trc_shop_settings_v20')
                         || localStorage.getItem('trc_shop_settings_v19')
@@ -1559,7 +1563,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 22,
+                            version: 23,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -1861,13 +1865,13 @@
                 function buildCustomerRequestSummary() {
                     const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
                     const phone = (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided';
-                    const replyContact = (custReplyContactInput && custReplyContactInput.value.trim()) || 'Reply via site';
+                    const replyContact = (custReplyContactInput && custReplyContactInput.value.trim()) || 'Email not entered yet';
                     const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
                     const engineDesc = (custEngineDescInput && custEngineDescInput.value.trim()) || '[Engine Description]';
                     const engineSpec = (custEngineSpecInput && custEngineSpecInput.value.trim()) || '';
                     const job = (custJobSelect && custJobSelect.value) || '[Job Needed]';
                     const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
-                    const availabilityNote = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting open bay options';
+                    const availabilityNote = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
                     const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
 
                     const engineLine = engineSpec ? `${engineDesc} (${engineSpec})` : engineDesc;
@@ -1876,12 +1880,13 @@
                         `Service Request — Thompson's Repair Clinic\n` +
                         `Customer: ${name}\n` +
                         `Phone: ${phone}\n` +
-                        `Contact / Callback: ${replyContact}\n` +
+                        `Email for Estimate & Times: ${replyContact}\n` +
                         `Vehicle / Equipment: ${vehicle}\n` +
                         `Engine: ${engineLine}\n` +
                         `Job Needed: ${job}\n` +
                         `Parts: ${partsStatus} (${partsNote})\n` +
                         `Availability: ${availabilityNote}\n` +
+                        `Follow-Up: Shop will email estimate & available times\n` +
                         `Policy Acknowledged: Yes`
                     );
                 }
@@ -1995,14 +2000,14 @@
                         }
 
                         const newId = 'req-' + Date.now();
-                        const availText = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting open bay options';
+                        const availText = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
                         const todayIso = new Date().toISOString().slice(0, 10);
                         const defaultTime = state.openTime || '16:00';
                         const newEntry = {
                             id: newId,
                             customerName: (custNameInput && custNameInput.value.trim()) || 'Customer',
                             phone: (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided',
-                            replyContact: (custReplyContactInput && custReplyContactInput.value.trim()) || 'Reply via site',
+                            replyContact: (custReplyContactInput && custReplyContactInput.value.trim()) || 'Email not provided',
                             vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
                             engineDesc: (custEngineDescInput && custEngineDescInput.value.trim()) || 'Engine not listed',
                             engineSpec: (custEngineSpecInput && custEngineSpecInput.value.trim()) || '',
@@ -2043,7 +2048,7 @@
                         clearFormFieldsOnly();
 
                         const alertNote = alertsSent.length ? ` (${alertsSent.join(' + ')} sent)` : '';
-                        showIntakeFeedback(`✓ Request received for ${newEntry.customerName} (${newEntry.vehicle})${alertNote}. I will send open bay times based on your availability.`);
+                        showIntakeFeedback(`✓ Request received for ${newEntry.customerName} (${newEntry.vehicle})${alertNote}. I will email your estimate and available bay times based on your availability.`);
                     });
                 }
 
@@ -2153,7 +2158,7 @@
                             `• Estimated Labor: $${totalStr} (${calc.effectiveHrs.toFixed(1)} hrs • ${calc.diffInfo.label})\n` +
                             `• ${availLine}\n` +
                             `${policyLines}${bookingLine}\n\n` +
-                            `Reply if this slot works for you and we'll lock it in, or let me know another time within my hours that fits better.\n\n` +
+                            `Reply to this email if this slot works for you and we'll lock it in, or let me know another time within my hours that fits better.\n\n` +
                             `Thank you,\n` +
                             `Tim Thompson\n` +
                             `Thompson's Repair Clinic • Charles City, IA`;
@@ -2166,7 +2171,7 @@
                             `• Shop Hours: ${state.hoursLabel} (by appointment)\n` +
                             `• Payment: ${payLine}\n` +
                             `• Pickup Window: Please pick up within 24 hours of this notice ($50/day storage fee applies after 24 hours unless arranged ahead of time).\n\n` +
-                            `Let me know when you plan to swing by.\n\n` +
+                            `Reply to let me know when you plan to swing by.\n\n` +
                             `Thank you,\n` +
                             `Tim Thompson\n` +
                             `Thompson's Repair Clinic • Charles City, IA`;
@@ -2198,7 +2203,7 @@
 
                     const engPart = item.engineDesc ? ` • Engine: ${item.engineDesc}${item.engineSpec ? ` (${item.engineSpec})` : ''}` : '';
                     const phonePart = item.phone ? ` • Phone: ${item.phone}` : '';
-                    const contactPart = item.replyContact ? ` • Contact: ${item.replyContact}` : '';
+                    const contactPart = item.replyContact ? ` • Email: ${item.replyContact}` : '';
                     const availPart = item.availabilityNote ? ` • Availability: ${item.availabilityNote}` : '';
                     if (activeJobTitle) {
                         activeJobTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
@@ -2680,7 +2685,7 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will send open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will email your estimate and open bay times.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
@@ -2698,7 +2703,7 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${state.hoursLabel}</span> by appointment—share your availability for the next opening.`;
+                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${state.hoursLabel}</span> by appointment—submit a request and I will email your estimate and the next opening.`;
                         }
                     } else {
                         if (adminBayStatusText) {
@@ -2716,7 +2721,7 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will send you open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
                         }
                     }
                     recalculateQuoteAndReplies();
@@ -2839,4 +2844,4 @@
         })();
     </script>
 </body>
-    </html>
+                                                                                                                                                                                                         </html>

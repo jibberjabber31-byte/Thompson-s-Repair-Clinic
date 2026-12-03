@@ -824,8 +824,8 @@
                     <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-6 shadow-lg">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Payment Allocation &amp; Tax Buckets</span>
-                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financial Delegation Ledger</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">All Financials &amp; Running Totals</span>
+                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financial Ledger &amp; Running Totals</h3>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select aria-label="Filter financials by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
@@ -873,31 +873,49 @@
                             </div>
                         </div>
 
+                        <!-- Primary Running Totals Cards -->
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                             <div class="bg-gunmetal text-white rounded-xl p-4 space-y-1">
-                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Gross Collected</span>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Running Gross Collected</span>
                                 <div id="finGrossTotal" class="font-heading text-2xl font-bold text-white">$0.00</div>
-                                <p id="finPartsReimbTotal" class="text-[11px] text-slate-400">Parts Reimb: $0.00</p>
+                                <p id="finPartsReimbTotal" class="text-[11px] text-slate-400">Parts Reimb: $0.00 • Net: $0.00</p>
                             </div>
                             <div class="bg-red-950/90 text-white rounded-xl p-4 border border-red-700/60 space-y-1">
-                                <span id="finTaxLabel" class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Reserve Split Taxes (25%)</span>
+                                <span id="finTaxLabel" class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Running Tax Reserve (25%)</span>
                                 <div id="finTaxTotal" class="font-heading text-2xl font-bold text-red-200">$0.00</div>
                                 <p id="finEstTaxBreakdown" class="text-[11px] text-red-300/80">Est. SE: $0.00 • Fed: $0.00</p>
                             </div>
                             <div class="bg-amber-950/90 text-white rounded-xl p-4 border border-amber-600/60 space-y-1">
-                                <span id="finShopLabel" class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Shop Fees (15%)</span>
+                                <span id="finShopLabel" class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Running Shop Fees (15%)</span>
                                 <div id="finShopTotal" class="font-heading text-2xl font-bold text-flyerGold">$0.00</div>
                                 <p class="text-[11px] text-amber-200/80">Supplies, heat, tools &amp; gear</p>
                             </div>
                             <div class="bg-emerald-950/90 text-white rounded-xl p-4 border border-emerald-600/60 space-y-1">
-                                <span id="finTakeHomeLabel" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Take-Home (60%)</span>
+                                <span id="finTakeHomeLabel" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Running Take-Home (60%)</span>
                                 <div id="finTakeHomeTotal" class="font-heading text-2xl font-bold text-emerald-200">$0.00</div>
                                 <p class="text-[11px] text-emerald-300/80">Personal pay after splits</p>
                             </div>
                         </div>
 
+                        <!-- Running Allocation & Transfer Tracker -->
+                        <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-flyerGold">Running Cash Allocation Tracker</span>
+                                <p id="finAllocationSummary" class="text-xs text-slate-300">
+                                    0 of 0 jobs marked Moved • Allocated: $0.00 • Remaining to Move: $0.00
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3 text-xs font-bold shrink-0">
+                                <span id="finMovedAmountBadge" class="bg-emerald-900/80 text-emerald-200 border border-emerald-700 px-3 py-1.5 rounded-lg">Moved: $0.00</span>
+                                <span id="finRemainingAmountBadge" class="bg-amber-900/80 text-amber-200 border border-amber-700 px-3 py-1.5 rounded-lg">Still to Move: $0.00</span>
+                            </div>
+                        </div>
+
                         <div class="space-y-2.5">
-                            <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Job-by-Job Payment Delegation &amp; Tax Estimates</h4>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Chronological Running Ledger (Job-by-Job + Cumulative Totals)</h4>
+                                <span class="text-[11px] text-slate-500">Ordered chronologically so running totals add up job by job</span>
+                            </div>
                             <div id="financialJobBreakdownList" class="space-y-2.5"></div>
                         </div>
                     </div>
@@ -923,7 +941,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v10';
+            const STORAGE_KEY = 'trc_shop_settings_v11';
 
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -986,7 +1004,7 @@
                     completedJobs: []
                 };
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('trc_shop_settings_v10');
                     if (!raw) return defaults;
                     const parsed = JSON.parse(raw);
                     return {
@@ -1232,6 +1250,9 @@
                 const finShopTotal = document.getElementById('finShopTotal');
                 const finTakeHomeLabel = document.getElementById('finTakeHomeLabel');
                 const finTakeHomeTotal = document.getElementById('finTakeHomeTotal');
+                const finAllocationSummary = document.getElementById('finAllocationSummary');
+                const finMovedAmountBadge = document.getElementById('finMovedAmountBadge');
+                const finRemainingAmountBadge = document.getElementById('finRemainingAmountBadge');
                 const financialJobBreakdownList = document.getElementById('financialJobBreakdownList');
 
                 if (compDateInput && !compDateInput.value) {
@@ -1310,23 +1331,40 @@
                         'Gross Collected ($)',
                         'Shop Parts Cost ($)',
                         'Schedule C Net Profit ($)',
+                        'Running Gross Collected ($)',
+                        'Running Net Profit ($)',
                         'Est. Self-Employment Tax 14.13% ($)',
                         'Est. Federal Bracket (%)',
                         'Est. Federal Income Tax ($)',
                         'Est. Combined SE + Fed Tax ($)',
                         'Reserve Split Taxes (%)',
                         'Reserve Split Tax Amount ($)',
+                        'Running Tax Reserve ($)',
                         'Shop Fees Split (%)',
                         'Shop Fees Amount ($)',
+                        'Running Shop Fees ($)',
                         'Owner Take-Home Split (%)',
                         'Owner Take-Home Amount ($)',
+                        'Running Take-Home ($)',
                         'Funds Moved / Allocated'
                     ];
 
                     const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
-                    const rows = jobsToExport.map((job) => {
+                    const sortedJobs = [...jobsToExport].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+                    let runGross = 0;
+                    let runNet = 0;
+                    let runTax = 0;
+                    let runShop = 0;
+                    let runHome = 0;
+
+                    const rows = sortedJobs.map((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
+                        runGross += c.gross;
+                        runNet += c.net;
+                        runTax += c.reserveTaxAmt;
+                        runShop += c.shopAmt;
+                        runHome += c.homeAmt;
                         const yr = extractJobYear(job.date);
                         return [
                             job.date || '',
@@ -1338,16 +1376,21 @@
                             c.gross.toFixed(2),
                             c.parts.toFixed(2),
                             c.net.toFixed(2),
+                            runGross.toFixed(2),
+                            runNet.toFixed(2),
                             c.estSeTax.toFixed(2),
                             `${Math.round(c.fedRate * 100)}%`,
                             c.estFedTax.toFixed(2),
                             c.estCombinedTax.toFixed(2),
                             `${state.taxPercent}%`,
                             c.reserveTaxAmt.toFixed(2),
+                            runTax.toFixed(2),
                             `${state.shopFeePercent}%`,
                             c.shopAmt.toFixed(2),
+                            runShop.toFixed(2),
                             `${state.takeHomePercent}%`,
                             c.homeAmt.toFixed(2),
+                            runHome.toFixed(2),
                             job.transferred ? 'Yes' : 'No'
                         ].map(escapeCSV).join(',');
                     });
@@ -1364,7 +1407,7 @@
                     document.body.removeChild(link);
                     URL.revokeObjectURL(url);
 
-                    setAdminBanner(`Exported ${jobsToExport.length} record(s) for ${fileSuffix} to CSV.`, 'success');
+                    setAdminBanner(`Exported ${jobsToExport.length} record(s) for ${fileSuffix} to CSV with running totals.`, 'success');
                 }
 
                 document.querySelectorAll('[data-export-csv="true"]').forEach((btn) => {
@@ -1798,7 +1841,7 @@
                     syncYearDropdowns();
                     renderCompletedWork();
                     renderFinancials();
-                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed ledger and tax calculations.`, 'success');
+                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed ledger and running totals.`, 'success');
                 }
 
                 function renderCompletedWork() {
@@ -1814,7 +1857,7 @@
                     });
 
                     if (filtered.length === 0) {
-                        const yrText = state.selectedYear === 'all' ? '' : ` for ${state.selectedYear}`;
+                        const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
                         completedWorkList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No completed work records${yrText}.</p>`;
                         return;
                     }
@@ -1822,6 +1865,7 @@
                     completedWorkList.innerHTML = '';
                     filtered.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
+                        const yrTag = extractJobYear(job.date) || 'N/A';
 
                         const row = document.createElement('div');
                         row.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
@@ -1829,6 +1873,7 @@
                             `<div class="space-y-1">` +
                             `<div class="flex flex-wrap items-center gap-2">` +
                             `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${job.customerName} — ${job.vehicle}</span>` +
+                            `<span class="text-[11px] font-bold bg-gunmetal text-flyerGold px-2 py-0.5 rounded">Tax Year ${yrTag}</span>` +
                             `<span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Engine: ${job.engineDesc || 'N/A'}</span>` +
                             `<span class="text-[11px] text-slate-500">${job.date}</span>` +
                             `</div>` +
@@ -1894,7 +1939,7 @@
                         syncYearDropdowns();
                         renderCompletedWork();
                         renderFinancials();
-                        setAdminBanner(`Saved completed job for ${cust} (${chosenDate}, $${gross.toFixed(2)}) and updated Financials.`, 'success');
+                        setAdminBanner(`Saved completed job for ${cust} (${chosenDate}, $${gross.toFixed(2)}) and updated running totals.`, 'success');
                     });
                 }
 
@@ -1921,54 +1966,76 @@
                 function renderFinancials() {
                     updateSplitSumIndicator();
 
-                    if (finTaxLabel) finTaxLabel.textContent = `Reserve Split Taxes (${state.taxPercent}%)`;
-                    if (finShopLabel) finShopLabel.textContent = `Shop Fees (${state.shopFeePercent}%)`;
-                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Take-Home (${state.takeHomePercent}%)`;
+                    if (finTaxLabel) finTaxLabel.textContent = `Running Tax Reserve (${state.taxPercent}%)`;
+                    if (finShopLabel) finShopLabel.textContent = `Running Shop Fees (${state.shopFeePercent}%)`;
+                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Running Take-Home (${state.takeHomePercent}%)`;
 
                     const yearJobs = getYearFilteredJobs();
+                    const chronologicalJobs = [...yearJobs].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
                     let grossSum = 0;
                     let partsSum = 0;
+                    let netSum = 0;
                     let reserveTaxSum = 0;
                     let shopSum = 0;
                     let homeSum = 0;
                     let seTaxSum = 0;
                     let fedTaxSum = 0;
+                    let movedTotal = 0;
+                    let movedCount = 0;
 
                     if (financialJobBreakdownList) {
                         financialJobBreakdownList.innerHTML = '';
-                        if (yearJobs.length === 0) {
-                            const yrText = state.selectedYear === 'all' ? '' : ` for ${state.selectedYear}`;
+                        if (chronologicalJobs.length === 0) {
+                            const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
                             financialJobBreakdownList.innerHTML = `<p class="text-xs text-slate-500 py-3 text-center">No completed jobs in this ledger${yrText}.</p>`;
                         }
                     }
 
-                    yearJobs.forEach((job) => {
+                    chronologicalJobs.forEach((job, idx) => {
                         const c = calculateJobTaxAndSplit(job, state);
 
                         grossSum += c.gross;
                         partsSum += c.parts;
+                        netSum += c.net;
                         reserveTaxSum += c.reserveTaxAmt;
                         shopSum += c.shopAmt;
                         homeSum += c.homeAmt;
                         seTaxSum += c.estSeTax;
                         fedTaxSum += c.estFedTax;
 
+                        if (job.transferred) {
+                            movedTotal += c.gross;
+                            movedCount += 1;
+                        }
+
                         if (financialJobBreakdownList) {
                             const card = document.createElement('div');
-                            card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3';
+                            card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2';
                             card.innerHTML =
+                                `<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">` +
                                 `<div class="space-y-0.5">` +
-                                `<div class="font-bold text-xs text-gunmetal">${job.date} • ${job.customerName} — ${job.vehicle} <span class="text-slate-500 font-normal">(${job.engineDesc || 'N/A'})</span></div>` +
+                                `<div class="font-bold text-xs text-gunmetal">#${idx + 1} • ${job.date} • ${job.customerName} — ${job.vehicle} <span class="text-slate-500 font-normal">(${job.engineDesc || 'N/A'})</span></div>` +
                                 `<div class="text-[11px] text-slate-600">${job.job} • Gross: $${c.gross.toFixed(2)} | Parts: $${c.parts.toFixed(2)} | Net: $${c.net.toFixed(2)} | Est. SE: $${c.estSeTax.toFixed(2)} + Fed (${Math.round(c.fedRate * 100)}%): $${c.estFedTax.toFixed(2)}</div>` +
                                 `</div>` +
                                 `<div class="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">` +
-                                `<span class="bg-red-100 text-red-800 px-2.5 py-1 rounded">Tax Split: $${c.reserveTaxAmt.toFixed(2)}</span>` +
+                                `<span class="bg-red-100 text-red-800 px-2.5 py-1 rounded">Tax: $${c.reserveTaxAmt.toFixed(2)}</span>` +
                                 `<span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded">Shop: $${c.shopAmt.toFixed(2)}</span>` +
-                                `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded">Take-Home: $${c.homeAmt.toFixed(2)}</span>` +
+                                `<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded">Home: $${c.homeAmt.toFixed(2)}</span>` +
                                 `<label class="inline-flex items-center gap-1 text-[11px] text-slate-700 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">` +
                                 `<input type="checkbox" class="job-transfer-cb accent-emerald-600" data-id="${job.id}" ${job.transferred ? 'checked' : ''}> Moved` +
                                 `</label>` +
+                                `</div>` +
+                                `</div>` +
+                                `<div class="pt-1.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">` +
+                                `<span>Running Totals After Job #${idx + 1}:</span>` +
+                                `<div class="flex flex-wrap items-center gap-3">` +
+                                `<span>Gross: <strong class="text-gunmetal">$${grossSum.toFixed(2)}</strong></span>` +
+                                `<span>Net: <strong class="text-gunmetal">$${netSum.toFixed(2)}</strong></span>` +
+                                `<span>Tax Reserve: <strong class="text-red-800">$${reserveTaxSum.toFixed(2)}</strong></span>` +
+                                `<span>Shop: <strong class="text-amber-900">$${shopSum.toFixed(2)}</strong></span>` +
+                                `<span>Take-Home: <strong class="text-emerald-800">$${homeSum.toFixed(2)}</strong></span>` +
+                                `</div>` +
                                 `</div>`;
                             financialJobBreakdownList.appendChild(card);
                         }
@@ -1982,17 +2049,24 @@
                                 if (target) {
                                     target.transferred = cb.checked;
                                     persistState(state);
+                                    renderFinancials();
                                 }
                             });
                         });
                     }
 
+                    const remainingTotal = Math.max(0, grossSum - movedTotal);
                     if (finGrossTotal) finGrossTotal.textContent = `$${grossSum.toFixed(2)}`;
-                    if (finPartsReimbTotal) finPartsReimbTotal.textContent = `Parts Reimb: $${partsSum.toFixed(2)}`;
+                    if (finPartsReimbTotal) finPartsReimbTotal.textContent = `Parts Reimb: $${partsSum.toFixed(2)} • Net: $${netSum.toFixed(2)}`;
                     if (finTaxTotal) finTaxTotal.textContent = `$${reserveTaxSum.toFixed(2)}`;
                     if (finEstTaxBreakdown) finEstTaxBreakdown.textContent = `Est. SE: $${seTaxSum.toFixed(2)} • Fed: $${fedTaxSum.toFixed(2)}`;
                     if (finShopTotal) finShopTotal.textContent = `$${shopSum.toFixed(2)}`;
                     if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${homeSum.toFixed(2)}`;
+                    if (finAllocationSummary) {
+                        finAllocationSummary.textContent = `${movedCount} of ${chronologicalJobs.length} jobs marked Moved • Total Collected: $${grossSum.toFixed(2)} • Allocated: $${movedTotal.toFixed(2)} • Remaining to Move: $${remainingTotal.toFixed(2)}`;
+                    }
+                    if (finMovedAmountBadge) finMovedAmountBadge.textContent = `Moved: $${movedTotal.toFixed(2)}`;
+                    if (finRemainingAmountBadge) finRemainingAmountBadge.textContent = `Still to Move: $${remainingTotal.toFixed(2)}`;
                 }
 
                 [taxPercentInput, shopFeePercentInput, takeHomePercentInput].forEach((inp) => {
@@ -2042,7 +2116,7 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Admin workspace unlocked. Bay status, hours, completed jobs, and splits are saved on this device.', 'success');
+                        setAdminBanner('Admin workspace unlocked. Bay status, hours, completed jobs, and running financial totals are saved on this device.', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderCompletedWork();
@@ -2288,4 +2362,4 @@
         })();
     </script>
 </body>
-                            </html>
+    </html>

@@ -631,7 +631,11 @@
                                     Save Notification Config
                                 </button>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Notification Email</label>
+                                    <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" placeholder="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono bg-white">
+                                </div>
                                 <div>
                                     <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Access Key (Email Alerts)</label>
                                     <input id="web3formsKeyInput" type="text" placeholder="Paste Web3Forms access key" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono bg-white">
@@ -642,7 +646,7 @@
                                 </div>
                             </div>
                             <p class="text-[11px] text-slate-500">
-                                Submissions always save to the Admin Queue on this device; adding a Web3Forms key or ntfy/webhook URL sends an instant alert whenever a customer submits.
+                                Submissions always save to the Admin Queue on this device; adding a Web3Forms key sends alerts to <strong class="text-gunmetal">jibberjabber31@gmail.com</strong> (or your configured address), and a webhook URL sends instant push alerts.
                             </p>
                         </div>
 
@@ -842,7 +846,7 @@
                                         <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Estimate &amp; 1-Bay Slot Reply</label>
                                         <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
-                                    <textarea id="estimateReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                    <textarea id="estimateReplyText" rows="8" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                     <div class="grid grid-cols-2 gap-2">
                                         <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
                                             Reply to Customer
@@ -858,7 +862,7 @@
                                         <label for="scheduleReplyText" class="text-xs font-bold uppercase text-gunmetal">2. Appointment Confirmation Reply</label>
                                         <span id="copiedScheduleBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
-                                    <textarea id="scheduleReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                    <textarea id="scheduleReplyText" rows="8" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                     <div class="grid grid-cols-2 gap-2">
                                         <button id="replyScheduleDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
                                             Reply to Customer
@@ -1037,7 +1041,8 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v15';
+            const STORAGE_KEY = 'trc_shop_settings_v17';
+            const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
 
@@ -1087,7 +1092,22 @@
                 const dt = new Date(y, m - 1, d);
                 const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                return `${dayNames[dt.getDay()]}, ${monthNames[dt.getMonth()]} ${dt.getDate()}`;
+                return `${dayNames[dt.getDay()]}, ${monthNames[dt.getMonth()]} ${d}`;
+            }
+
+            function formatVehicleTitle(raw) {
+                const str = (raw || '').trim();
+                if (!str) return 'your vehicle or equipment';
+                const upperBrands = ['GMC', 'BMW', 'VW', 'RAM', 'ATV', 'UTV'];
+                return str
+                    .split(/\s+/)
+                    .map((word) => {
+                        const clean = word.toUpperCase();
+                        if (upperBrands.includes(clean)) return clean;
+                        if (/^\d{4}$/.test(word) || /^\d+(\.\d+)?[Ll]$/.test(word)) return word.toUpperCase().replace('L', 'L');
+                        return word.charAt(0).toUpperCase() + word.slice(1);
+                    })
+                    .join(' ');
             }
 
             function extractJobYear(dateStr) {
@@ -1103,6 +1123,7 @@
                     openTime: '16:00',
                     closeTime: '22:00',
                     hoursLabel: 'Mon – Fri: 4:00 PM – 10:00 PM',
+                    notificationEmail: DEFAULT_NOTIFICATION_EMAIL,
                     web3formsKey: DEFAULT_WEB3FORMS_KEY,
                     pushWebhookUrl: DEFAULT_PUSH_WEBHOOK_URL,
                     baseLaborRate: 85,
@@ -1131,12 +1152,15 @@
                     ? parsed.completedJobs.filter((job) => job && typeof job === 'object')
                     : defaults.completedJobs;
 
+                const savedEmail = typeof parsed.notificationEmail === 'string' ? parsed.notificationEmail.trim() : '';
+
                 return {
                     bayMode: ['appointment', 'open', 'booked'].includes(parsed.bayMode) ? parsed.bayMode : defaults.bayMode,
                     activeDays: Array.isArray(parsed.activeDays) && parsed.activeDays.length ? parsed.activeDays : defaults.activeDays,
                     openTime: parsed.openTime || defaults.openTime,
                     closeTime: parsed.closeTime || defaults.closeTime,
                     hoursLabel: parsed.hoursLabel || defaults.hoursLabel,
+                    notificationEmail: savedEmail || DEFAULT_NOTIFICATION_EMAIL,
                     web3formsKey: typeof parsed.web3formsKey === 'string' ? parsed.web3formsKey : defaults.web3formsKey,
                     pushWebhookUrl: typeof parsed.pushWebhookUrl === 'string' ? parsed.pushWebhookUrl : defaults.pushWebhookUrl,
                     baseLaborRate: Number.isFinite(Number(parsed.baseLaborRate)) && Number(parsed.baseLaborRate) > 0
@@ -1165,7 +1189,7 @@
 
             function loadSavedState() {
                 try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('trc_shop_settings_v16') || localStorage.getItem('trc_shop_settings_v15');
                     if (!raw) return getDefaultState();
                     return sanitizeState(JSON.parse(raw));
                 } catch (e) {
@@ -1275,6 +1299,7 @@
                 const copyRequestSummaryBtn = document.getElementById('copyRequestSummaryBtn');
                 const intakeFeedbackMsg = document.getElementById('intakeFeedbackMsg');
 
+                const notifEmailToInput = document.getElementById('notifEmailToInput');
                 const web3formsKeyInput = document.getElementById('web3formsKeyInput');
                 const pushWebhookUrlInput = document.getElementById('pushWebhookUrlInput');
                 const saveNotifSettingsBtn = document.getElementById('saveNotifSettingsBtn');
@@ -1474,7 +1499,8 @@
 
                     const email = extractCustomerEmail(active);
                     const tel = extractCustomerPhoneTel(active);
-                    const subject = encodeURIComponent(`${replyKind} — Thompson's Repair Clinic (${active.vehicle || 'Service'})`);
+                    const vehClean = formatVehicleTitle(active.vehicle);
+                    const subject = encodeURIComponent(`${replyKind} — Thompson's Repair Clinic (${vehClean})`);
                     const encodedBody = encodeURIComponent(body);
 
                     copyToClipboard(body, () => {});
@@ -1492,7 +1518,7 @@
 
                 if (replyEstimateDirectBtn && estimateReplyText) {
                     replyEstimateDirectBtn.addEventListener('click', () => {
-                        sendReplyDirectToCustomer(estimateReplyText.value, 'Estimate & 1-Bay Slot');
+                        sendReplyDirectToCustomer(estimateReplyText.value, 'Estimate & Bay Slot');
                     });
                 }
 
@@ -1503,25 +1529,28 @@
                 }
 
                 function syncNotifInputsFromState() {
+                    if (notifEmailToInput) notifEmailToInput.value = state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL;
                     if (web3formsKeyInput) web3formsKeyInput.value = state.web3formsKey || '';
                     if (pushWebhookUrlInput) pushWebhookUrlInput.value = state.pushWebhookUrl || '';
                     if (notifModeBadge) {
                         const hasEmail = Boolean((state.web3formsKey || '').trim());
                         const hasPush = Boolean((state.pushWebhookUrl || '').trim());
-                        if (hasEmail && hasPush) notifModeBadge.textContent = 'Email + Push Alert';
-                        else if (hasEmail) notifModeBadge.textContent = 'Email Alert Active';
+                        const targetEmail = (state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL).trim();
+                        if (hasEmail && hasPush) notifModeBadge.textContent = `Email (${targetEmail}) + Push`;
+                        else if (hasEmail) notifModeBadge.textContent = `Email → ${targetEmail}`;
                         else if (hasPush) notifModeBadge.textContent = 'Push Alert Active';
-                        else notifModeBadge.textContent = 'Queue + Local Alert';
+                        else notifModeBadge.textContent = `Queue • ${targetEmail}`;
                     }
                 }
 
                 if (saveNotifSettingsBtn) {
                     saveNotifSettingsBtn.addEventListener('click', () => {
+                        state.notificationEmail = (notifEmailToInput && notifEmailToInput.value.trim()) || DEFAULT_NOTIFICATION_EMAIL;
                         state.web3formsKey = web3formsKeyInput ? web3formsKeyInput.value.trim() : '';
                         state.pushWebhookUrl = pushWebhookUrlInput ? pushWebhookUrlInput.value.trim() : '';
                         persistState(state);
                         syncNotifInputsFromState();
-                        setAdminBanner('Saved notification endpoints (Web3Forms email key & push webhook URL).', 'success');
+                        setAdminBanner(`Saved notification email (${state.notificationEmail}), Web3Forms key, and push webhook URL.`, 'success');
                     });
                 }
 
@@ -1573,6 +1602,7 @@
                     state.hardMult = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || 1.5);
                     state.paymentMethod = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
                     state.paymentHandle = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
+                    if (notifEmailToInput) state.notificationEmail = notifEmailToInput.value.trim() || DEFAULT_NOTIFICATION_EMAIL;
                     if (web3formsKeyInput) state.web3formsKey = web3formsKeyInput.value.trim();
                     if (pushWebhookUrlInput) state.pushWebhookUrl = pushWebhookUrlInput.value.trim();
 
@@ -1611,7 +1641,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 15,
+                            version: 17,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -1945,11 +1975,13 @@
                     const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
                     const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
                     const windowPref = (custWindowSelect && custWindowSelect.value) || state.hoursLabel;
+                    const shopEmail = (state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL).trim();
 
                     const engineLine = engineSpec ? `${engineDesc} (${engineSpec})` : engineDesc;
 
                     return (
                         `New Service Request — Thompson's Repair Clinic\n` +
+                        `Notify Email: ${shopEmail}\n` +
                         `Customer: ${name}\n` +
                         `Phone (No Texts): ${phone}\n` +
                         `Email / Callback Note: ${replyContact}\n` +
@@ -2014,6 +2046,7 @@
 
                 async function dispatchShopNotifications(entry, summaryText) {
                     const alertsSent = [];
+                    const shopEmail = (state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL).trim();
                     const key = (state.web3formsKey || '').trim();
                     const webhook = (state.pushWebhookUrl || '').trim();
 
@@ -2024,9 +2057,11 @@
                                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                                 body: JSON.stringify({
                                     access_key: key,
+                                    to_email: shopEmail,
                                     subject: `Shop Request: ${entry.customerName} — ${entry.vehicle}`,
                                     from_name: "Thompson's Repair Clinic Site",
                                     message: summaryText,
+                                    notification_email: shopEmail,
                                     customer_name: entry.customerName,
                                     phone_number: entry.phone,
                                     reply_contact: entry.replyContact,
@@ -2036,7 +2071,7 @@
                                     preferred_slot: entry.preferredWindow
                                 })
                             });
-                            if (res.ok) alertsSent.push('email alert');
+                            if (res.ok) alertsSent.push(`email alert to ${shopEmail}`);
                         } catch (err) {
                             // Ignore network error so local queue save still succeeds
                         }
@@ -2114,9 +2149,10 @@
 
                         clearFormFieldsOnly();
 
+                        const shopEmail = (state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL).trim();
                         const alertNote = alertsSent.length
                             ? ` (${alertsSent.join(' + ')} sent)`
-                            : ' (saved to Admin Queue; add a Web3Forms key or push webhook in Admin for automatic alerts)';
+                            : ` (saved to Admin Queue; notify email set to ${shopEmail} — add a Web3Forms key or webhook in Admin for automatic sends)`;
                         showIntakeFeedback(`✓ Request received for ${newEntry.customerName} (${newEntry.vehicle})${alertNote}. Disclaimer box reset for next customer.`);
                     });
                 }
@@ -2183,13 +2219,11 @@
                             `Manual ${calc.manualHrs.toFixed(1)} hrs (${extraStr} tweak = ${calc.effectiveHrs.toFixed(1)} hrs) × $${calc.baseRate.toFixed(2)}/hr × ${calc.diffInfo.mult.toFixed(2)} (${calc.diffInfo.label}) ${adjStr} = $${totalStr}`;
                     }
 
-                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || '[Proposed Day & Time]';
+                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || 'To be confirmed';
                     const linkVal = (bookingLinkInput && bookingLinkInput.value.trim()) || '';
                     const payNote = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
                     const payTag = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
-                    const payLine = `Payment: ${payNote}${payTag ? ` (${payTag})` : ''}.`;
-                    const storageLine = 'Storage: $50/day if not picked up within 24 hrs of completion notice.';
-                    const partsDisclaimerLine = 'Note: Not responsible for customer-supplied part defects/failures (part warranty is with manufacturer/seller).';
+                    const payLine = payTag ? `${payNote} (${payTag})` : payNote;
 
                     if (laborSlotSummary) {
                         laborSlotSummary.textContent = `1-Bay Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''} • ${payNote}`;
@@ -2199,32 +2233,55 @@
                     }
 
                     const custName = (active && active.customerName) || 'there';
-                    const vehicleDesc = (active && active.vehicle) || 'your vehicle/equipment';
-                    const engineStr = (active && active.engineDesc) ? ` [${active.engineDesc}]` : '';
-                    const jobDesc = (active && active.job) || 'the repair';
+                    const vehicleClean = formatVehicleTitle(active && active.vehicle);
+                    const engineRaw = (active && active.engineDesc && active.engineDesc !== 'Engine not listed') ? active.engineDesc.trim() : '';
+                    const engineFormatted = engineRaw ? ` (${engineRaw.replace(/^\[|\]$/g, '')})` : '';
+                    const jobDesc = (active && active.job) || 'requested service';
                     const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
 
-                    let availLine = `I have 1 bay by appointment (${state.hoursLabel}) — looking at ${slotVal}.`;
+                    let availLine = `Proposed Bay Slot: ${slotVal} (1-bay shop by appointment; hours ${state.hoursLabel}).`;
                     if (state.bayMode === 'open') {
-                        availLine = `Bay time is open — looking at ${slotVal} (${state.hoursLabel}).`;
+                        availLine = `Proposed Bay Slot: ${slotVal} (Open bay time available within ${state.hoursLabel}).`;
                     } else if (state.bayMode === 'booked') {
-                        availLine = `My 1 bay is currently booked — next opening I can hold is ${slotVal}.`;
+                        availLine = `Proposed Bay Slot: ${slotVal} (Current bay is full; this is the next opening within ${state.hoursLabel}).`;
                     }
-                    const bookingLine = linkVal ? `\nBooking/calendar link: ${linkVal}` : '';
+
+                    const policyLines =
+                        `• Payment: ${payLine}.\n` +
+                        `• Pickup & Storage: Please pick up within 24 hours of completion notice ($50/day storage fee applies after 24 hours unless arranged in advance).\n` +
+                        `• Customer-Supplied Parts: Shop is not responsible for defects, misboxed items, or premature part failure; part warranties remain with the manufacturer or seller.`;
+
+                    const bookingLine = linkVal ? `\n• Scheduling Link: ${linkVal}` : '';
 
                     if (estimateReplyText) {
                         estimateReplyText.value =
-                            `Hi ${custName}, Tim at Thompson's Repair Clinic in Charles City.\n` +
-                            `For ${vehicleDesc}${engineStr} (${jobDesc}; ${partsDesc}), estimated labor is $${totalStr} (${calc.effectiveHrs.toFixed(1)} hrs, ${calc.diffInfo.label}).\n` +
-                            `${availLine} ${payLine} ${storageLine}${bookingLine}\n` +
-                            `${partsDisclaimerLine} Reply here on the site to confirm!`;
+                            `Hello ${custName},\n\n` +
+                            `Thank you for reaching out to Thompson's Repair Clinic in Charles City. Here is your labor estimate and bay availability:\n\n` +
+                            `• Vehicle / Equipment: ${vehicleClean}${engineFormatted}\n` +
+                            `• Service Needed: ${jobDesc}\n` +
+                            `• Parts Status: ${partsDesc}\n` +
+                            `• Estimated Labor: $${totalStr} (${calc.effectiveHrs.toFixed(1)} hrs • ${calc.diffInfo.label})\n` +
+                            `• ${availLine}\n` +
+                            `${policyLines}${bookingLine}\n\n` +
+                            `Please let me know if this time slot works for you.\n\n` +
+                            `Thank you,\n` +
+                            `Tim Thompson\n` +
+                            `Thompson's Repair Clinic • Charles City, IA`;
                     }
 
                     if (scheduleReplyText) {
                         scheduleReplyText.value =
-                            `Hi ${custName}, this is Tim at Thompson's Repair Clinic. You're booked in my bay for ${slotVal} on ${vehicleDesc}${engineStr} (${jobDesc}) — estimated labor $${totalStr}.\n` +
-                            `${payLine} ${storageLine} ${partsDisclaimerLine}${bookingLine}\n` +
-                            `Submit a quick note on the site if anything comes up!`;
+                            `Hello ${custName},\n\n` +
+                            `Your 1-bay appointment at Thompson's Repair Clinic is confirmed:\n\n` +
+                            `• Appointment Slot: ${slotVal}\n` +
+                            `• Vehicle / Equipment: ${vehicleClean}${engineFormatted}\n` +
+                            `• Service Needed: ${jobDesc}\n` +
+                            `• Estimated Labor: $${totalStr}\n` +
+                            `${policyLines}${bookingLine}\n\n` +
+                            `Please send a note if your plans change or if you have any questions ahead of time.\n\n` +
+                            `Thank you,\n` +
+                            `Tim Thompson\n` +
+                            `Thompson's Repair Clinic • Charles City, IA`;
                     }
                 }
 
@@ -2254,7 +2311,7 @@
                     const phonePart = item.phone ? ` • Phone: ${item.phone}` : '';
                     const contactPart = item.replyContact ? ` • Contact: ${item.replyContact}` : '';
                     if (activeJobTitle) {
-                        activeJobTitle.textContent = `${item.customerName} — ${item.vehicle}`;
+                        activeJobTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
                     }
                     if (activeJobSub) {
                         activeJobSub.textContent = `${item.job}${engPart}${phonePart}${contactPart} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''} • Preferred: ${item.preferredWindow}`;
@@ -2295,7 +2352,7 @@
 
                         btn.innerHTML =
                             `<div class="flex items-center justify-between gap-2">` +
-                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">${item.customerName} • ${item.vehicle}</span>` +
+                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">${item.customerName} • ${formatVehicleTitle(item.vehicle)}</span>` +
                             `</div>` +
                             `<p class="text-xs font-medium ${isSelected ? 'text-white' : 'text-slate-700'}">${item.job}</p>` +
                             `<p class="text-[11px] ${isSelected ? 'text-flyerGold' : 'text-amber-700'} font-semibold">${engLine}</p>` +
@@ -2303,7 +2360,7 @@
 
                         btn.addEventListener('click', () => {
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded ${item.customerName}'s ${item.vehicle} request into quote & 1-bay scheduler.`, 'success');
+                            setAdminBanner(`Loaded ${item.customerName}'s ${formatVehicleTitle(item.vehicle)} request into quote & 1-bay scheduler.`, 'success');
                         });
 
                         quoteQueueList.appendChild(btn);
@@ -2321,7 +2378,7 @@
                             id: 'done-' + Date.now(),
                             date: todayStr,
                             customerName: active.customerName,
-                            vehicle: active.vehicle,
+                            vehicle: formatVehicleTitle(active.vehicle),
                             engineDesc: active.engineDesc || 'Not listed',
                             job: active.job,
                             grossPaid: Number(calc.total.toFixed(2)),
@@ -2339,7 +2396,7 @@
                         loadItemIntoEditor(activeQueueId);
                         renderCompletedWork();
                         renderFinancials();
-                        setAdminBanner(`Moved ${active.customerName}'s ${active.vehicle} ($${calc.total.toFixed(2)}) to Completed Work & Financials.`, 'success');
+                        setAdminBanner(`Moved ${active.customerName}'s ${formatVehicleTitle(active.vehicle)} ($${calc.total.toFixed(2)}) to Completed Work & Financials.`, 'success');
                     });
                 }
 
@@ -2416,7 +2473,7 @@
                     addCompletedJobBtn.addEventListener('click', () => {
                         const chosenDate = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
                         const cust = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
-                        const veh = (compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment';
+                        const veh = formatVehicleTitle((compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment');
                         const eng = (compEngineInput && compEngineInput.value.trim()) || 'Not specified';
                         const desc = (compJobInput && compJobInput.value.trim()) || 'Light repair / maintenance';
                         const gross = Math.max(0, parseFloat(compGrossInput && compGrossInput.value) || 0);

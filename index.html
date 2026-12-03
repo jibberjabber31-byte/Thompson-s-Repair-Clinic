@@ -728,7 +728,10 @@
                                     <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">No Active Jobs in Queue</h3>
                                     <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5">Customer requests submitted on the main page appear here automatically.</p>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
+                                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                    <button id="copyResearchPromptBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                                        Copy Job for Research
+                                    </button>
                                     <button id="saveJobQuoteBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                         Save Job
                                     </button>
@@ -1041,7 +1044,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v19';
+            const STORAGE_KEY = 'trc_shop_settings_v20';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
@@ -1190,6 +1193,7 @@
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY)
+                        || localStorage.getItem('trc_shop_settings_v19')
                         || localStorage.getItem('trc_shop_settings_v18')
                         || localStorage.getItem('trc_shop_settings_v17')
                         || localStorage.getItem('trc_shop_settings_v16')
@@ -1354,6 +1358,7 @@
                 const quoteQueueList = document.getElementById('quoteQueueList');
                 const activeJobTitle = document.getElementById('activeJobTitle');
                 const activeJobSub = document.getElementById('activeJobSub');
+                const copyResearchPromptBtn = document.getElementById('copyResearchPromptBtn');
                 const saveJobQuoteBtn = document.getElementById('saveJobQuoteBtn');
                 const markJobCompleteBtn = document.getElementById('markJobCompleteBtn');
 
@@ -1534,6 +1539,23 @@
                     });
                 }
 
+                if (copyResearchPromptBtn) {
+                    copyResearchPromptBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
+                        if (!active) {
+                            setAdminBanner('Select a job in the queue first to copy research details.', 'error');
+                            return;
+                        }
+                        const eng = active.engineDesc && active.engineDesc !== 'Engine not listed'
+                            ? ` (${active.engineDesc}${active.engineSpec ? `, ${active.engineSpec}` : ''})`
+                            : (active.engineSpec ? ` (${active.engineSpec})` : '');
+                        const promptText = `Research job details for ${formatVehicleTitle(active.vehicle)}${eng}: ${active.job}. Book time, common watch-outs, and key steps?`;
+                        copyToClipboard(promptText, () => {
+                            setAdminBanner('Copied job research prompt to clipboard—paste it straight into chat.', 'success');
+                        });
+                    });
+                }
+
                 function syncNotifInputsFromState() {
                     if (notifEmailToInput) notifEmailToInput.value = state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL;
                     if (web3formsKeyInput) web3formsKeyInput.value = state.web3formsKey || '';
@@ -1638,7 +1660,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 19,
+                            version: 20,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -2912,4 +2934,4 @@
         })();
     </script>
 </body>
-                </html>
+                                </html>

@@ -52,27 +52,31 @@
 </head>
 <body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
 
+    <!-- Shared SVG Gradients -->
+    <svg class="w-0 h-0 absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="shieldMetal" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F1F5F9"/>
+                <stop offset="50%" stop-color="#94A3B8"/>
+                <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="shieldRed" x1="20" y1="14" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DC2626"/>
+                <stop offset="100%" stop-color="#7F1D1D"/>
+            </linearGradient>
+            <linearGradient id="toolChrome" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="55%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#64748B"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-gunmetal/95 backdrop-blur border-b-2 border-brushedSteel shadow-lg">
+    <header class="sticky top-0 z-40 bg-gunmetal/95 backdrop-blur border-b border-brushedSteel">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <a href="#" class="flex items-center gap-2.5 shrink-0">
-                <svg class="w-10 h-10 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="shieldMetal" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#F1F5F9"/>
-                            <stop offset="50%" stop-color="#94A3B8"/>
-                            <stop offset="100%" stop-color="#475569"/>
-                        </linearGradient>
-                        <linearGradient id="shieldRed" x1="20" y1="14" x2="60" y2="66" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#DC2626"/>
-                            <stop offset="100%" stop-color="#7F1D1D"/>
-                        </linearGradient>
-                        <linearGradient id="toolChrome" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#FFFFFF"/>
-                            <stop offset="55%" stop-color="#CBD5E1"/>
-                            <stop offset="100%" stop-color="#64748B"/>
-                        </linearGradient>
-                    </defs>
+                <svg class="w-9 h-9 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
                     <polygon points="40,12 62,25 62,51 40,68 18,51 18,25" fill="url(#shieldRed)" stroke="#1E293B" stroke-width="1.5"/>
                     <g transform="rotate(-45 40 40)">
@@ -96,11 +100,11 @@
                 </svg>
                 <div>
                     <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none text-white">Thompson's Repair Clinic</span>
-                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City Area • 1-Bay Shop</span>
+                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City • 1-Bay Shop</span>
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-300">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
                 <a href="#services" class="hover:text-flyerGold transition-colors">Services</a>
                 <a href="#hours-policy" class="hover:text-flyerGold transition-colors">Hours &amp; Policy</a>
                 <a href="#intake" class="hover:text-flyerGold transition-colors">Request Service</a>
@@ -111,182 +115,103 @@
                     <span>Admin</span>
                     <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">0</span>
                 </button>
-                <a href="#intake" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition-colors">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
+                <a href="#intake" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition-colors">
                     <span>Request Service</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <div class="h-1.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600"></div>
-
     <!-- Customer Facing Main Content -->
     <main id="customerView">
-        <section class="steel-texture text-shopChalk py-10 sm:py-14 border-b-2 border-brushedSteel relative overflow-hidden">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8 relative z-10">
-                <div class="flex flex-col items-center text-center space-y-4">
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <div>
-                            <h1 class="font-heading text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-none metallic-title drop-shadow">
-                                THOMPSON'S<br class="sm:hidden"> REPAIR CLINIC
-                            </h1>
-                        </div>
-                        <svg class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 drop-shadow-lg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Thompson's Repair Clinic Wrench and Spark Plug Shield">
-                            <polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
-                            <polygon points="40,12 62,25 62,51 40,68 18,51 18,25" fill="url(#shieldRed)" stroke="#1E293B" stroke-width="1.5"/>
-                            <g transform="rotate(-45 40 40)">
-                                <rect x="35" y="13" width="10" height="54" rx="3" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
-                                <circle cx="40" cy="14" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
-                                <rect x="37" y="6" width="6" height="9" fill="#991B1B"/>
-                                <circle cx="40" cy="66" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
-                                <rect x="37" y="65" width="6" height="9" fill="#991B1B"/>
-                            </g>
-                            <g transform="rotate(45 40 40)">
-                                <rect x="37.5" y="8" width="5" height="7" rx="1.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
-                                <rect x="34.5" y="15" width="11" height="17" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-                                <line x1="35.5" y1="20" x2="44.5" y2="20" stroke="#DC2626" stroke-width="1.8"/>
-                                <line x1="35.5" y1="24" x2="44.5" y2="24" stroke="#DC2626" stroke-width="1.8"/>
-                                <rect x="32.5" y="32" width="15" height="13" rx="1.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8"/>
-                                <rect x="35" y="45" width="10" height="14" rx="1" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
-                                <line x1="35" y1="49" x2="45" y2="49" stroke="#334155" stroke-width="1.4"/>
-                                <line x1="35" y1="53" x2="45" y2="53" stroke="#334155" stroke-width="1.4"/>
-                                <path d="M38 59 V66 H43 V63" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
-                            </g>
-                        </svg>
+        <!-- Streamlined Hero -->
+        <section class="steel-texture text-shopChalk py-10 sm:py-12 border-b border-brushedSteel">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-center md:text-left space-y-2.5">
+                        <h1 class="font-heading text-4xl sm:text-5xl font-bold uppercase tracking-tight leading-none metallic-title">
+                            Thompson's Repair Clinic
+                        </h1>
+                        <p class="text-base sm:text-lg font-semibold text-white">
+                            <span class="text-flyerGold">Skip</span> the shop prices, keep the quality.
+                        </p>
+                        <p class="text-xs sm:text-sm text-concreteGray">
+                            Brakes • Suspension • Tune-Ups • Diagnostics • Small Engines • Charles City Area
+                        </p>
                     </div>
 
-                    <div class="inline-flex items-center justify-center relative max-w-full">
-                        <span class="hidden sm:inline-block w-6 h-8 bg-flyerGold -mr-2 [clip-path:polygon(0_0,100%_0,100%_100%,0_100%,45%_50%)]"></span>
-                        <div class="bg-white text-gunmetal font-bold text-sm sm:text-lg px-5 sm:px-8 py-2 rounded-sm shadow-lg border-y-2 border-flyerGold tracking-tight">
-                            <span class="text-safetyAmber font-extrabold">Skip</span> the shop prices, keep the quality.
-                        </div>
-                        <span class="hidden sm:inline-block w-6 h-8 bg-flyerGold -ml-2 [clip-path:polygon(0_0,100%_0,55%_50%,100%_100%,0_100%)]"></span>
-                    </div>
-                </div>
-
-                <div class="max-w-3xl mx-auto">
-                    <svg class="w-full h-auto max-h-40 mx-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 820 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pickup truck and sedan garage silhouette">
-                        <ellipse cx="410" cy="176" rx="390" ry="10" fill="#07090D"/>
-                        <g fill="#0A0D12" stroke="#334155" stroke-width="1.5">
-                            <path d="M42 146 L42 104 L188 104 L196 56 L284 56 L306 96 L396 104 L402 146 Z"/>
-                            <path d="M206 66 L242 66 L242 94 L198 94 Z" fill="#1E2633" stroke="none"/>
-                            <path d="M250 66 L278 66 L295 94 L250 94 Z" fill="#1E2633" stroke="none"/>
-                            <rect x="34" y="136" width="16" height="12" rx="3" fill="#1E293B"/>
-                            <rect x="392" y="136" width="16" height="12" rx="3" fill="#1E293B"/>
-                            <circle cx="115" cy="148" r="28" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
-                            <circle cx="115" cy="148" r="14" fill="#1E2633" stroke="#64748B" stroke-width="1.5"/>
-                            <circle cx="332" cy="148" r="28" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
-                            <circle cx="332" cy="148" r="14" fill="#1E2633" stroke="#64748B" stroke-width="1.5"/>
-                        </g>
-                        <g fill="#0A0D12" stroke="#334155" stroke-width="1.5">
-                            <path d="M385 148 L394 114 L468 102 L538 72 L646 72 L706 104 L768 114 L776 148 Z"/>
-                            <path d="M490 100 L542 79 L588 79 L588 100 Z" fill="#1E2633" stroke="none"/>
-                            <path d="M596 79 L642 79 L686 100 L596 100 Z" fill="#1E2633" stroke="none"/>
-                            <path d="M394 118 L414 115 L410 123 L392 124 Z" fill="#F5B316" stroke="none" opacity="0.85"/>
-                            <circle cx="468" cy="148" r="26" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
-                            <circle cx="468" cy="148" r="14" fill="#1E2633" stroke="#64748B" stroke-width="1.5"/>
-                            <circle cx="702" cy="148" r="26" fill="#07090D" stroke="#475569" stroke-width="2.5"/>
-                            <circle cx="702" cy="148" r="14" fill="#1E2633" stroke="#64748B" stroke-width="1.5"/>
-                        </g>
-                    </svg>
-
-                    <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto pt-2">
-                        <div class="flex flex-col items-center gap-1.5 text-center">
-                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <div class="grid grid-cols-4 gap-3 sm:gap-4 shrink-0">
+                        <div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+                            <svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
                                 <circle cx="32" cy="32" r="23"/>
                                 <circle cx="32" cy="32" r="10"/>
                                 <circle cx="32" cy="32" r="4" fill="currentColor"/>
-                                <path d="M47 12 A24 24 0 0 1 55 36 L47 35 A16 16 0 0 0 42 19 Z" fill="currentColor"/>
-                                <circle cx="22" cy="20" r="1.5" fill="currentColor"/>
-                                <circle cx="18" cy="32" r="1.5" fill="currentColor"/>
-                                <circle cx="22" cy="44" r="1.5" fill="currentColor"/>
-                                <circle cx="32" cy="48" r="1.5" fill="currentColor"/>
                             </svg>
-                            <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Brakes</span>
+                            <span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Brakes</span>
                         </div>
-                        <div class="flex flex-col items-center gap-1.5 text-center">
-                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+                            <svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
                                 <rect x="10" y="20" width="44" height="30" rx="3"/>
                                 <rect x="16" y="14" width="8" height="6" rx="1" fill="currentColor"/>
                                 <rect x="40" y="14" width="8" height="6" rx="1" fill="currentColor"/>
-                                <line x1="17" y1="33" x2="25" y2="33" stroke-width="3"/>
-                                <line x1="21" y1="29" x2="21" y2="37" stroke-width="3"/>
-                                <line x1="39" y1="33" x2="47" y2="33" stroke-width="3"/>
                             </svg>
-                            <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Electrical</span>
+                            <span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Electrical</span>
                         </div>
-                        <div class="flex flex-col items-center gap-1.5 text-center">
-                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+                            <svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
                                 <path d="M18 26 H40 L44 34 V48 H18 Z"/>
                                 <path d="M18 30 H11 V42 H18" stroke-linecap="round"/>
-                                <line x1="24" y1="20" x2="34" y2="20" stroke-width="3"/>
-                                <line x1="29" y1="20" x2="29" y2="26" stroke-width="3"/>
-                                <path d="M40 28 L54 20 L56 24 L42 33" fill="currentColor"/>
-                                <path d="M56 29 C56 29 59 33 59 35.5 A3 3 0 0 1 53 35.5 C53 33 56 29 56 29 Z" fill="currentColor"/>
                             </svg>
-                            <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Maintenance</span>
+                            <span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Maintenance</span>
                         </div>
-                        <div class="flex flex-col items-center gap-1.5 text-center">
-                            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+                            <svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
                                 <rect x="19" y="10" width="26" height="44" rx="4"/>
                                 <rect x="24" y="16" width="16" height="15" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
-                                <circle cx="32" cy="40" r="4"/>
-                                <circle cx="25" cy="47" r="1.5" fill="currentColor"/>
-                                <circle cx="39" cy="47" r="1.5" fill="currentColor"/>
                             </svg>
-                            <span class="font-heading text-xs sm:text-sm uppercase tracking-wide text-slate-200">Diagnostics</span>
+                            <span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Diagnostics</span>
                         </div>
                     </div>
-
-                    <p class="text-center text-xs sm:text-sm text-slate-200 font-medium mt-4">
-                        Brakes • Suspension • Tune-Ups • Diagnostics • Small Engines • Customer Supplies Parts • Charles City Area
-                    </p>
                 </div>
 
-                <div id="publicBayCard" class="bg-steelPanel border-2 border-flyerGold/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
-                    <div class="flex items-start gap-3.5">
-                        <span id="publicBayIndicator" class="mt-1.5 w-3.5 h-3.5 rounded-full bg-flyerGold shrink-0"></span>
-                        <div class="space-y-1">
+                <!-- Compact Bay Status Bar -->
+                <div id="publicBayCard" class="bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0"></span>
+                        <div class="space-y-0.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span id="publicBayTitle" class="font-heading text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Home Shop</span>
+                                <span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Home Shop</span>
                                 <span id="publicHoursPill" class="text-xs font-semibold bg-gunmetal text-slate-200 border border-slate-600 px-2.5 py-0.5 rounded-full">
                                     Mon – Fri: 4:00 PM – 10:00 PM
                                 </span>
                             </div>
-                            <p id="publicBayDesc" class="text-sm text-slate-300 leading-relaxed">
+                            <p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
                                 Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will send you open bay times.
                             </p>
                         </div>
                     </div>
-                    <a href="#intake" class="shrink-0 w-full sm:w-auto text-center bg-flyerGold hover:bg-amber-400 text-gunmetal font-heading font-bold uppercase tracking-wide px-5 py-3 rounded-lg shadow transition-colors">
-                        Submit Request Online
+                    <a href="#intake" class="shrink-0 w-full sm:w-auto text-center bg-flyerGold hover:bg-amber-400 text-gunmetal font-heading font-bold uppercase tracking-wide px-4 py-2.5 rounded-lg text-sm transition-colors">
+                        Request Service
                     </a>
                 </div>
             </div>
         </section>
 
-        <div class="h-1.5 bg-gradient-to-r from-slate-600 via-slate-300 to-slate-600"></div>
-
-        <section id="services" class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-            <div class="text-center space-y-2">
-                <h2 class="font-heading text-2xl sm:text-4xl font-bold uppercase tracking-wide text-flyerGold">
-                    Straightforward Auto Maintenance &amp; Light Repairs
+        <!-- Services & Process -->
+        <section id="services" class="py-10 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+            <div class="space-y-1">
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                    Services &amp; How It Works
                 </h2>
-                <p class="text-concreteGray text-sm sm:text-base max-w-2xl mx-auto">
-                    Honest shade-tree service in the Charles City area—cars, trucks, SUVs, and small engines.
+                <p class="text-concreteGray text-sm">
+                    Straightforward auto maintenance, light repairs, and small engines in the Charles City area.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">Services Offered</h3>
-                    </div>
-                    <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
+                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+                    <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Auto &amp; Light Repair</h3>
+                    <ul class="text-sm text-slate-200 space-y-1.5">
                         <li>• Brakes (Pads, Rotors, Calipers, Bearings)</li>
                         <li>• Shocks, Struts &amp; Suspension</li>
                         <li>• Alternators, Starters &amp; Batteries</li>
@@ -295,26 +220,9 @@
                     </ul>
                 </div>
 
-                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">How It Works</h3>
-                    </div>
-                    <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
-                        <li>• Customer Supplies Parts (No retail markup)</li>
-                        <li>• Fair Labor Estimates Based on Job</li>
-                        <li>• Share Your Availability — Shop Offers Slots</li>
-                        <li>• Online Requests Only (No Texts)</li>
-                        <li>• Fast, Honest 1-Bay Garage Service</li>
-                    </ul>
-                </div>
-
-                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-md space-y-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-6 bg-flyerGold rounded-sm"></span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-flyerGold">Small Engines &amp; Yard</h3>
-                    </div>
-                    <ul class="text-sm text-slate-200 space-y-2 leading-relaxed">
+                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+                    <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Small Engines</h3>
+                    <ul class="text-sm text-slate-200 space-y-1.5">
                         <li>• Push Mowers, Riders &amp; Garden Tractors</li>
                         <li>• Snowblowers, Tillers &amp; Generators</li>
                         <li>• Carburetor Cleaning &amp; Fuel Lines</li>
@@ -322,107 +230,100 @@
                         <li>• Blades, Belts &amp; Seasonal Prep</li>
                     </ul>
                 </div>
-            </div>
 
-            <div class="bg-flyerGold text-gunmetal rounded-xl px-5 py-4 text-center shadow-md">
-                <p class="font-heading text-lg sm:text-2xl font-bold uppercase tracking-wide">
-                    SUBMIT REQUESTS RIGHT ON THIS SITE — NO TEXTING
-                </p>
-                <p class="text-xs sm:text-sm font-semibold">
-                    Thompson's Repair Clinic • Serving Charles City Area • By Appointment Only
-                </p>
+                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+                    <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Booking Process</h3>
+                    <ul class="text-sm text-slate-200 space-y-1.5">
+                        <li>• Submit your request online (no texting)</li>
+                        <li>• Share when you're generally available</li>
+                        <li>• Bring your parts—no retail parts markup</li>
+                        <li>• Confirm an open 1-bay slot &amp; labor quote</li>
+                        <li>• Pay cash upon pickup</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <section id="hours-policy" class="py-12 sm:py-14 bg-steelPanel/60 border-y border-brushedSteel">
+        <!-- Hours, Policy & Compact QR -->
+        <section id="hours-policy" class="py-10 sm:py-12 bg-steelPanel/50 border-y border-brushedSteel">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-                <div class="space-y-1.5">
-                    <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                        Hours of Operation &amp; Shop Policy
-                    </h2>
-                    <p class="text-concreteGray text-sm sm:text-base">
-                        1-bay garage operating by appointment—clear expectations before wrenching starts.
-                    </p>
-                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                    Hours &amp; Shop Policy
+                </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div class="bg-steelPanel rounded-xl border-2 border-flyerGold/60 p-6 shadow-sm space-y-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">1-Bay Garage Schedule</span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-white">Hours of Operation</h3>
-                        <div id="publicHoursCardList" class="text-sm text-slate-200 space-y-1.5">
+                    <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+                        <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Hours</h3>
+                        <div id="publicHoursCardList" class="text-sm text-slate-200 space-y-1">
                             <p><strong class="text-flyerGold">Monday – Friday:</strong> 4:00 PM – 10:00 PM</p>
                             <p><strong class="text-slate-400">Saturday – Sunday:</strong> Closed / Special Request Only</p>
                         </div>
-                        <p class="text-xs text-amber-300 font-semibold pt-1">
-                            * All work is By Appointment Only (1 bay available). Share your availability here and I will send open times.
+                        <p class="text-xs text-concreteGray pt-1">
+                            1-bay shop by appointment only.
                         </p>
                     </div>
 
-                    <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-sm space-y-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Payment &amp; Storage</span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-white">Cash at Pickup • $50/Day After 24 Hrs</h3>
+                    <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+                        <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Payment &amp; Pickup</h3>
                         <p class="text-sm text-slate-300 leading-relaxed">
-                            <strong class="text-white">Cash upon pickup only</strong>—payment is due in cash when finished. Because I only have <strong class="text-white">1 bay</strong> and limited yard space, vehicles or equipment <strong class="text-white">not picked up within 24 hours</strong> of completion notice are subject to a <strong class="text-flyerGold">$50 per day storage fee</strong> unless arranged ahead of time.
+                            <strong class="text-white">Cash upon pickup only.</strong> Items not picked up within <strong class="text-white">24 hours</strong> of completion notice are subject to a <strong class="text-flyerGold">$50/day storage fee</strong> unless arranged ahead of time.
                         </p>
                     </div>
 
-                    <div class="bg-steelPanel rounded-xl border border-amber-500/40 p-6 shadow-sm space-y-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Parts Disclaimer</span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-white">Customer-Supplied Parts</h3>
+                    <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+                        <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Customer Parts</h3>
                         <p class="text-sm text-slate-300 leading-relaxed">
-                            Thompson's Repair Clinic is <strong class="text-white">not responsible for premature part failure, defects, or wrong parts</strong> supplied by the customer or third-party sellers—parts warranties stay with the manufacturer or store. If a part is defective or misboxed, extra work to swap it out will be discussed first.
+                            Customer supplies parts. The shop is <strong class="text-white">not responsible for defects, misboxed parts, or premature failure</strong>; parts warranties remain with the seller or manufacturer.
                         </p>
                     </div>
                 </div>
 
-                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="space-y-2 text-center sm:text-left">
-                        <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Scan to Open Site</span>
-                        <h3 class="font-heading text-xl font-bold uppercase text-white">Thompson's Repair Clinic QR Code</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
-                            Scan with any smartphone camera to pull up hours, shop policies, and the online service request form.
-                        </p>
-                        <p class="text-xs font-mono text-concreteGray break-all">
-                            https://jibberjabber31-byte.github.io/Thompson-s-Repair-Clinic/
-                        </p>
-                    </div>
-                    <div class="shrink-0 bg-white p-3 rounded-xl border-2 border-flyerGold shadow-md text-center space-y-2">
+                <!-- Compact QR Strip -->
+                <div class="bg-steelPanel rounded-xl border border-brushedSteel p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
                         <img
                             src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
                             alt="QR code for Thompson's Repair Clinic website"
-                            class="w-36 h-36 mx-auto rounded"
+                            class="w-20 h-20 rounded-lg bg-white p-1 border border-flyerGold shrink-0"
                         >
-                        <a
-                            href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
-                            download="Thompsons-Repair-Clinic-QR.png"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-block text-xs font-bold text-gunmetal hover:text-safetyAmber underline"
-                        >
-                            Download High-Res PNG
-                        </a>
+                        <div class="space-y-0.5">
+                            <h3 class="font-heading text-base font-bold uppercase text-white">Mobile Site QR Code</h3>
+                            <p class="text-xs text-slate-300">Scan to open the request form on your phone.</p>
+                            <p class="text-[11px] font-mono text-concreteGray break-all">
+                                https://jibberjabber31-byte.github.io/Thompson-s-Repair-Clinic/
+                            </p>
+                        </div>
                     </div>
+                    <a
+                        href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
+                        download="Thompsons-Repair-Clinic-QR.png"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 text-xs font-bold bg-gunmetal hover:bg-brushedSteel text-flyerGold border border-slate-600 px-3.5 py-2 rounded-lg transition-colors"
+                    >
+                        Download PNG
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Customer Service Request Form (Customer Side Only — General Availability, No Slot Picker or Financial Info) -->
-        <section id="intake" class="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+        <!-- Customer Service Request Form -->
+        <section id="intake" class="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
             <div class="flex flex-wrap items-end justify-between gap-4">
-                <div class="space-y-1.5">
+                <div class="space-y-1">
                     <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                        Online Service Request &amp; Shop Message
+                        Request Service
                     </h2>
-                    <p class="text-concreteGray text-sm sm:text-base">
-                        No texting—tell me what you need and when you're generally available (<strong class="text-flyerGold">Mon–Fri, 4:00 PM – 10:00 PM</strong>), and I'll send open bay times.
+                    <p class="text-concreteGray text-sm">
+                        Online requests only—share your vehicle or small engine details and general availability.
                     </p>
                 </div>
-                <button id="clearIntakeBtn" type="button" class="text-xs sm:text-sm font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
+                <button id="clearIntakeBtn" type="button" class="text-xs font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
                     Clear Fields
                 </button>
             </div>
 
-            <form id="serviceRequestForm" class="bg-steelPanel rounded-2xl border border-brushedSteel shadow-lg p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6" novalidate>
+            <form id="serviceRequestForm" class="bg-steelPanel rounded-2xl border border-brushedSteel p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6" novalidate>
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
@@ -430,7 +331,7 @@
                             <input id="custNameInput" name="customer_name" type="text" placeholder="Customer name" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                         <div>
-                            <label for="custPhoneInput" class="block text-xs font-bold uppercase tracking-wider text-flyerGold mb-1">Phone Number (No Texts)</label>
+                            <label for="custPhoneInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Phone Number (Voice Only)</label>
                             <input id="custPhoneInput" name="phone_number" type="tel" placeholder="(641) 555-0199" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                     </div>
@@ -447,12 +348,12 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-flyerGold mb-1">Engine / Powerplant Description</label>
+                            <label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Powerplant</label>
                             <input id="custEngineDescInput" name="engine_description" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                         <div>
-                            <label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Model / VIN Notes (Optional)</label>
-                            <input id="custEngineSpecInput" name="engine_specs" type="text" placeholder="Drivetrain, trans, or model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                            <label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Drivetrain / Model Notes</label>
+                            <input id="custEngineSpecInput" name="engine_specs" type="text" placeholder="4WD, trans, or model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                     </div>
 
@@ -479,17 +380,17 @@
                             </select>
                         </div>
                         <div>
-                            <label for="custAvailabilityInput" class="block text-xs font-bold uppercase tracking-wider text-flyerGold mb-1">Your General Availability</label>
+                            <label for="custAvailabilityInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">General Availability</label>
                             <input id="custAvailabilityInput" name="general_availability" type="text" placeholder="e.g., Weeknights after 5 PM, Wed/Fri" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                     </div>
 
                     <div>
-                        <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Notes / Symptoms / Parts Info</label>
+                        <label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Symptoms / Parts Notes</label>
                         <input id="custPartsNoteInput" name="notes_and_symptoms" type="text" placeholder="Parts on hand, symptoms, or notes" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
 
-                    <!-- Required Disclaimer Ticker Box (Resets Automatically After Each Submission) -->
+                    <!-- Required Disclaimer Ticker Box -->
                     <div id="disclaimerTickerBox" class="bg-gunmetal border border-flyerGold/50 rounded-xl p-3.5 space-y-2">
                         <label for="disclaimerAckCheckbox" class="flex items-start gap-3 cursor-pointer select-none">
                             <input
@@ -500,11 +401,11 @@
                                 class="mt-0.5 w-4 h-4 rounded accent-flyerGold cursor-pointer shrink-0"
                             >
                             <span class="text-xs text-slate-200 leading-relaxed">
-                                <strong class="text-flyerGold">Required Shop Disclaimer:</strong> I understand this is a 1-bay shop by appointment only (shop offers open times), payment is <strong class="text-white">cash upon pickup only</strong>, items not picked up within 24 hours of completion notice are subject to a <strong class="text-white">$50/day storage fee</strong>, and Thompson's Repair Clinic is <strong class="text-white">not responsible for defects, misboxed items, or premature failure of customer-supplied parts</strong>.
+                                <strong class="text-flyerGold">Shop Policy Agreement:</strong> By appointment in a 1-bay shop, <strong class="text-white">cash upon pickup only</strong>, <strong class="text-white">$50/day storage fee</strong> after 24 hours of completion notice, and <strong class="text-white">no shop warranty or defect liability on customer-supplied parts</strong>.
                             </span>
                         </label>
                         <p id="disclaimerWarningMsg" class="hidden text-xs font-semibold text-amber-300 pl-7">
-                            Please check the disclaimer ticker box above before submitting your request.
+                            Please check the policy box above before submitting your request.
                         </p>
                     </div>
                 </div>
@@ -512,14 +413,14 @@
                 <div class="bg-gunmetal rounded-xl border border-brushedSteel p-4 sm:p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <label for="customerRequestPreview" class="text-xs font-bold uppercase tracking-wider text-flyerGold">Your Request Summary</label>
-                            <span class="text-[11px] font-medium text-concreteGray">Shop Sends Open Times</span>
+                            <label for="customerRequestPreview" class="text-xs font-bold uppercase tracking-wider text-flyerGold">Request Summary</label>
+                            <span class="text-[11px] text-concreteGray">Shop Sends Open Times</span>
                         </div>
-                        <textarea id="customerRequestPreview" rows="9" readonly class="w-full rounded-lg border border-slate-700 bg-steelPanel p-3 text-xs sm:text-sm text-white font-mono leading-relaxed focus:outline-none"></textarea>
+                        <textarea id="customerRequestPreview" rows="10" readonly class="w-full rounded-lg border border-slate-700 bg-steelPanel p-3 text-xs text-white font-mono leading-relaxed focus:outline-none"></textarea>
                     </div>
 
                     <div class="space-y-2.5">
-                        <button id="submitRequestBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-4 py-3.5 rounded-xl shadow transition-colors cursor-pointer">
+                        <button id="submitRequestBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-4 py-3.5 rounded-xl transition-colors cursor-pointer">
                             Send Request
                         </button>
                         <button id="copyRequestSummaryBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-brushedSteel hover:bg-slate-600 text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
@@ -532,21 +433,21 @@
         </section>
     </main>
 
-    <!-- Admin Quote, 1-Bay Scheduling, Completed Work & Financials Workspace (Passcode Protected: 0189) -->
-    <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-12 sm:py-16 border-t-4 border-flyerGold">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+    <!-- Admin Quote, 1-Bay Scheduling, Financials & Job History Workspace (Passcode Protected: 0189) -->
+    <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-10 sm:py-14 border-t-4 border-flyerGold">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Shop Owner Workspace</span>
                     <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                        1-Bay Queue, Completed Work &amp; Financials
+                        Admin Console
                     </h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <select aria-label="Filter ledger by year" class="ledger-year-select bg-steelPanel text-white border border-slate-600 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
                         <option value="all">All Years</option>
                     </select>
-                    <button id="saveAllShopDataBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                    <button id="saveAllShopDataBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
                         Save All Data
                     </button>
                     <button id="exportBackupJsonBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-flyerGold border border-flyerGold/50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
@@ -556,14 +457,14 @@
                         Restore JSON
                     </button>
                     <input id="importBackupFileInput" type="file" accept="application/json,.json" class="hidden">
-                    <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
+                    <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
                         Export Tax CSV
                     </button>
                     <button id="adminQuickLockBtn" type="button" class="hidden bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
-                        Lock Workspace
+                        Lock
                     </button>
                     <button id="closeAdminSectionBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
-                        Back to Customer Site
+                        Customer View
                     </button>
                 </div>
             </div>
@@ -575,7 +476,7 @@
             <!-- Passcode Gate -->
             <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Enter your shop passcode to manage 1-bay availability, hours of operation, $85/hr labor quotes, completed jobs, and financial splits.</p>
+                <p class="text-xs text-slate-300">Unlock to manage queue requests, quotes, financials, and job history.</p>
                 <div class="flex gap-2">
                     <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
                     <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
@@ -586,145 +487,139 @@
             </div>
 
             <!-- Unlocked Admin Workspace -->
-            <div id="adminWorkspaceBody" class="hidden space-y-6">
+            <div id="adminWorkspaceBody" class="hidden space-y-5">
 
                 <!-- Admin Navigation Tabs -->
-                <div class="flex flex-wrap gap-2 bg-steelPanel p-2 rounded-xl border border-brushedSteel">
+                <div class="flex flex-wrap gap-2 bg-steelPanel p-1.5 rounded-xl border border-brushedSteel">
                     <button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
-                        1-Bay Queue &amp; Quotes (<span id="tabQueueCount">0</span>)
-                    </button>
-                    <button id="tabCompletedBtn" type="button" data-admin-tab="completed" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                        Completed Work (<span id="tabCompletedCount">0</span>)
+                        Queue &amp; Quotes (<span id="tabQueueCount">0</span>)
                     </button>
                     <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                        Financials &amp; Payout Split
+                        Financials (<span id="tabFinancialsCount">0</span>)
+                    </button>
+                    <button id="tabHistoryBtn" type="button" data-admin-tab="history" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+                        Job History (<span id="tabHistoryCount">0</span>)
                     </button>
                 </div>
 
                 <!-- TAB 1: 1-Bay Queue & Quotes -->
-                <div id="adminTabQueue" class="space-y-6">
-                    <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
-                        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <div id="adminTabQueue" class="space-y-5">
+                    <!-- Bay Status + Collapsible Hours & Alert Settings -->
+                    <div class="bg-white text-gunmetal rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1-Bay Status (Saved on This Device)</span>
-                                <p id="adminBayStatusText" class="text-base font-bold text-amber-700 mt-0.5">By Appointment Only (1 Bay)</p>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">1-Bay Status</span>
+                                <p id="adminBayStatusText" class="text-sm sm:text-base font-bold text-amber-700">By Appointment Only (1 Bay)</p>
                             </div>
                             <div class="flex flex-wrap gap-2">
-                                <button id="setBayApptBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                <button id="setBayApptBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                     By Appointment
                                 </button>
-                                <button id="setBayOpenBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                <button id="setBayOpenBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                     Open Bay Tonight
                                 </button>
-                                <button id="setBayBookedBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                <button id="setBayBookedBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                     Bay Full / Booked
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Instant Notification Settings (Web3Forms + Optional Push/Webhook) -->
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Instant Request Notifications</span>
-                                    <h3 class="font-heading text-base font-bold uppercase text-gunmetal">Email &amp; Push Alert Endpoints</h3>
+                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                            <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                Shop Hours &amp; Quick Slot Calendar
+                            </summary>
+                            <div class="space-y-3 pt-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
+                                        </label>
+                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
+                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
+                                        </label>
+                                    </div>
+                                    <button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
+                                        Save Hours
+                                    </button>
                                 </div>
-                                <button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
-                                    Save Notification Config
-                                </button>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Notification Email</label>
-                                    <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" placeholder="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono bg-white">
-                                </div>
-                                <div>
-                                    <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Access Key (Email Alerts)</label>
-                                    <input id="web3formsKeyInput" type="text" placeholder="Paste Web3Forms access key" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono bg-white">
-                                </div>
-                                <div>
-                                    <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Push Webhook URL (e.g. ntfy / Pushover)</label>
-                                    <input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/your-private-topic" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono bg-white">
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-slate-500">
-                                Submissions always save to the Admin Queue on this device; adding a Web3Forms key sends alerts to <strong class="text-gunmetal">jibberjabber31@gmail.com</strong> (or your configured address), and a webhook URL sends instant push alerts.
-                            </p>
-                        </div>
 
-                        <div class="space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Shop Hours &amp; Availability Calendar</span>
-                                    <h3 class="font-heading text-lg font-bold uppercase text-gunmetal">Active Days &amp; Hours (Auto-Populates Slots Below)</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                    <div>
+                                        <label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens</label>
+                                        <input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes</label>
+                                        <input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                                    </div>
+                                    <div class="col-span-2">
+                                        <label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Display Label</label>
+                                        <input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                                    </div>
                                 </div>
-                                <button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
-                                    Save Hours &amp; Refresh Slots
-                                </button>
-                            </div>
 
-                            <div class="flex flex-wrap gap-2 text-xs font-bold">
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
-                                </label>
-                                <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">
-                                    <input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
-                                </label>
-                            </div>
-
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div>
-                                    <label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens At</label>
-                                    <input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                                <div>
-                                    <label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes At</label>
-                                    <input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                                <div class="col-span-2">
-                                    <label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Public Hours Display Label</label>
-                                    <input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                            </div>
-
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold uppercase text-slate-700">Next Available 1-Bay Calendar Slots (Tap to Offer to Selected Job)</span>
-                                    <span class="text-[11px] text-slate-500">Pulls from active days &amp; hours</span>
-                                </div>
                                 <div id="availabilityCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
                             </div>
-                        </div>
+                        </details>
+
+                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                            <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                Email &amp; Push Notification Endpoints
+                            </summary>
+                            <div class="space-y-3 pt-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div>
+                                        <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Email</label>
+                                        <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Key</label>
+                                        <input id="web3formsKeyInput" type="text" placeholder="Optional access key" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook URL</label>
+                                        <input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/topic" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] text-slate-500">Requests always save locally in the Admin Queue.</span>
+                                    <button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
+                                        Save Alerts
+                                    </button>
+                                </div>
+                            </div>
+                        </details>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Queue List + Quote Editor -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                         <div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="font-heading text-base font-bold uppercase text-white">Incoming Requests</h3>
                                 <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2 py-0.5 rounded-full">0</span>
                             </div>
-                            <div id="quoteQueueList" class="space-y-2.5"></div>
+                            <div id="quoteQueueList" class="space-y-2"></div>
                         </div>
 
-                        <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
+                        <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-5 space-y-4">
                             <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Selected 1-Bay Job</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-safetyAmber">Active Job</span>
                                     <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">No Active Jobs in Queue</h3>
                                     <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5">Customer requests submitted on the main page appear here automatically.</p>
                                 </div>
@@ -735,8 +630,8 @@
                                     <button id="saveJobQuoteBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                         Save Job
                                     </button>
-                                    <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
-                                        ✓ Mark Completed &amp; Log Pay
+                                    <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                        ✓ Mark Completed
                                     </button>
                                 </div>
                             </div>
@@ -764,24 +659,18 @@
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="text-xs font-bold uppercase text-gunmetal">Shop Open Slot Picker (Day &amp; Time to Offer Customer)</span>
-                                    <span class="text-[11px] text-slate-500">Updates Offered 1-Bay Slot automatically</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <div>
+                                    <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Slot Date</label>
+                                    <input id="slotCalendarDateInput" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div>
-                                        <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Pick Day</label>
-                                        <input id="slotCalendarDateInput" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-                                    </div>
-                                    <div>
-                                        <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Pick Time</label>
-                                        <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-                                    </div>
-                                    <div>
-                                        <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered 1-Bay Slot</label>
-                                        <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
-                                    </div>
+                                <div>
+                                    <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Slot Time</label>
+                                    <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Slot</label>
+                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                 </div>
                             </div>
 
@@ -791,7 +680,7 @@
                                     <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                                 </div>
                                 <div>
-                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Accepted Payment Note</label>
+                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Payment Note</label>
                                     <select id="paymentMethodSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
                                         <option value="Cash upon pickup only">Cash upon pickup only</option>
                                     </select>
@@ -804,11 +693,11 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Payment Tag / Note</label>
+                                    <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Payment Note</label>
                                     <input id="paymentHandleInput" type="text" placeholder="Leave blank for cash only" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                                 </div>
                                 <div>
-                                    <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Direct Reply Target</span>
+                                    <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Reply Target</span>
                                     <div id="customerReplyTargetReadout" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-gunmetal truncate">
                                         No customer selected
                                     </div>
@@ -816,19 +705,19 @@
                             </div>
 
                             <details class="text-xs text-slate-600 bg-slate-50 rounded-lg p-3 border border-slate-200">
-                                <summary class="font-semibold cursor-pointer text-gunmetal">Difficulty Multipliers (1.00 / 1.25 / 1.50)</summary>
-                                <div class="grid grid-cols-3 gap-3 mt-2.5">
+                                <summary class="font-semibold cursor-pointer text-gunmetal">Difficulty Multipliers</summary>
+                                <div class="grid grid-cols-3 gap-3 mt-2">
                                     <div>
                                         <label for="easyMultInput" class="block text-[11px] font-bold">Easy</label>
-                                        <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1">
+                                        <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
                                     <div>
                                         <label for="moderateMultInput" class="block text-[11px] font-bold">Moderate</label>
-                                        <input id="moderateMultInput" type="number" step="0.05" value="1.25" class="w-full rounded border border-slate-300 px-2 py-1">
+                                        <input id="moderateMultInput" type="number" step="0.05" value="1.25" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
                                     <div>
                                         <label for="hardMultInput" class="block text-[11px] font-bold">Hard</label>
-                                        <input id="hardMultInput" type="number" step="0.05" value="1.5" class="w-full rounded border border-slate-300 px-2 py-1">
+                                        <input id="hardMultInput" type="number" step="0.05" value="1.5" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
                                 </div>
                             </details>
@@ -844,19 +733,19 @@
                                 </div>
                             </div>
 
-                            <!-- Merged & Simplified Reply Templates (2 Boxes Total) -->
+                            <!-- Reply Templates -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div class="space-y-2">
                                     <div class="flex items-center justify-between">
-                                        <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Estimate &amp; Open Slot Offer</label>
+                                        <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Estimate &amp; Open Slot</label>
                                         <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
-                                    <textarea id="estimateReplyText" rows="10" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                    <textarea id="estimateReplyText" rows="9" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
+                                        <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
                                             Reply to Customer
                                         </button>
-                                        <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer">
+                                        <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
                                             Copy Reply
                                         </button>
                                     </div>
@@ -864,15 +753,15 @@
 
                                 <div class="space-y-2">
                                     <div class="flex items-center justify-between">
-                                        <label for="completeReplyText" class="text-xs font-bold uppercase text-emerald-800">2. Job Complete &amp; Pickup Ready</label>
+                                        <label for="completeReplyText" class="text-xs font-bold uppercase text-emerald-800">2. Job Complete &amp; Pickup</label>
                                         <span id="copiedCompleteBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
-                                    <textarea id="completeReplyText" rows="10" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                    <textarea id="completeReplyText" rows="9" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <button id="replyCompleteDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
+                                        <button id="replyCompleteDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
                                             Reply to Customer
                                         </button>
-                                        <button id="copyCompleteReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer">
+                                        <button id="copyCompleteReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
                                             Copy Reply
                                         </button>
                                     </div>
@@ -882,27 +771,30 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: Completed Work -->
-                <div id="adminTabCompleted" class="hidden space-y-5">
-                    <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5 shadow-lg">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                <!-- TAB 2: Financials & Completed Jobs Ledger -->
+                <div id="adminTabFinancials" class="hidden space-y-5">
+                    <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">Service History &amp; Completed Tickets</span>
-                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Completed Work Log</h3>
+                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financials, Completed Jobs &amp; Payouts</h3>
+                                <p class="text-xs text-slate-500">Log completed job payouts, track tax/shop/take-home splits, and mark funds moved.</p>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                                <select aria-label="Filter completed work by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select aria-label="Filter financials by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
                                     <option value="all">All Years</option>
                                 </select>
-                                <input id="completedSearchInput" type="text" placeholder="Search customer, vehicle, engine..." class="flex-1 sm:w-56 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:border-amber-600">
-                                <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2.5 rounded-lg shadow cursor-pointer shrink-0">
+                                <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
                                     Export Tax CSV
+                                </button>
+                                <button id="saveFinanceSplitBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
+                                    Save Split
                                 </button>
                             </div>
                         </div>
 
+                        <!-- Log Completed Job into Financials & History -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-                            <span class="text-xs font-bold uppercase text-slate-700">Log a Completed Job Directly</span>
+                            <span class="text-xs font-bold uppercase text-slate-700">Record Completed Job &amp; Payout</span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
                                 <input id="compDateInput" type="date" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white">
                                 <input id="compCustomerInput" type="text" placeholder="Customer Name" class="rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white">
@@ -913,58 +805,34 @@
                                 <input id="compPartsCostInput" type="number" step="0.01" placeholder="Shop Parts Cost ($)" class="rounded-lg border border-slate-300 px-3 py-2 text-xs bg-white">
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] text-slate-500">Shop Parts Cost is deducted first as reimbursement before splitting net shop revenue into Taxes, Shop Fees, and Take-Home.</span>
+                                <span class="text-[11px] text-slate-500">Adds to Financials ledger and saves automatically to Job History.</span>
                                 <button id="addCompletedJobBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
                                     + Save Completed Job
                                 </button>
                             </div>
                         </div>
 
-                        <div id="completedWorkList" class="space-y-3"></div>
-                    </div>
-                </div>
-
-                <!-- TAB 3: Financials & Payment Allocation -->
-                <div id="adminTabFinancials" class="hidden space-y-5">
-                    <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-6 shadow-lg">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-safetyAmber">All Financials &amp; Running Totals</span>
-                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financial Ledger &amp; Running Totals</h3>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <select aria-label="Filter financials by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
-                                    <option value="all">All Years</option>
-                                </select>
-                                <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow cursor-pointer">
-                                    Export Tax CSV
-                                </button>
-                                <button id="saveFinanceSplitBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
-                                    Save Split &amp; Tax Settings
-                                </button>
-                            </div>
-                        </div>
-
+                        <!-- Payout Split Controls -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs font-bold uppercase text-slate-700">Net Revenue Allocation (% of Collected minus Shop Parts Cost)</span>
                                 <span id="splitTotalIndicator" class="text-xs font-bold text-emerald-700">Total: 100%</span>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                                 <div>
-                                    <label for="taxPercentInput" class="block text-[11px] font-bold uppercase text-red-700 mb-1">Reserve Split: Taxes (%)</label>
+                                    <label for="taxPercentInput" class="block text-[11px] font-bold uppercase text-red-700 mb-1">Taxes (%)</label>
                                     <input id="taxPercentInput" type="number" min="0" max="100" step="1" value="25" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white">
                                 </div>
                                 <div>
-                                    <label for="shopFeePercentInput" class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Shop Fees &amp; Supplies (%)</label>
+                                    <label for="shopFeePercentInput" class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Shop Fees (%)</label>
                                     <input id="shopFeePercentInput" type="number" min="0" max="100" step="1" value="15" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white">
                                 </div>
                                 <div>
-                                    <label for="takeHomePercentInput" class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Owner Take-Home (%)</label>
+                                    <label for="takeHomePercentInput" class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Take-Home (%)</label>
                                     <input id="takeHomePercentInput" type="number" min="0" max="100" step="1" value="60" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold bg-white">
                                 </div>
                                 <div>
-                                    <label for="fedBracketSelect" class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Est. Fed Income Bracket</label>
+                                    <label for="fedBracketSelect" class="block text-[11px] font-bold uppercase text-slate-700 mb-1">Est. Fed Bracket</label>
                                     <select id="fedBracketSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold bg-white">
                                         <option value="0.10">10% Bracket</option>
                                         <option value="0.12" selected>12% Bracket</option>
@@ -978,49 +846,77 @@
                             </div>
                         </div>
 
+                        <!-- Summary Cards -->
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                             <div class="bg-gunmetal text-white rounded-xl p-4 space-y-1">
-                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Running Gross Collected</span>
+                                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Gross Collected</span>
                                 <div id="finGrossTotal" class="font-heading text-2xl font-bold text-white">$0.00</div>
                                 <p id="finPartsReimbTotal" class="text-[11px] text-slate-400">Parts Reimb: $0.00 • Net: $0.00</p>
                             </div>
                             <div class="bg-red-950/90 text-white rounded-xl p-4 border border-red-700/60 space-y-1">
-                                <span id="finTaxLabel" class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Running Tax Reserve (25%)</span>
+                                <span id="finTaxLabel" class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Tax Reserve (25%)</span>
                                 <div id="finTaxTotal" class="font-heading text-2xl font-bold text-red-200">$0.00</div>
                                 <p id="finEstTaxBreakdown" class="text-[11px] text-red-300/80">Est. SE: $0.00 • Fed: $0.00</p>
                             </div>
                             <div class="bg-amber-950/90 text-white rounded-xl p-4 border border-amber-600/60 space-y-1">
-                                <span id="finShopLabel" class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Running Shop Fees (15%)</span>
+                                <span id="finShopLabel" class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Shop Fees (15%)</span>
                                 <div id="finShopTotal" class="font-heading text-2xl font-bold text-flyerGold">$0.00</div>
-                                <p class="text-[11px] text-amber-200/80">Supplies, heat, tools &amp; gear</p>
+                                <p class="text-[11px] text-amber-200/80">Supplies, heat &amp; tools</p>
                             </div>
                             <div class="bg-emerald-950/90 text-white rounded-xl p-4 border border-emerald-600/60 space-y-1">
-                                <span id="finTakeHomeLabel" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Running Take-Home (60%)</span>
+                                <span id="finTakeHomeLabel" class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Take-Home (60%)</span>
                                 <div id="finTakeHomeTotal" class="font-heading text-2xl font-bold text-emerald-200">$0.00</div>
                                 <p class="text-[11px] text-emerald-300/80">Personal pay after splits</p>
                             </div>
                         </div>
 
-                        <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div class="space-y-1">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-flyerGold">Running Cash Allocation Tracker</span>
-                                <p id="finAllocationSummary" class="text-xs text-slate-300">
-                                    0 of 0 jobs marked Moved • Allocated: $0.00 • Remaining to Move: $0.00
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-3 text-xs font-bold shrink-0">
+                        <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <p id="finAllocationSummary" class="text-xs text-slate-300">
+                                0 of 0 jobs marked Moved • Allocated: $0.00 • Remaining to Move: $0.00
+                            </p>
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
                                 <span id="finMovedAmountBadge" class="bg-emerald-900/80 text-emerald-200 border border-emerald-700 px-3 py-1.5 rounded-lg">Moved: $0.00</span>
                                 <span id="finRemainingAmountBadge" class="bg-amber-900/80 text-amber-200 border border-amber-700 px-3 py-1.5 rounded-lg">Still to Move: $0.00</span>
                             </div>
                         </div>
 
                         <div class="space-y-2.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Chronological Running Ledger (Job-by-Job + Cumulative Totals)</h4>
-                                <span class="text-[11px] text-slate-500">Ordered chronologically so running totals add up job by job</span>
-                            </div>
+                            <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Completed Jobs Financial Ledger</h4>
                             <div id="financialJobBreakdownList" class="space-y-2.5"></div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Job History (Saved Completed Jobs Reference + Search) -->
+                <div id="adminTabHistory" class="hidden space-y-5">
+                    <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Job History</h3>
+                                <p class="text-xs text-slate-500">Saved reference log of every completed vehicle and small engine job.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                                <select aria-label="Filter job history by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
+                                    <option value="all">All Years</option>
+                                </select>
+                                <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer shrink-0">
+                                    Export Tax CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dedicated Search Bar -->
+                        <div class="relative">
+                            <label for="historySearchInput" class="sr-only">Search job history</label>
+                            <input
+                                id="historySearchInput"
+                                type="search"
+                                placeholder="Search job history by customer, vehicle, engine, repair, or date..."
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-gunmetal placeholder-slate-400 focus:bg-white focus:outline-none focus:border-amber-600"
+                            >
+                        </div>
+
+                        <div id="jobHistoryList" class="space-y-2.5"></div>
                     </div>
                 </div>
 
@@ -1029,11 +925,11 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gunmetal text-slate-300 border-t-2 border-brushedSteel py-8 text-xs">
+    <footer class="bg-gunmetal text-slate-300 border-t border-brushedSteel py-7 text-xs">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1">
-                <p class="text-white font-heading text-base uppercase tracking-wide">Thompson's Repair Clinic • Tim Thompson</p>
-                <p>Online Requests Only (No Texts) • Serving Charles City Area • By Appointment Only (Mon–Fri 4 PM–10 PM)</p>
+            <div class="space-y-0.5">
+                <p class="text-white font-heading text-sm uppercase tracking-wide">Thompson's Repair Clinic • Charles City, IA</p>
+                <p class="text-concreteGray">Online Requests Only • By Appointment (Mon–Fri, 4:00 PM – 10:00 PM)</p>
             </div>
             <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-flyerGold underline cursor-pointer">
                 Shop Admin
@@ -1044,7 +940,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v20';
+            const STORAGE_KEY = 'trc_shop_settings_v22';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
@@ -1193,6 +1089,8 @@
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY)
+                        || localStorage.getItem('trc_shop_settings_v21')
+                        || localStorage.getItem('trc_shop_settings_v20')
                         || localStorage.getItem('trc_shop_settings_v19')
                         || localStorage.getItem('trc_shop_settings_v18')
                         || localStorage.getItem('trc_shop_settings_v17')
@@ -1330,10 +1228,11 @@
                 const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
 
                 const tabQueueCount = document.getElementById('tabQueueCount');
-                const tabCompletedCount = document.getElementById('tabCompletedCount');
+                const tabFinancialsCount = document.getElementById('tabFinancialsCount');
+                const tabHistoryCount = document.getElementById('tabHistoryCount');
                 const adminTabQueue = document.getElementById('adminTabQueue');
-                const adminTabCompleted = document.getElementById('adminTabCompleted');
                 const adminTabFinancials = document.getElementById('adminTabFinancials');
+                const adminTabHistory = document.getElementById('adminTabHistory');
 
                 const setBayApptBtn = document.getElementById('setBayApptBtn');
                 const setBayOpenBtn = document.getElementById('setBayOpenBtn');
@@ -1392,7 +1291,7 @@
                 const copiedCompleteBadge = document.getElementById('copiedCompleteBadge');
 
                 const yearSelects = document.querySelectorAll('.ledger-year-select');
-                const completedSearchInput = document.getElementById('completedSearchInput');
+                const historySearchInput = document.getElementById('historySearchInput');
                 const compDateInput = document.getElementById('compDateInput');
                 const compCustomerInput = document.getElementById('compCustomerInput');
                 const compVehicleInput = document.getElementById('compVehicleInput');
@@ -1401,7 +1300,7 @@
                 const compGrossInput = document.getElementById('compGrossInput');
                 const compPartsCostInput = document.getElementById('compPartsCostInput');
                 const addCompletedJobBtn = document.getElementById('addCompletedJobBtn');
-                const completedWorkList = document.getElementById('completedWorkList');
+                const jobHistoryList = document.getElementById('jobHistoryList');
 
                 const taxPercentInput = document.getElementById('taxPercentInput');
                 const shopFeePercentInput = document.getElementById('shopFeePercentInput');
@@ -1638,7 +1537,7 @@
 
                     const ok = persistState(state);
                     if (ok) {
-                        setAdminBanner(customMsg || 'Saved all shop settings, $85/hr rate, queue, completed work, and financials on this device.', 'success');
+                        setAdminBanner(customMsg || 'Saved all shop settings, queue, financials, and job history on this device.', 'success');
                     } else {
                         setAdminBanner('Could not write to browser storage.', 'error');
                     }
@@ -1651,7 +1550,7 @@
                 if (saveJobQuoteBtn) {
                     saveJobQuoteBtn.addEventListener('click', () => {
                         recalculateQuoteAndReplies();
-                        saveAllCurrentShopData('Saved active job quote, offered slot, and $85/hr pricing to storage.');
+                        saveAllCurrentShopData('Saved active job quote, offered slot, and pricing to storage.');
                     });
                 }
 
@@ -1660,7 +1559,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 20,
+                            version: 22,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -1674,7 +1573,7 @@
                         link.click();
                         document.body.removeChild(link);
                         URL.revokeObjectURL(url);
-                        setAdminBanner(`Exported full JSON backup (${stamp}). Keep this file to restore anytime without re-entering data.`, 'success');
+                        setAdminBanner(`Exported full JSON backup (${stamp}).`, 'success');
                     });
                 }
 
@@ -1704,9 +1603,9 @@
                                 syncBayDisplay();
                                 renderQuoteQueue();
                                 loadItemIntoEditor(activeQueueId);
-                                renderCompletedWork();
                                 renderFinancials();
-                                setAdminBanner(`Restored backup from "${file.name}" (${state.completedJobs.length} completed jobs, ${state.queueItems.length} queue items).`, 'success');
+                                renderJobHistory();
+                                setAdminBanner(`Restored backup from "${file.name}".`, 'success');
                             } catch (err) {
                                 setAdminBanner('Invalid backup file. Please select a valid JSON backup.', 'error');
                             }
@@ -1756,10 +1655,10 @@
                         state.selectedYear = sel.value;
                         persistState(state);
                         syncYearDropdowns();
-                        renderCompletedWork();
                         renderFinancials();
+                        renderJobHistory();
                         const yrLabel = state.selectedYear === 'all' ? 'All Years' : `Tax Year ${state.selectedYear}`;
-                        setAdminBanner(`Filtered Completed Work & Financials to ${yrLabel}.`, 'neutral');
+                        setAdminBanner(`Filtered Financials & Job History to ${yrLabel}.`, 'neutral');
                     });
                 });
 
@@ -1863,7 +1762,7 @@
                     document.body.removeChild(link);
                     URL.revokeObjectURL(url);
 
-                    setAdminBanner(`Exported ${jobsToExport.length} record(s) for ${fileSuffix} to CSV with running totals.`, 'success');
+                    setAdminBanner(`Exported ${jobsToExport.length} record(s) for ${fileSuffix} to CSV.`, 'success');
                 }
 
                 document.querySelectorAll('[data-export-csv="true"]').forEach((btn) => {
@@ -1879,11 +1778,11 @@
                             : 'admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer';
                     });
                     if (adminTabQueue) adminTabQueue.classList.toggle('hidden', tabKey !== 'queue');
-                    if (adminTabCompleted) adminTabCompleted.classList.toggle('hidden', tabKey !== 'completed');
                     if (adminTabFinancials) adminTabFinancials.classList.toggle('hidden', tabKey !== 'financials');
+                    if (adminTabHistory) adminTabHistory.classList.toggle('hidden', tabKey !== 'history');
 
-                    if (tabKey === 'completed') renderCompletedWork();
                     if (tabKey === 'financials') renderFinancials();
+                    if (tabKey === 'history') renderJobHistory();
                 }
 
                 document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
@@ -1927,7 +1826,7 @@
                                     }
                                     recalculateQuoteAndReplies();
                                     persistState(state);
-                                    setAdminBanner(`Set offered 1-bay slot "${chosen}" on active job—ready to send in Reply #1.`, 'success');
+                                    setAdminBanner(`Set offered slot "${chosen}" on active job.`, 'success');
                                 }
                             });
                         });
@@ -1976,14 +1875,14 @@
                     return (
                         `Service Request — Thompson's Repair Clinic\n` +
                         `Customer: ${name}\n` +
-                        `Phone (No Texts): ${phone}\n` +
-                        `Email / Callback Note: ${replyContact}\n` +
-                        `Vehicle/Equipment: ${vehicle}\n` +
-                        `Engine Description: ${engineLine}\n` +
+                        `Phone: ${phone}\n` +
+                        `Contact / Callback: ${replyContact}\n` +
+                        `Vehicle / Equipment: ${vehicle}\n` +
+                        `Engine: ${engineLine}\n` +
                         `Job Needed: ${job}\n` +
                         `Parts: ${partsStatus} (${partsNote})\n` +
-                        `Customer Availability: ${availabilityNote}\n` +
-                        `Shop Policy Acknowledged: Yes (1-bay shop offers open slots, cash at pickup, $50/day storage after 24 hrs, customer parts disclaimer)`
+                        `Availability: ${availabilityNote}\n` +
+                        `Policy Acknowledged: Yes`
                     );
                 }
 
@@ -2026,7 +1925,7 @@
                 if (clearIntakeBtn) {
                     clearIntakeBtn.addEventListener('click', () => {
                         clearFormFieldsOnly();
-                        showIntakeFeedback('Cleared request fields and reset the required disclaimer box.');
+                        showIntakeFeedback('Cleared request fields.');
                     });
                 }
 
@@ -2280,7 +2179,8 @@
                     if (headerQueueBadge) headerQueueBadge.textContent = String(qLen);
                     if (queueCountLabel) queueCountLabel.textContent = String(qLen);
                     if (tabQueueCount) tabQueueCount.textContent = String(qLen);
-                    if (tabCompletedCount) tabCompletedCount.textContent = String(cLen);
+                    if (tabFinancialsCount) tabFinancialsCount.textContent = String(cLen);
+                    if (tabHistoryCount) tabHistoryCount.textContent = String(cLen);
                 }
 
                 function loadItemIntoEditor(id) {
@@ -2334,7 +2234,7 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSelected
-                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold shadow transition-colors cursor-pointer space-y-1'
+                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold transition-colors cursor-pointer space-y-1'
                             : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1';
 
                         const engLine = item.engineDesc ? `Engine: ${item.engineDesc}${item.engineSpec ? ` • ${item.engineSpec}` : ''}` : 'Engine: Not specified';
@@ -2352,7 +2252,7 @@
 
                         btn.addEventListener('click', () => {
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded ${item.customerName}'s ${formatVehicleTitle(item.vehicle)} request into quote & open-slot scheduler.`, 'success');
+                            setAdminBanner(`Loaded ${item.customerName}'s ${formatVehicleTitle(item.vehicle)} request.`, 'success');
                         });
 
                         quoteQueueList.appendChild(btn);
@@ -2386,9 +2286,9 @@
                         syncYearDropdowns();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
-                        renderCompletedWork();
                         renderFinancials();
-                        setAdminBanner(`Moved ${active.customerName}'s ${formatVehicleTitle(active.vehicle)} ($${calc.total.toFixed(2)}) to Completed Work & Financials.`, 'success');
+                        renderJobHistory();
+                        setAdminBanner(`Completed ${active.customerName}'s ${formatVehicleTitle(active.vehicle)} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
                     });
                 }
 
@@ -2399,15 +2299,15 @@
                     state.completedJobs.splice(idx, 1);
                     persistState(state);
                     syncYearDropdowns();
-                    renderCompletedWork();
                     renderFinancials();
-                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed ledger and running totals.`, 'success');
+                    renderJobHistory();
+                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed records.`, 'success');
                 }
 
-                function renderCompletedWork() {
+                function renderJobHistory() {
                     updateBadges();
-                    if (!completedWorkList) return;
-                    const q = (completedSearchInput && completedSearchInput.value.trim().toLowerCase()) || '';
+                    if (!jobHistoryList) return;
+                    const q = (historySearchInput && historySearchInput.value.trim().toLowerCase()) || '';
                     const yearJobs = getYearFilteredJobs();
 
                     const filtered = yearJobs.filter((job) => {
@@ -2418,11 +2318,14 @@
 
                     if (filtered.length === 0) {
                         const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
-                        completedWorkList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No completed work records${yrText}.</p>`;
+                        const msg = q
+                            ? `No matching jobs found for "${historySearchInput.value.trim()}"${yrText}.`
+                            : `No completed jobs saved in Job History${yrText}.`;
+                        jobHistoryList.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">${msg}</p>`;
                         return;
                     }
 
-                    completedWorkList.innerHTML = '';
+                    jobHistoryList.innerHTML = '';
                     filtered.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
                         const yrTag = extractJobYear(job.date) || 'N/A';
@@ -2442,14 +2345,14 @@
                             `<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">` +
                             `<div class="text-left sm:text-right space-y-0.5">` +
                             `<div class="font-heading text-lg font-bold text-gunmetal">$${c.gross.toFixed(2)} Collected</div>` +
-                            `<div class="text-[11px] text-slate-500">Parts: $${c.parts.toFixed(2)} • Net: $${c.net.toFixed(2)} • Est. SE+Fed Tax: $${c.estCombinedTax.toFixed(2)}</div>` +
+                            `<div class="text-[11px] text-slate-500">Parts: $${c.parts.toFixed(2)} • Net: $${c.net.toFixed(2)} • ${job.transferred ? 'Moved' : 'Pending Move'}</div>` +
                             `</div>` +
                             `<button type="button" data-delete-job="${job.id}" class="delete-job-btn bg-red-100 hover:bg-red-200 text-red-800 border border-red-300 font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>` +
                             `</div>`;
-                        completedWorkList.appendChild(row);
+                        jobHistoryList.appendChild(row);
                     });
 
-                    completedWorkList.querySelectorAll('.delete-job-btn').forEach((btn) => {
+                    jobHistoryList.querySelectorAll('.delete-job-btn').forEach((btn) => {
                         btn.addEventListener('click', () => {
                             const jid = btn.getAttribute('data-delete-job');
                             if (jid) deleteCompletedJob(jid);
@@ -2457,8 +2360,8 @@
                     });
                 }
 
-                if (completedSearchInput) {
-                    completedSearchInput.addEventListener('input', renderCompletedWork);
+                if (historySearchInput) {
+                    historySearchInput.addEventListener('input', renderJobHistory);
                 }
 
                 if (addCompletedJobBtn) {
@@ -2497,9 +2400,9 @@
                         if (compPartsCostInput) compPartsCostInput.value = '';
 
                         syncYearDropdowns();
-                        renderCompletedWork();
                         renderFinancials();
-                        setAdminBanner(`Saved completed job for ${cust} (${chosenDate}, $${gross.toFixed(2)}) and updated running totals.`, 'success');
+                        renderJobHistory();
+                        setAdminBanner(`Saved completed job for ${cust} (${chosenDate}, $${gross.toFixed(2)}) to Financials & Job History.`, 'success');
                     });
                 }
 
@@ -2524,11 +2427,12 @@
                 }
 
                 function renderFinancials() {
+                    updateBadges();
                     updateSplitSumIndicator();
 
-                    if (finTaxLabel) finTaxLabel.textContent = `Running Tax Reserve (${state.taxPercent}%)`;
-                    if (finShopLabel) finShopLabel.textContent = `Running Shop Fees (${state.shopFeePercent}%)`;
-                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Running Take-Home (${state.takeHomePercent}%)`;
+                    if (finTaxLabel) finTaxLabel.textContent = `Tax Reserve (${state.taxPercent}%)`;
+                    if (finShopLabel) finShopLabel.textContent = `Shop Fees (${state.shopFeePercent}%)`;
+                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Take-Home (${state.takeHomePercent}%)`;
 
                     const yearJobs = getYearFilteredJobs();
                     const chronologicalJobs = [...yearJobs].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
@@ -2592,9 +2496,9 @@
                                 `<div class="flex flex-wrap items-center gap-3">` +
                                 `<span>Gross: <strong class="text-gunmetal">$${grossSum.toFixed(2)}</strong></span>` +
                                 `<span>Net: <strong class="text-gunmetal">$${netSum.toFixed(2)}</strong></span>` +
-                                `<span>Tax Reserve: <strong class="text-red-800">$${reserveTaxSum.toFixed(2)}</strong></span>` +
+                                `<span>Tax: <strong class="text-red-800">$${reserveTaxSum.toFixed(2)}</strong></span>` +
                                 `<span>Shop: <strong class="text-amber-900">$${shopSum.toFixed(2)}</strong></span>` +
-                                `<span>Take-Home: <strong class="text-emerald-800">$${homeSum.toFixed(2)}</strong></span>` +
+                                `<span>Home: <strong class="text-emerald-800">$${homeSum.toFixed(2)}</strong></span>` +
                                 `</div>` +
                                 `</div>`;
                             financialJobBreakdownList.appendChild(card);
@@ -2610,6 +2514,7 @@
                                     target.transferred = cb.checked;
                                     persistState(state);
                                     renderFinancials();
+                                    renderJobHistory();
                                 }
                             });
                         });
@@ -2637,8 +2542,8 @@
                     fedBracketSelect.addEventListener('change', () => {
                         state.fedBracket = parseFloat(fedBracketSelect.value) || 0.12;
                         persistState(state);
-                        renderCompletedWork();
                         renderFinancials();
+                        renderJobHistory();
                     });
                 }
 
@@ -2657,8 +2562,8 @@
                         state.takeHomePercent = h;
                         state.fedBracket = fb;
                         persistState(state);
-                        renderCompletedWork();
                         renderFinancials();
+                        renderJobHistory();
                         setAdminBanner(`Saved split (${t}% Tax / ${s}% Shop / ${h}% Take-Home) and ${Math.round(fb * 100)}% federal tax bracket.`, 'success');
                     });
                 }
@@ -2677,11 +2582,11 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Admin workspace unlocked. Bay status, hours, completed jobs, and running financial totals are saved on this device.', 'success');
+                        setAdminBanner('Admin workspace unlocked.', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
-                        renderCompletedWork();
                         renderFinancials();
+                        renderJobHistory();
                     } else {
                         if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
@@ -2718,11 +2623,11 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Unlocked Admin Queue, Completed Work & Financials Workspace ($85/hr base rate).', 'success');
+                        setAdminBanner('Unlocked Admin workspace.', 'success');
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
-                        renderCompletedWork();
                         renderFinancials();
+                        renderJobHistory();
                         switchAdminTab(activeAdminTab);
                     } else {
                         if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
@@ -2740,7 +2645,7 @@
                     if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
                     if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
                     if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                    setAdminBanner('Admin workspace locked. Enter your shop passcode to unlock.', 'neutral');
+                    setAdminBanner('Admin workspace locked.', 'neutral');
                 }
 
                 if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminPanel(false));
@@ -2762,56 +2667,56 @@
                     if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
                             adminBayStatusText.textContent = 'Open Bay Tonight (Saved)';
-                            adminBayStatusText.className = 'text-base font-bold text-emerald-700 mt-0.5';
+                            adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
                         if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border-2 border-emerald-500/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
+                            publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         }
                         if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 shrink-0 animate-pulse';
+                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse';
                         }
                         if (publicBayTitle) {
                             publicBayTitle.textContent = '1-Bay Opening Available • By Appointment';
-                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-emerald-400';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will send open bay times that fit.`;
+                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will send open bay times.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
                             adminBayStatusText.textContent = 'Bay Full / Booked (Saved)';
-                            adminBayStatusText.className = 'text-base font-bold text-red-700 mt-0.5';
+                            adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
                         if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border-2 border-red-500/60 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
+                            publicBayCard.className = 'bg-steelPanel border border-red-500/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         }
                         if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-red-400 shrink-0';
+                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-400 shrink-0';
                         }
                         if (publicBayTitle) {
                             publicBayTitle.textContent = '1 Bay Currently Booked • Submit for Next Opening';
-                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-red-400';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${state.hoursLabel}</span> by appointment—share your availability and I will send the next open bay times.`;
+                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${state.hoursLabel}</span> by appointment—share your availability for the next opening.`;
                         }
                     } else {
                         if (adminBayStatusText) {
                             adminBayStatusText.textContent = 'By Appointment Only — 1 Bay (Saved)';
-                            adminBayStatusText.className = 'text-base font-bold text-amber-700 mt-0.5';
+                            adminBayStatusText.className = 'text-sm sm:text-base font-bold text-amber-700';
                         }
                         if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border-2 border-flyerGold/70 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg';
+                            publicBayCard.className = 'bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         }
                         if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3.5 h-3.5 rounded-full bg-flyerGold shrink-0';
+                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0';
                         }
                         if (publicBayTitle) {
                             publicBayTitle.textContent = 'By Appointment Only • 1-Bay Home Shop';
-                            publicBayTitle.className = 'font-heading text-base uppercase tracking-wider text-flyerGold';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will send you open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will send you open bay times.`;
                         }
                     }
                     recalculateQuoteAndReplies();
@@ -2826,7 +2731,7 @@
                         open: 'Open Bay Tonight',
                         booked: 'Bay Full / Booked'
                     };
-                    setAdminBanner(`Saved 1-Bay Status as "${labels[mode]}" on this device.`, 'success');
+                    setAdminBanner(`Saved 1-Bay Status as "${labels[mode]}".`, 'success');
                 }
 
                 if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => setBayMode('appointment'));
@@ -2850,7 +2755,7 @@
                         persistState(state);
                         syncHoursUI();
                         syncBayDisplay();
-                        setAdminBanner(`Saved Shop Hours (${state.hoursLabel}) & refreshed open 1-bay slots.`, 'success');
+                        setAdminBanner(`Saved Shop Hours (${state.hoursLabel}).`, 'success');
                     });
                 }
 
@@ -2884,7 +2789,7 @@
                     copyEstimateReplyBtn.addEventListener('click', () => {
                         copyToClipboard(estimateReplyText.value, () => {
                             if (copiedEstimateBadge) copiedEstimateBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Estimate & Open Slot Offer to clipboard.', 'success');
+                            setAdminBanner('Copied Estimate & Open Slot reply to clipboard.', 'success');
                             setTimeout(() => {
                                 if (copiedEstimateBadge) copiedEstimateBadge.classList.add('hidden');
                             }, 2200);
@@ -2896,7 +2801,7 @@
                     copyCompleteReplyBtn.addEventListener('click', () => {
                         copyToClipboard(completeReplyText.value, () => {
                             if (copiedCompleteBadge) copiedCompleteBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Job Complete & Pickup Ready reply to clipboard.', 'success');
+                            setAdminBanner('Copied Job Complete & Pickup reply to clipboard.', 'success');
                             setTimeout(() => {
                                 if (copiedCompleteBadge) copiedCompleteBadge.classList.add('hidden');
                             }, 2200);
@@ -2912,8 +2817,8 @@
                 syncBayDisplay();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
-                renderCompletedWork();
                 renderFinancials();
+                renderJobHistory();
             }
 
             function startWithHashCheck() {
@@ -2934,4 +2839,4 @@
         })();
     </script>
 </body>
-                                </html>
+    </html>

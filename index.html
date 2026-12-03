@@ -755,14 +755,38 @@
                                 </div>
                             </div>
 
+                            <!-- Calendar Day & Time Picker for Assigned 1-Bay Slot -->
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold uppercase text-gunmetal">1-Bay Slot Calendar Picker (Day &amp; Time)</span>
+                                    <span class="text-[11px] text-slate-500">Updates Assigned 1-Bay Slot automatically</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Pick Day</label>
+                                        <input id="slotCalendarDateInput" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Pick Time</label>
+                                        <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Assigned 1-Bay Slot</label>
+                                        <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
                                     <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat Adj ($ +/-)</label>
                                     <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                                 </div>
                                 <div>
-                                    <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Assigned 1-Bay Slot</label>
-                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
+                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Accepted Payment Note</label>
+                                    <select id="paymentMethodSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
+                                        <option value="Cash upon pickup only">Cash upon pickup only</option>
+                                    </select>
                                 </div>
                                 <div>
                                     <label for="bookingLinkInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Link</label>
@@ -772,14 +796,14 @@
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Accepted Payment Note</label>
-                                    <select id="paymentMethodSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
-                                        <option value="Cash upon pickup only">Cash upon pickup only</option>
-                                    </select>
+                                    <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Payment Tag / Note</label>
+                                    <input id="paymentHandleInput" type="text" placeholder="Leave blank for cash only" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                                 </div>
                                 <div>
-                                    <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Tag / Note</label>
-                                    <input id="paymentHandleInput" type="text" placeholder="Leave blank for cash only" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                    <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Direct Reply Target</span>
+                                    <div id="customerReplyTargetReadout" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-gunmetal truncate">
+                                        No customer selected
+                                    </div>
                                 </div>
                             </div>
 
@@ -819,9 +843,14 @@
                                         <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
                                     <textarea id="estimateReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                    <button id="copyEstimateReplyBtn" type="button" class="w-full bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 rounded-lg cursor-pointer">
-                                        Copy Estimate Reply
-                                    </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
+                                            Reply to Customer
+                                        </button>
+                                        <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer">
+                                            Copy Reply
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div class="space-y-2">
@@ -830,9 +859,14 @@
                                         <span id="copiedScheduleBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
                                     </div>
                                     <textarea id="scheduleReplyText" rows="5" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                    <button id="copyScheduleReplyBtn" type="button" class="w-full bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-lg cursor-pointer">
-                                        Copy Confirmation Reply
-                                    </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button id="replyScheduleDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer truncate">
+                                            Reply to Customer
+                                        </button>
+                                        <button id="copyScheduleReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-2.5 rounded-lg cursor-pointer">
+                                            Copy Reply
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1003,7 +1037,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v14';
+            const STORAGE_KEY = 'trc_shop_settings_v15';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
 
@@ -1045,6 +1079,15 @@
                 h = h % 12;
                 if (h === 0) h = 12;
                 return `${h}:${mStr} ${ampm}`;
+            }
+
+            function formatDateShort(dateStr) {
+                if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+                const [y, m, d] = dateStr.split('-').map(Number);
+                const dt = new Date(y, m - 1, d);
+                const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                return `${dayNames[dt.getDay()]}, ${monthNames[dt.getMonth()]} ${dt.getDate()}`;
             }
 
             function extractJobYear(dateStr) {
@@ -1189,10 +1232,14 @@
                     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
                     const dow = d.getDay();
                     if (state.activeDays.includes(dow)) {
+                        const isoDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                         const dateLabel = `${dayNames[dow]}, ${monthNames[d.getMonth()]} ${d.getDate()}`;
                         slots.push({
+                            isoDate,
                             dateLabel,
                             windowLabel: `${open12} – ${close12}`,
+                            earlyTime24: state.openTime,
+                            midTime24,
                             earlySlot: `${dateLabel} • ${open12}`,
                             midSlot: `${dateLabel} • ${mid12}`
                         });
@@ -1289,10 +1336,13 @@
                 const moderateMultInput = document.getElementById('moderateMultInput');
                 const hardMultInput = document.getElementById('hardMultInput');
                 const extraHoursInput = document.getElementById('extraHoursInput');
+                const slotCalendarDateInput = document.getElementById('slotCalendarDateInput');
+                const slotCalendarTimeInput = document.getElementById('slotCalendarTimeInput');
                 const appointmentSlotInput = document.getElementById('appointmentSlotInput');
                 const bookingLinkInput = document.getElementById('bookingLinkInput');
                 const paymentMethodSelect = document.getElementById('paymentMethodSelect');
                 const paymentHandleInput = document.getElementById('paymentHandleInput');
+                const customerReplyTargetReadout = document.getElementById('customerReplyTargetReadout');
 
                 const laborBreakdownFormula = document.getElementById('laborBreakdownFormula');
                 const laborSlotSummary = document.getElementById('laborSlotSummary');
@@ -1300,6 +1350,8 @@
 
                 const estimateReplyText = document.getElementById('estimateReplyText');
                 const scheduleReplyText = document.getElementById('scheduleReplyText');
+                const replyEstimateDirectBtn = document.getElementById('replyEstimateDirectBtn');
+                const replyScheduleDirectBtn = document.getElementById('replyScheduleDirectBtn');
                 const copyEstimateReplyBtn = document.getElementById('copyEstimateReplyBtn');
                 const copyScheduleReplyBtn = document.getElementById('copyScheduleReplyBtn');
                 const copiedEstimateBadge = document.getElementById('copiedEstimateBadge');
@@ -1339,6 +1391,115 @@
 
                 if (compDateInput && !compDateInput.value) {
                     compDateInput.value = new Date().toISOString().slice(0, 10);
+                }
+                if (slotCalendarDateInput && !slotCalendarDateInput.value) {
+                    slotCalendarDateInput.value = new Date().toISOString().slice(0, 10);
+                }
+
+                function applyCalendarDateAndTimeToSlot() {
+                    const dStr = slotCalendarDateInput ? slotCalendarDateInput.value : '';
+                    const tStr = slotCalendarTimeInput ? slotCalendarTimeInput.value : '';
+                    const formattedDate = formatDateShort(dStr);
+                    const formattedTime = formatTime12(tStr);
+                    if (formattedDate && formattedTime && appointmentSlotInput) {
+                        appointmentSlotInput.value = `${formattedDate} • ${formattedTime}`;
+                    } else if (formattedDate && appointmentSlotInput) {
+                        appointmentSlotInput.value = formattedDate;
+                    } else if (formattedTime && appointmentSlotInput) {
+                        appointmentSlotInput.value = formattedTime;
+                    }
+                    const active = getActiveItem();
+                    if (active) {
+                        active.slotDate = dStr;
+                        active.slotTime = tStr;
+                        active.slot = appointmentSlotInput ? appointmentSlotInput.value : active.slot;
+                    }
+                    recalculateQuoteAndReplies();
+                    persistState(state);
+                }
+
+                if (slotCalendarDateInput) {
+                    slotCalendarDateInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
+                }
+                if (slotCalendarTimeInput) {
+                    slotCalendarTimeInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
+                }
+
+                function extractCustomerEmail(item) {
+                    if (!item) return '';
+                    const candidates = [item.replyContact, item.phone].filter(Boolean);
+                    for (const str of candidates) {
+                        const match = String(str).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+                        if (match) return match[0];
+                    }
+                    return '';
+                }
+
+                function extractCustomerPhoneTel(item) {
+                    if (!item || !item.phone || item.phone === 'Not provided') return '';
+                    const digits = String(item.phone).replace(/[^\d+]/g, '');
+                    return digits.length >= 7 ? digits : '';
+                }
+
+                function syncReplyButtonsForActiveJob(item) {
+                    const email = extractCustomerEmail(item);
+                    const tel = extractCustomerPhoneTel(item);
+
+                    let targetText = 'No customer selected';
+                    if (item) {
+                        if (email && tel) targetText = `Email: ${email} • Call: ${item.phone}`;
+                        else if (email) targetText = `Email: ${email}`;
+                        else if (tel) targetText = `Voice Call: ${item.phone} (No SMS)`;
+                        else targetText = `${item.customerName} (${item.replyContact || 'No email/phone listed'})`;
+                    }
+                    if (customerReplyTargetReadout) customerReplyTargetReadout.textContent = targetText;
+
+                    const btnLabel = email ? `Email ${item.customerName}` : (tel ? `Call ${item.customerName}` : 'Copy & Reply');
+                    [replyEstimateDirectBtn, replyScheduleDirectBtn].forEach((btn) => {
+                        if (btn) btn.textContent = btnLabel;
+                    });
+                }
+
+                function sendReplyDirectToCustomer(messageText, replyKind) {
+                    const active = getActiveItem();
+                    const body = (messageText || '').trim();
+                    if (!active) {
+                        setAdminBanner('Select a customer request in the queue first before replying.', 'error');
+                        return;
+                    }
+                    if (!body) {
+                        setAdminBanner('Reply message is empty.', 'error');
+                        return;
+                    }
+
+                    const email = extractCustomerEmail(active);
+                    const tel = extractCustomerPhoneTel(active);
+                    const subject = encodeURIComponent(`${replyKind} — Thompson's Repair Clinic (${active.vehicle || 'Service'})`);
+                    const encodedBody = encodeURIComponent(body);
+
+                    copyToClipboard(body, () => {});
+
+                    if (email) {
+                        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${encodedBody}`;
+                        setAdminBanner(`Opened email reply to ${active.customerName} (${email}) and copied ${replyKind} text to clipboard.`, 'success');
+                    } else if (tel) {
+                        window.location.href = `tel:${tel}`;
+                        setAdminBanner(`Copied ${replyKind} message to clipboard and initiated voice call to ${active.customerName} (${active.phone}).`, 'success');
+                    } else {
+                        setAdminBanner(`No email or phone number on ${active.customerName}'s request—copied ${replyKind} text to clipboard so you can paste & send.`, 'neutral');
+                    }
+                }
+
+                if (replyEstimateDirectBtn && estimateReplyText) {
+                    replyEstimateDirectBtn.addEventListener('click', () => {
+                        sendReplyDirectToCustomer(estimateReplyText.value, 'Estimate & 1-Bay Slot');
+                    });
+                }
+
+                if (replyScheduleDirectBtn && scheduleReplyText) {
+                    replyScheduleDirectBtn.addEventListener('click', () => {
+                        sendReplyDirectToCustomer(scheduleReplyText.value, 'Appointment Confirmation');
+                    });
                 }
 
                 function syncNotifInputsFromState() {
@@ -1420,6 +1581,8 @@
                         active.extraHours = calc.extraHrs;
                         active.difficulty = calc.diffKey;
                         active.flatAdjustment = calc.flatAdj;
+                        active.slotDate = slotCalendarDateInput ? slotCalendarDateInput.value : active.slotDate;
+                        active.slotTime = slotCalendarTimeInput ? slotCalendarTimeInput.value : active.slotTime;
                         active.slot = appointmentSlotInput ? appointmentSlotInput.value.trim() : active.slot;
                         active.bookingLink = bookingLinkInput ? bookingLinkInput.value.trim() : active.bookingLink;
                     }
@@ -1448,7 +1611,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 14,
+                            version: 15,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -1716,8 +1879,8 @@
                                 `<div class="text-xs font-bold text-gunmetal">${s.dateLabel}</div>` +
                                 `<div class="text-[11px] text-slate-500">${s.windowLabel} • 1 Bay</div>` +
                                 `<div class="flex gap-1.5 pt-1">` +
-                                `<button type="button" data-slot="${s.earlySlot}" class="assign-slot-btn flex-1 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${formatTime12(state.openTime)}</button>` +
-                                `<button type="button" data-slot="${s.midSlot}" class="assign-slot-btn flex-1 bg-gunmetal hover:bg-slate-800 text-white font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${s.midSlot.split('• ')[1]}</button>` +
+                                `<button type="button" data-iso="${s.isoDate}" data-time="${s.earlyTime24}" data-slot="${s.earlySlot}" class="assign-slot-btn flex-1 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${formatTime12(state.openTime)}</button>` +
+                                `<button type="button" data-iso="${s.isoDate}" data-time="${s.midTime24}" data-slot="${s.midSlot}" class="assign-slot-btn flex-1 bg-gunmetal hover:bg-slate-800 text-white font-bold text-[11px] py-1 px-2 rounded cursor-pointer">${s.midSlot.split('• ')[1]}</button>` +
                                 `</div>`;
                             availabilityCalendarGrid.appendChild(card);
                         });
@@ -1725,8 +1888,18 @@
                         availabilityCalendarGrid.querySelectorAll('.assign-slot-btn').forEach((btn) => {
                             btn.addEventListener('click', () => {
                                 const chosen = btn.getAttribute('data-slot');
+                                const iso = btn.getAttribute('data-iso');
+                                const t24 = btn.getAttribute('data-time');
+                                if (slotCalendarDateInput && iso) slotCalendarDateInput.value = iso;
+                                if (slotCalendarTimeInput && t24) slotCalendarTimeInput.value = t24;
                                 if (appointmentSlotInput && chosen) {
                                     appointmentSlotInput.value = chosen;
+                                    const active = getActiveItem();
+                                    if (active) {
+                                        active.slotDate = iso || active.slotDate;
+                                        active.slotTime = t24 || active.slotTime;
+                                        active.slot = chosen;
+                                    }
                                     recalculateQuoteAndReplies();
                                     persistState(state);
                                     setAdminBanner(`Assigned & saved 1-bay slot "${chosen}" to active job.`, 'success');
@@ -1895,6 +2068,8 @@
 
                         const newId = 'req-' + Date.now();
                         const chosenSlot = (custWindowSelect && custWindowSelect.value) || state.hoursLabel;
+                        const todayIso = new Date().toISOString().slice(0, 10);
+                        const defaultTime = state.openTime || '16:00';
                         const newEntry = {
                             id: newId,
                             customerName: (custNameInput && custNameInput.value.trim()) || 'Customer',
@@ -1912,6 +2087,8 @@
                             difficulty: 'easy',
                             extraHours: 0.0,
                             flatAdjustment: 0,
+                            slotDate: todayIso,
+                            slotTime: defaultTime,
                             slot: chosenSlot.replace(' (Drop-off)', '').replace(' (Evening slot)', ''),
                             bookingLink: bookingLinkInput ? bookingLinkInput.value.trim() : ''
                         };
@@ -1995,6 +2172,8 @@
                         active.extraHours = calc.extraHrs;
                         active.difficulty = calc.diffKey;
                         active.flatAdjustment = calc.flatAdj;
+                        if (slotCalendarDateInput) active.slotDate = slotCalendarDateInput.value;
+                        if (slotCalendarTimeInput) active.slotTime = slotCalendarTimeInput.value;
                         if (appointmentSlotInput) active.slot = appointmentSlotInput.value;
                         if (bookingLinkInput) active.bookingLink = bookingLinkInput.value;
                     }
@@ -2061,6 +2240,7 @@
                 function loadItemIntoEditor(id) {
                     activeQueueId = id;
                     const item = getActiveItem();
+                    syncReplyButtonsForActiveJob(item);
                     if (!item) {
                         if (activeJobTitle) activeJobTitle.textContent = 'No Active Jobs in Queue';
                         if (activeJobSub) activeJobSub.textContent = 'Submit a customer request from the form above to build a quote or book a 1-bay slot.';
@@ -2083,6 +2263,8 @@
                     if (manualDifficultySelect) manualDifficultySelect.value = item.difficulty || 'easy';
                     if (extraHoursInput) extraHoursInput.value = item.extraHours || 0;
                     if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
+                    if (slotCalendarDateInput) slotCalendarDateInput.value = item.slotDate || new Date().toISOString().slice(0, 10);
+                    if (slotCalendarTimeInput) slotCalendarTimeInput.value = item.slotTime || state.openTime || '16:00';
                     if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
                     if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
 
@@ -2699,4 +2881,4 @@
         })();
     </script>
 </body>
-                            </html>
+    </html>

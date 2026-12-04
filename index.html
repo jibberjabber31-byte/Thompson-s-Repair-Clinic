@@ -74,7 +74,7 @@
 
     <!-- Sticky Header -->
     <header class="sticky top-0 z-40 bg-gunmetal/95 backdrop-blur border-b border-brushedSteel">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <a href="#" class="flex items-center gap-2.5 shrink-0">
                 <svg class="w-9 h-9 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
@@ -100,7 +100,7 @@
                 </svg>
                 <div>
                     <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none text-white">Thompson's Repair Clinic</span>
-                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City • 1-Bay Shop</span>
+                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City • 1-Bay Hobby Shop</span>
                 </div>
             </a>
 
@@ -112,7 +112,7 @@
 
             <div class="flex items-center gap-2">
                 <button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
-                    <span>Admin</span>
+                    <span>Shop RO Board</span>
                     <span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">0</span>
                 </button>
                 <a href="#intake" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition-colors">
@@ -180,13 +180,13 @@
                         <span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0"></span>
                         <div class="space-y-0.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Home Shop</span>
+                                <span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Hobby Shop</span>
                                 <span id="publicHoursPill" class="text-xs font-semibold bg-gunmetal text-slate-200 border border-slate-600 px-2.5 py-0.5 rounded-full">
                                     Mon – Fri: 4:00 PM – 10:00 PM
                                 </span>
                             </div>
                             <p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
-                                Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.
+                                Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.
                             </p>
                         </div>
                     </div>
@@ -259,7 +259,7 @@
                             <p><strong class="text-slate-400">Saturday – Sunday:</strong> Closed / Special Request Only</p>
                         </div>
                         <p class="text-xs text-concreteGray pt-1">
-                            1-bay shop by appointment only.
+                            1-bay hobby shop by appointment only.
                         </p>
                     </div>
 
@@ -436,14 +436,14 @@
         </section>
     </main>
 
-    <!-- Admin Quote, 1-Bay Scheduling, Financials & Job History Workspace (Passcode Protected: 0189) -->
-    <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-10 sm:py-14 border-t-4 border-flyerGold">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-5">
+    <!-- Shop Repair Order Board, Multi-Line Estimate Builder, DVI, Financials & History (Passcode: 0189) -->
+    <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-8 sm:py-12 border-t-4 border-flyerGold">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Shop Owner Workspace</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Shop Workflow &amp; Repair Order Management</span>
                     <h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                        Admin Console
+                        Shop RO Board &amp; Console
                     </h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -473,13 +473,13 @@
             </div>
 
             <div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5">
-                Admin panel opened. Enter shop passcode to unlock.
+                Shop RO Board opened. Enter shop passcode to unlock.
             </div>
 
             <!-- Passcode Gate -->
             <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Unlock to manage queue requests, quotes, financials, and job history.</p>
+                <p class="text-xs text-slate-300">Unlock to manage Repair Orders, multi-line quotes, inspections, financials, and job history.</p>
                 <div class="flex gap-2">
                     <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
                     <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
@@ -493,19 +493,24 @@
             <div id="adminWorkspaceBody" class="hidden space-y-5">
 
                 <!-- Admin Navigation Tabs -->
-                <div class="flex flex-wrap gap-2 bg-steelPanel p-1.5 rounded-xl border border-brushedSteel">
-                    <button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
-                        Queue &amp; Quotes (<span id="tabQueueCount">0</span>)
-                    </button>
-                    <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                        Financials (<span id="tabFinancialsCount">0</span>)
-                    </button>
-                    <button id="tabHistoryBtn" type="button" data-admin-tab="history" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                        Job History (<span id="tabHistoryCount">0</span>)
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-steelPanel p-2 rounded-xl border border-brushedSteel">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
+                            Workflow &amp; ROs (<span id="tabQueueCount">0</span>)
+                        </button>
+                        <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+                            Financials (<span id="tabFinancialsCount">0</span>)
+                        </button>
+                        <button id="tabHistoryBtn" type="button" data-admin-tab="history" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+                            Job History (<span id="tabHistoryCount">0</span>)
+                        </button>
+                    </div>
+                    <button id="createNewRoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                        + New Walk-In RO
                     </button>
                 </div>
 
-                <!-- TAB 1: 1-Bay Queue & Quotes -->
+                <!-- TAB 1: Workflow Board & Itemized RO Builder -->
                 <div id="adminTabQueue" class="space-y-5">
                     <!-- Bay Status + Collapsible Hours & Alert Settings -->
                     <div class="bg-white text-gunmetal rounded-2xl p-4 sm:p-5 space-y-4">
@@ -527,246 +532,333 @@
                             </div>
                         </div>
 
-                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                            <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
-                                Shop Hours &amp; Quick Slot Calendar
-                            </summary>
-                            <div class="space-y-3 pt-3">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
-                                        </label>
-                                        <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2.5 py-1 rounded cursor-pointer">
-                                            <input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
-                                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                    Shop Hours &amp; Quick Slot Calendar
+                                </summary>
+                                <div class="space-y-3 pt-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
+                                            </label>
+                                            <label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+                                                <input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
+                                            </label>
+                                        </div>
+                                        <button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                                            Save Hours
+                                        </button>
                                     </div>
-                                    <button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
-                                        Save Hours
-                                    </button>
-                                </div>
 
-                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                                    <div>
-                                        <label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens</label>
-                                        <input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                        <div>
+                                            <label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens</label>
+                                            <input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+                                        </div>
+                                        <div>
+                                            <label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes</label>
+                                            <input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+                                        </div>
+                                        <div class="col-span-2">
+                                            <label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Display Label</label>
+                                            <input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+                                        </div>
                                     </div>
-                                    <div>
-                                        <label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes</label>
-                                        <input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
-                                    </div>
-                                    <div class="col-span-2">
-                                        <label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Display Label</label>
-                                        <input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
-                                    </div>
-                                </div>
 
-                                <div id="availabilityCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
-                            </div>
-                        </details>
+                                    <div id="availabilityCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                                </div>
+                            </details>
 
-                        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                            <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
-                                Email &amp; Push Notification Endpoints
-                            </summary>
-                            <div class="space-y-3 pt-3">
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                    <div>
-                                        <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Email</label>
-                                        <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
+                            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                    Email &amp; Push Notification Endpoints
+                                </summary>
+                                <div class="space-y-3 pt-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <div>
+                                            <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Email</label>
+                                            <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+                                        </div>
+                                        <div>
+                                            <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Key</label>
+                                            <input id="web3formsKeyInput" type="text" placeholder="Optional key" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+                                        </div>
+                                        <div>
+                                            <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook</label>
+                                            <input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/topic" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+                                        </div>
                                     </div>
-                                    <div>
-                                        <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Key</label>
-                                        <input id="web3formsKeyInput" type="text" placeholder="Optional access key" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
-                                    </div>
-                                    <div>
-                                        <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook URL</label>
-                                        <input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/topic" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] text-slate-500">Requests always save locally in your RO Board.</span>
+                                        <button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                                            Save Alerts
+                                        </button>
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] text-slate-500">Requests always save locally in the Admin Queue.</span>
-                                    <button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg cursor-pointer">
-                                        Save Alerts
-                                    </button>
-                                </div>
-                            </div>
-                        </details>
+                            </details>
+                        </div>
                     </div>
 
-                    <!-- Queue List + Quote Editor -->
+                    <!-- Visual Workflow Stage Filter Strip -->
+                    <div class="bg-steelPanel border border-brushedSteel rounded-2xl p-3 sm:p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-flyerGold">Workflow Pipeline Lanes</span>
+                            <span class="text-[11px] text-concreteGray">Filter or track every Repair Order stage</span>
+                        </div>
+                        <div id="workflowStageFilterBar" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- RO Queue List + Itemized RO Editor -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Left Rail: Repair Orders -->
                         <div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
-                                <h3 class="font-heading text-base font-bold uppercase text-white">Incoming Requests</h3>
-                                <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2 py-0.5 rounded-full">0</span>
+                                <h3 class="font-heading text-base font-bold uppercase text-white">Repair Orders</h3>
+                                <span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2.5 py-0.5 rounded-full">0</span>
                             </div>
-                            <div id="quoteQueueList" class="space-y-2"></div>
+                            <div id="quoteQueueList" class="space-y-2.5"></div>
                         </div>
 
-                        <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-5 space-y-4">
-                            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-safetyAmber">Active Job</span>
-                                    <h3 id="activeJobTitle" class="font-heading text-xl font-bold uppercase text-gunmetal">No Active Jobs in Queue</h3>
-                                    <p id="activeJobSub" class="text-xs text-slate-600 mt-0.5">Customer requests submitted on the main page appear here automatically.</p>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                    <button id="copyResearchPromptBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
-                                        Copy Job for Research
-                                    </button>
-                                    <button id="saveJobQuoteBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
-                                        Save Job
-                                    </button>
-                                    <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
-                                        ✓ Mark Completed
-                                    </button>
-                                </div>
-                            </div>
+                        <!-- Right Workspace: Active Repair Order Ticket -->
+                        <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-4 sm:p-6 space-y-5">
+                            <!-- RO Header + Stage Switcher -->
+                            <div class="border-b border-slate-200 pb-4 space-y-3">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span id="activeRoBadge" class="bg-gunmetal text-flyerGold font-heading text-xs font-bold uppercase px-2.5 py-0.5 rounded">RO #101</span>
+                                            <select id="roStageSelect" aria-label="Repair Order Stage" class="rounded-lg border border-slate-300 bg-slate-100 text-gunmetal font-bold text-xs px-2.5 py-1 cursor-pointer focus:outline-none focus:border-amber-600">
+                                                <option value="new">1. New Request</option>
+                                                <option value="quoted">2. Estimate Sent</option>
+                                                <option value="scheduled">3. Scheduled / Parts Ready</option>
+                                                <option value="in_bay">4. In Bay (Wrenching)</option>
+                                                <option value="ready">5. Ready for Pickup</option>
+                                            </select>
+                                            <button id="advanceStageBtn" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-[11px] px-2.5 py-1 rounded-lg cursor-pointer">
+                                                Next Stage →
+                                            </button>
+                                        </div>
+                                        <h3 id="activeJobTitle" class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">No Active Repair Orders</h3>
+                                        <p id="activeJobSub" class="text-xs text-slate-600">Customer requests submitted on the main page appear here automatically.</p>
+                                    </div>
 
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                <div>
-                                    <label for="baseLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Rate ($/hr)</label>
-                                    <input id="baseLaborRateInput" type="number" step="5" value="85" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                                <div>
-                                    <label for="manualHoursInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Base Hours</label>
-                                    <input id="manualHoursInput" type="number" step="0.25" value="1.5" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                                <div>
-                                    <label for="manualDifficultySelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Difficulty</label>
-                                    <select id="manualDifficultySelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
-                                        <option value="easy">Easy (1.0x)</option>
-                                        <option value="moderate">Moderate (1.25x)</option>
-                                        <option value="hard">Hard / Rust (1.5x)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="extraHoursInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Extra Hrs (+/-)</label>
-                                    <input id="extraHoursInput" type="number" step="0.25" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
-                                <div>
-                                    <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Slot Date</label>
-                                    <input id="slotCalendarDateInput" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
-                                </div>
-                                <div>
-                                    <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Slot Time</label>
-                                    <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
-                                </div>
-                                <div>
-                                    <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Slot</label>
-                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div>
-                                    <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat Adj ($ +/-)</label>
-                                    <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                                </div>
-                                <div>
-                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Payment Note</label>
-                                    <select id="paymentMethodSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold bg-white">
-                                        <option value="Cash upon pickup only">Cash upon pickup only</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label for="bookingLinkInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Link</label>
-                                    <input id="bookingLinkInput" type="text" placeholder="Optional calendar link" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="paymentHandleInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Optional Payment Note</label>
-                                    <input id="paymentHandleInput" type="text" placeholder="Leave blank for cash only" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                                </div>
-                                <div>
-                                    <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Reply Target</span>
-                                    <div id="customerReplyTargetReadout" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-gunmetal truncate">
-                                        No customer selected
+                                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                        <button id="copyResearchPromptBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                                            Copy for Research
+                                        </button>
+                                        <button id="saveJobQuoteBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                                            Save RO
+                                        </button>
+                                        <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                                            ✓ Complete &amp; Invoice
+                                        </button>
                                     </div>
                                 </div>
+
+                                <!-- Repeat Customer History Match Banner -->
+                                <div id="repeatCustomerBanner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-1">
+                                    <div class="font-bold uppercase tracking-wider text-amber-800">★ Repeat Customer History Found</div>
+                                    <div id="repeatCustomerDetails" class="text-slate-700"></div>
+                                </div>
                             </div>
 
-                            <details class="text-xs text-slate-600 bg-slate-50 rounded-lg p-3 border border-slate-200">
-                                <summary class="font-semibold cursor-pointer text-gunmetal">Difficulty Multipliers</summary>
-                                <div class="grid grid-cols-3 gap-3 mt-2">
+                            <!-- Editable Customer & Vehicle Info Strip (Great for Walk-in ROs or Edits) -->
+                            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                                <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                    Customer, Vehicle &amp; Intake Details
+                                </summary>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3">
                                     <div>
-                                        <label for="easyMultInput" class="block text-[11px] font-bold">Easy</label>
-                                        <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                        <label for="roEditNameInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Customer Name</label>
+                                        <input id="roEditNameInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                     </div>
                                     <div>
-                                        <label for="moderateMultInput" class="block text-[11px] font-bold">Moderate</label>
-                                        <input id="moderateMultInput" type="number" step="0.05" value="1.25" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                        <label for="roEditEmailInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Email</label>
+                                        <input id="roEditEmailInput" type="email" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                     </div>
                                     <div>
-                                        <label for="hardMultInput" class="block text-[11px] font-bold">Hard</label>
-                                        <input id="hardMultInput" type="number" step="0.05" value="1.5" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                        <label for="roEditPhoneInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Phone</label>
+                                        <input id="roEditPhoneInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                    </div>
+                                    <div>
+                                        <label for="roEditVehicleInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Vehicle / Equipment</label>
+                                        <input id="roEditVehicleInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                    </div>
+                                    <div>
+                                        <label for="roEditEngineInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Engine / Specs</label>
+                                        <input id="roEditEngineInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                    </div>
+                                    <div>
+                                        <label for="roEditAvailInput" class="block text-[10px] font-bold uppercase text-slate-500 mb-0.5">Customer Availability</label>
+                                        <input id="roEditAvailInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                     </div>
                                 </div>
                             </details>
 
-                            <div class="bg-gunmetal text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-                                <div class="space-y-0.5">
-                                    <span class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Estimated Labor Total</span>
-                                    <p id="laborBreakdownFormula" class="text-xs text-slate-300"></p>
-                                    <p id="laborSlotSummary" class="text-xs text-slate-400"></p>
+                            <!-- Itemized Service Lines & Canned Jobs Builder -->
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Itemized Labor &amp; Service Lines</h4>
+                                        <p class="text-[11px] text-slate-500">Add canned presets or custom labor lines and toggle customer approval.</p>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <select id="cannedJobPresetSelect" aria-label="Add Canned Job Preset" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-gunmetal cursor-pointer">
+                                            <option value="">+ Add Canned Job...</option>
+                                            <option value="Front Brake Pads & Rotors|1.5|easy">Front Brake Pads &amp; Rotors (1.5h)</option>
+                                            <option value="Rear Brake Pads & Rotors|1.5|easy">Rear Brake Pads &amp; Rotors (1.5h)</option>
+                                            <option value="Alternator / Starter Replacement|1.5|moderate">Alternator / Starter Replacement (1.5h)</option>
+                                            <option value="Spark Plugs & Ignition Coils Tune-Up|2.0|moderate">Spark Plugs &amp; Ignition Coils (2.0h)</option>
+                                            <option value="Wheel Hub Bearing / Tie Rod End|1.75|hard">Wheel Hub Bearing / Tie Rod (1.75h)</option>
+                                            <option value="Small Engine Carb Clean & Tune-Up|1.0|easy">Small Engine Carb Clean &amp; Tune-Up (1.0h)</option>
+                                            <option value="OBD-II / No-Start Diagnostics|0.5|easy">OBD-II / No-Start Diagnostics (0.5h)</option>
+                                        </select>
+                                        <button id="addBlankServiceLineBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                                            + Custom Line
+                                        </button>
+                                    </div>
                                 </div>
-                                <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-flyerGold">
-                                    $127.50
+
+                                <div id="roServiceLinesContainer" class="space-y-2.5"></div>
+                            </div>
+
+                            <!-- Shop Rate, Flat Adjustment & Slot Scheduling -->
+                            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <div>
+                                    <label for="baseLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Rate ($/hr)</label>
+                                    <input id="baseLaborRateInput" type="number" step="5" value="85" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
+                                </div>
+                                <div>
+                                    <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat Adj ($ +/-)</label>
+                                    <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
+                                </div>
+                                <div>
+                                    <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Bay Date</label>
+                                    <input id="slotCalendarDateInput" type="date" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                </div>
+                                <div>
+                                    <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Bay Time</label>
+                                    <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Appointment Slot</label>
+                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Payment Policy</label>
+                                    <select id="paymentMethodSelect" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                        <option value="Cash upon pickup only">Cash upon pickup only</option>
+                                    </select>
                                 </div>
                             </div>
 
-                            <!-- Reply Templates -->
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Estimate &amp; Open Slot</label>
-                                        <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                            <!-- 6-Point Digital Vehicle Inspection (DVI) Checklist -->
+                            <details class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                                <summary class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+                                    <span>6-Point Quick Inspection Checklist (Green / Yellow / Red)</span>
+                                    <span id="dviSummaryBadge" class="text-[11px] font-bold text-slate-500">All Good</span>
+                                </summary>
+                                <div class="pt-3 space-y-2.5">
+                                    <p class="text-[11px] text-slate-500">Flagged Yellow (Monitor) or Red (Needs Attention) items automatically populate a "Recommended Next Time" section in your completion email.</p>
+                                    <div id="dviChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+                                </div>
+                            </details>
+
+                            <!-- Difficulty Multipliers & Optional Fields -->
+                            <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
+                                <summary class="font-bold uppercase tracking-wider cursor-pointer text-gunmetal">Difficulty Multipliers &amp; Extra Notes</summary>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
+                                    <div>
+                                        <label for="easyMultInput" class="block text-[10px] font-bold uppercase">Easy</label>
+                                        <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
-                                    <textarea id="estimateReplyText" rows="9" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
-                                            Reply to Customer
-                                        </button>
-                                        <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
-                                            Copy Reply
-                                        </button>
+                                    <div>
+                                        <label for="moderateMultInput" class="block text-[10px] font-bold uppercase">Moderate</label>
+                                        <input id="moderateMultInput" type="number" step="0.05" value="1.25" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="hardMultInput" class="block text-[10px] font-bold uppercase">Hard / Rust</label>
+                                        <input id="hardMultInput" type="number" step="0.05" value="1.5" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="bookingLinkInput" class="block text-[10px] font-bold uppercase">Optional Link</label>
+                                        <input id="bookingLinkInput" type="text" placeholder="Optional link" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="paymentHandleInput" class="block text-[10px] font-bold uppercase">Payment Note</label>
+                                        <input id="paymentHandleInput" type="text" placeholder="Cash only" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
                                 </div>
+                            </details>
 
-                                <div class="space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <label for="completeReplyText" class="text-xs font-bold uppercase text-emerald-800">2. Job Complete &amp; Pickup</label>
-                                        <span id="copiedCompleteBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                            <!-- RO Total Summary Banner -->
+                            <div class="bg-gunmetal text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                                <div class="space-y-0.5">
+                                    <span class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Approved Repair Order Labor Total</span>
+                                    <p id="laborBreakdownFormula" class="text-xs text-slate-300"></p>
+                                    <p id="laborSlotSummary" class="text-xs text-slate-400"></p>
+                                </div>
+                                <div class="text-right">
+                                    <div id="calculatedLaborTotal" class="font-heading text-3xl font-bold text-flyerGold">$0.00</div>
+                                    <div id="declinedLaborNote" class="hidden text-[11px] text-slate-400"></div>
+                                </div>
+                            </div>
+
+                            <!-- Customer Reply Target & Email Templates -->
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs">
+                                    <span class="font-bold uppercase text-slate-600">Customer Reply Target:</span>
+                                    <span id="customerReplyTargetReadout" class="font-semibold text-gunmetal">No customer selected</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <label for="estimateReplyText" class="text-xs font-bold uppercase text-gunmetal">1. Itemized Estimate &amp; Open Slot</label>
+                                            <span id="copiedEstimateBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                                        </div>
+                                        <textarea id="estimateReplyText" rows="10" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
+                                                Email Customer
+                                            </button>
+                                            <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
+                                                Copy Reply
+                                            </button>
+                                        </div>
                                     </div>
-                                    <textarea id="completeReplyText" rows="9" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 p-2.5 text-xs font-mono leading-relaxed"></textarea>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <button id="replyCompleteDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
-                                            Reply to Customer
-                                        </button>
-                                        <button id="copyCompleteReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
-                                            Copy Reply
-                                        </button>
+
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <label for="completeReplyText" class="text-xs font-bold uppercase text-emerald-800">2. Job Complete, DVI &amp; Pickup</label>
+                                            <span id="copiedCompleteBadge" class="hidden text-[11px] font-bold text-emerald-600">Copied!</span>
+                                        </div>
+                                        <textarea id="completeReplyText" rows="10" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 p-2.5 text-xs font-mono leading-relaxed"></textarea>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button id="replyCompleteDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
+                                                Email Customer
+                                            </button>
+                                            <button id="copyCompleteReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
+                                                Copy Reply
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -779,8 +871,8 @@
                     <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
-                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financials, Completed Jobs &amp; Payouts</h3>
-                                <p class="text-xs text-slate-500">Log completed job payouts, track tax/shop/take-home splits, and mark funds moved.</p>
+                                <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Financials, Completed ROs &amp; Payouts</h3>
+                                <p class="text-xs text-slate-500">Log completed RO payouts, track tax/shop/take-home splits, and mark funds moved.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <select aria-label="Filter financials by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
@@ -896,7 +988,7 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
                                 <h3 class="font-heading text-xl font-bold uppercase text-gunmetal">Job History</h3>
-                                <p class="text-xs text-slate-500">Saved reference log of every completed vehicle and small engine job.</p>
+                                <p class="text-xs text-slate-500">Saved reference log of every completed vehicle and small engine Repair Order.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                                 <select aria-label="Filter job history by year" class="ledger-year-select rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold bg-white text-gunmetal cursor-pointer">
@@ -914,7 +1006,7 @@
                             <input
                                 id="historySearchInput"
                                 type="search"
-                                placeholder="Search job history by customer, vehicle, engine, repair, or date..."
+                                placeholder="Search job history by RO #, customer, vehicle, engine, repair, or date..."
                                 class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-gunmetal placeholder-slate-400 focus:bg-white focus:outline-none focus:border-amber-600"
                             >
                         </div>
@@ -935,7 +1027,7 @@
                 <p class="text-concreteGray">Online Requests Only • By Appointment (Mon–Fri, 4:00 PM – 10:00 PM)</p>
             </div>
             <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-flyerGold underline cursor-pointer">
-                Shop Admin
+                Shop RO Board
             </button>
         </div>
     </footer>
@@ -943,10 +1035,31 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v23';
+            const STORAGE_KEY = 'trc_shop_settings_v24';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
+
+            const RO_STAGES = [
+                { key: 'new', label: 'New Request', shortLabel: 'New', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
+                { key: 'quoted', label: 'Estimate Sent', shortLabel: 'Quoted', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' },
+                { key: 'scheduled', label: 'Scheduled / Parts Ready', shortLabel: 'Scheduled', badgeClass: 'bg-purple-100 text-purple-900 border-purple-300' },
+                { key: 'in_bay', label: 'In Bay', shortLabel: 'In Bay', badgeClass: 'bg-flyerGold text-gunmetal border-amber-500' },
+                { key: 'ready', label: 'Ready for Pickup', shortLabel: 'Ready', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
+            ];
+
+            const DEFAULT_DVI_ITEMS = [
+                { id: 'brakes', label: 'Brake Pads & Rotors', status: 'green', note: '' },
+                { id: 'tires', label: 'Tires & Tread Wear', status: 'green', note: '' },
+                { id: 'battery', label: 'Battery & Charging', status: 'green', note: '' },
+                { id: 'fluids', label: 'Fluids & Leaks Check', status: 'green', note: '' },
+                { id: 'belts', label: 'Belts & Hoses', status: 'green', note: '' },
+                { id: 'suspension', label: 'Shocks, Struts & Steering', status: 'green', note: '' }
+            ];
+
+            function cloneDefaultDvi() {
+                return DEFAULT_DVI_ITEMS.map((item) => ({ ...item }));
+            }
 
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1020,6 +1133,7 @@
 
             function getDefaultState() {
                 return {
+                    nextRoNumber: 101,
                     bayMode: 'appointment',
                     activeDays: [1, 2, 3, 4, 5],
                     openTime: '16:00',
@@ -1044,19 +1158,71 @@
                 };
             }
 
+            function migrateQueueItem(item, index) {
+                const roNum = Number.isFinite(Number(item.roNumber)) ? Number(item.roNumber) : (101 + index);
+                const stage = RO_STAGES.some((s) => s.key === item.stage) ? item.stage : 'new';
+
+                let lines = Array.isArray(item.serviceLines) && item.serviceLines.length
+                    ? item.serviceLines.map((ln, idx) => ({
+                        id: ln.id || `line-${Date.now()}-${idx}`,
+                        title: String(ln.title || item.job || 'Service Line'),
+                        hours: Number.isFinite(Number(ln.hours)) ? Number(ln.hours) : 1.5,
+                        difficulty: ['easy', 'moderate', 'hard'].includes(ln.difficulty) ? ln.difficulty : 'easy',
+                        status: ['approved', 'pending', 'declined'].includes(ln.status) ? ln.status : 'approved',
+                        partNote: String(ln.partNote || '')
+                    }))
+                    : [{
+                        id: `line-${Date.now()}-0`,
+                        title: String(item.job || 'Repair / Service'),
+                        hours: Math.max(0, (Number(item.manualHours) || 1.5) + (Number(item.extraHours) || 0)),
+                        difficulty: ['easy', 'moderate', 'hard'].includes(item.difficulty) ? item.difficulty : 'easy',
+                        status: 'approved',
+                        partNote: String(item.partsStatus || '')
+                    }];
+
+                const dviMap = new Map(
+                    Array.isArray(item.dvi) ? item.dvi.map((d) => [d.id, d]) : []
+                );
+                const dvi = DEFAULT_DVI_ITEMS.map((def) => {
+                    const existing = dviMap.get(def.id);
+                    return existing
+                        ? {
+                            id: def.id,
+                            label: def.label,
+                            status: ['green', 'yellow', 'red'].includes(existing.status) ? existing.status : 'green',
+                            note: String(existing.note || '')
+                        }
+                        : { ...def };
+                });
+
+                return {
+                    ...item,
+                    roNumber: roNum,
+                    stage,
+                    serviceLines: lines,
+                    dvi
+                };
+            }
+
             function sanitizeState(rawObj) {
                 const defaults = getDefaultState();
                 const parsed = rawObj && typeof rawObj === 'object' ? rawObj : {};
                 const cleanQueue = Array.isArray(parsed.queueItems)
-                    ? parsed.queueItems.filter((item) => item && typeof item === 'object')
+                    ? parsed.queueItems.filter((item) => item && typeof item === 'object').map(migrateQueueItem)
                     : defaults.queueItems;
                 const cleanCompleted = Array.isArray(parsed.completedJobs)
                     ? parsed.completedJobs.filter((job) => job && typeof job === 'object')
                     : defaults.completedJobs;
 
+                const maxExistingRo = cleanQueue.reduce((max, q) => Math.max(max, Number(q.roNumber) || 100), 100);
+                const nextRo = Number.isFinite(Number(parsed.nextRoNumber))
+                    ? Math.max(Number(parsed.nextRoNumber), maxExistingRo + 1)
+                    : (maxExistingRo + 1);
+
                 const savedEmail = typeof parsed.notificationEmail === 'string' ? parsed.notificationEmail.trim() : '';
 
                 return {
+                    nextRoNumber: nextRo,
                     bayMode: ['appointment', 'open', 'booked'].includes(parsed.bayMode) ? parsed.bayMode : defaults.bayMode,
                     activeDays: Array.isArray(parsed.activeDays) && parsed.activeDays.length ? parsed.activeDays : defaults.activeDays,
                     openTime: parsed.openTime || defaults.openTime,
@@ -1092,6 +1258,7 @@
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY)
+                        || localStorage.getItem('trc_shop_settings_v23')
                         || localStorage.getItem('trc_shop_settings_v22')
                         || localStorage.getItem('trc_shop_settings_v21')
                         || localStorage.getItem('trc_shop_settings_v20')
@@ -1185,6 +1352,7 @@
             function initApp() {
                 let state = loadSavedState();
                 let activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                let stageFilter = 'all';
                 let isAdminUnlocked = false;
                 let activeAdminTab = 'queue';
 
@@ -1237,6 +1405,7 @@
                 const adminTabQueue = document.getElementById('adminTabQueue');
                 const adminTabFinancials = document.getElementById('adminTabFinancials');
                 const adminTabHistory = document.getElementById('adminTabHistory');
+                const createNewRoBtn = document.getElementById('createNewRoBtn');
 
                 const setBayApptBtn = document.getElementById('setBayApptBtn');
                 const setBayOpenBtn = document.getElementById('setBayOpenBtn');
@@ -1257,22 +1426,39 @@
                 const saveHoursBtn = document.getElementById('saveHoursBtn');
                 const availabilityCalendarGrid = document.getElementById('availabilityCalendarGrid');
 
+                const workflowStageFilterBar = document.getElementById('workflowStageFilterBar');
                 const queueCountLabel = document.getElementById('queueCountLabel');
                 const quoteQueueList = document.getElementById('quoteQueueList');
+                const activeRoBadge = document.getElementById('activeRoBadge');
+                const roStageSelect = document.getElementById('roStageSelect');
+                const advanceStageBtn = document.getElementById('advanceStageBtn');
                 const activeJobTitle = document.getElementById('activeJobTitle');
                 const activeJobSub = document.getElementById('activeJobSub');
+                const repeatCustomerBanner = document.getElementById('repeatCustomerBanner');
+                const repeatCustomerDetails = document.getElementById('repeatCustomerDetails');
                 const copyResearchPromptBtn = document.getElementById('copyResearchPromptBtn');
                 const saveJobQuoteBtn = document.getElementById('saveJobQuoteBtn');
                 const markJobCompleteBtn = document.getElementById('markJobCompleteBtn');
 
+                const roEditNameInput = document.getElementById('roEditNameInput');
+                const roEditEmailInput = document.getElementById('roEditEmailInput');
+                const roEditPhoneInput = document.getElementById('roEditPhoneInput');
+                const roEditVehicleInput = document.getElementById('roEditVehicleInput');
+                const roEditEngineInput = document.getElementById('roEditEngineInput');
+                const roEditAvailInput = document.getElementById('roEditAvailInput');
+
+                const cannedJobPresetSelect = document.getElementById('cannedJobPresetSelect');
+                const addBlankServiceLineBtn = document.getElementById('addBlankServiceLineBtn');
+                const roServiceLinesContainer = document.getElementById('roServiceLinesContainer');
+
+                const dviChecklistGrid = document.getElementById('dviChecklistGrid');
+                const dviSummaryBadge = document.getElementById('dviSummaryBadge');
+
                 const baseLaborRateInput = document.getElementById('baseLaborRateInput');
-                const manualHoursInput = document.getElementById('manualHoursInput');
-                const manualDifficultySelect = document.getElementById('manualDifficultySelect');
                 const flatAdjustmentInput = document.getElementById('flatAdjustmentInput');
                 const easyMultInput = document.getElementById('easyMultInput');
                 const moderateMultInput = document.getElementById('moderateMultInput');
                 const hardMultInput = document.getElementById('hardMultInput');
-                const extraHoursInput = document.getElementById('extraHoursInput');
                 const slotCalendarDateInput = document.getElementById('slotCalendarDateInput');
                 const slotCalendarTimeInput = document.getElementById('slotCalendarTimeInput');
                 const appointmentSlotInput = document.getElementById('appointmentSlotInput');
@@ -1284,6 +1470,7 @@
                 const laborBreakdownFormula = document.getElementById('laborBreakdownFormula');
                 const laborSlotSummary = document.getElementById('laborSlotSummary');
                 const calculatedLaborTotal = document.getElementById('calculatedLaborTotal');
+                const declinedLaborNote = document.getElementById('declinedLaborNote');
 
                 const estimateReplyText = document.getElementById('estimateReplyText');
                 const completeReplyText = document.getElementById('completeReplyText');
@@ -1333,6 +1520,461 @@
                     slotCalendarDateInput.value = new Date().toISOString().slice(0, 10);
                 }
 
+                function getStageMeta(stageKey) {
+                    return RO_STAGES.find((s) => s.key === stageKey) || RO_STAGES[0];
+                }
+
+                function getActiveItem() {
+                    return state.queueItems.find((item) => item.id === activeQueueId) || state.queueItems[0] || null;
+                }
+
+                function getDifficultyMultiplier(key) {
+                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || state.easyMult || 1.0);
+                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || state.moderateMult || 1.25);
+                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || state.hardMult || 1.5);
+                    if (key === 'moderate') return { mult: modM, label: 'Moderate' };
+                    if (key === 'hard') return { mult: hardM, label: 'Hard / Rust' };
+                    return { mult: easyM, label: 'Easy' };
+                }
+
+                function computeItemTotals(item) {
+                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || state.baseLaborRate || 85);
+                    const flatAdj = parseFloat(flatAdjustmentInput && flatAdjustmentInput.value) || (item ? Number(item.flatAdjustment) || 0 : 0);
+                    const lines = (item && Array.isArray(item.serviceLines)) ? item.serviceLines : [];
+
+                    let approvedHours = 0;
+                    let approvedSubtotal = 0;
+                    let pendingSubtotal = 0;
+                    let declinedSubtotal = 0;
+
+                    const computedLines = lines.map((ln) => {
+                        const hrs = Math.max(0, Number(ln.hours) || 0);
+                        const diff = getDifficultyMultiplier(ln.difficulty);
+                        const lineTotal = hrs * baseRate * diff.mult;
+                        if (ln.status === 'declined') {
+                            declinedSubtotal += lineTotal;
+                        } else if (ln.status === 'pending') {
+                            pendingSubtotal += lineTotal;
+                            approvedHours += hrs;
+                            approvedSubtotal += lineTotal;
+                        } else {
+                            approvedHours += hrs;
+                            approvedSubtotal += lineTotal;
+                        }
+                        return { ...ln, hrs, diff, lineTotal };
+                    });
+
+                    const total = Math.max(0, approvedSubtotal + flatAdj);
+                    return {
+                        baseRate,
+                        flatAdj,
+                        approvedHours,
+                        approvedSubtotal,
+                        pendingSubtotal,
+                        declinedSubtotal,
+                        total,
+                        computedLines
+                    };
+                }
+
+                function renderWorkflowStageFilterBar() {
+                    if (!workflowStageFilterBar) return;
+                    workflowStageFilterBar.innerHTML = '';
+
+                    const allCount = state.queueItems.length;
+                    const makeBtn = (key, label, count) => {
+                        const isActive = stageFilter === key;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = isActive
+                            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-flyerGold text-gunmetal cursor-pointer transition-colors'
+                            : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-gunmetal text-slate-300 hover:bg-brushedSteel border border-slate-700 cursor-pointer transition-colors';
+                        btn.textContent = `${label} (${count})`;
+                        btn.addEventListener('click', () => {
+                            stageFilter = key;
+                            renderWorkflowStageFilterBar();
+                            renderQuoteQueue();
+                        });
+                        return btn;
+                    };
+
+                    workflowStageFilterBar.appendChild(makeBtn('all', 'All Open ROs', allCount));
+                    RO_STAGES.forEach((st) => {
+                        const count = state.queueItems.filter((q) => (q.stage || 'new') === st.key).length;
+                        workflowStageFilterBar.appendChild(makeBtn(st.key, st.shortLabel, count));
+                    });
+                }
+
+                function checkRepeatCustomerHistory(item) {
+                    if (!repeatCustomerBanner || !repeatCustomerDetails) return;
+                    if (!item) {
+                        repeatCustomerBanner.classList.add('hidden');
+                        return;
+                    }
+                    const email = extractCustomerEmail(item).toLowerCase();
+                    const phoneDigits = String(item.phone || '').replace(/\D/g, '');
+                    const nameNorm = String(item.customerName || '').trim().toLowerCase();
+
+                    const matches = (state.completedJobs || []).filter((job) => {
+                        const jName = String(job.customerName || '').trim().toLowerCase();
+                        const jEmail = String(job.customerEmail || '').trim().toLowerCase();
+                        const jPhone = String(job.customerPhone || '').replace(/\D/g, '');
+                        if (email && jEmail && email === jEmail) return true;
+                        if (phoneDigits.length >= 7 && jPhone && phoneDigits === jPhone) return true;
+                        if (nameNorm && nameNorm !== 'customer' && nameNorm !== 'neighbor' && jName === nameNorm) return true;
+                        return false;
+                    });
+
+                    if (matches.length === 0) {
+                        repeatCustomerBanner.classList.add('hidden');
+                        return;
+                    }
+
+                    repeatCustomerBanner.classList.remove('hidden');
+                    repeatCustomerDetails.innerHTML = matches
+                        .slice(0, 3)
+                        .map((m) => `• <strong>${m.date}</strong>: ${m.vehicle} — ${m.job} ($${Number(m.grossPaid || 0).toFixed(2)})`)
+                        .join('<br>');
+                }
+
+                function renderServiceLines(item) {
+                    if (!roServiceLinesContainer) return;
+                    roServiceLinesContainer.innerHTML = '';
+                    if (!item) {
+                        roServiceLinesContainer.innerHTML = '<p class="text-xs text-slate-400">Select or create a Repair Order to add service lines.</p>';
+                        return;
+                    }
+
+                    if (!Array.isArray(item.serviceLines) || item.serviceLines.length === 0) {
+                        item.serviceLines = [{
+                            id: 'line-' + Date.now(),
+                            title: item.job || 'Repair / Service',
+                            hours: 1.5,
+                            difficulty: 'easy',
+                            status: 'approved',
+                            partNote: ''
+                        }];
+                    }
+
+                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || state.baseLaborRate || 85);
+
+                    item.serviceLines.forEach((line, index) => {
+                        const diff = getDifficultyMultiplier(line.difficulty);
+                        const linePrice = (Math.max(0, Number(line.hours) || 0) * baseRate * diff.mult).toFixed(2);
+
+                        const row = document.createElement('div');
+                        row.className = line.status === 'declined'
+                            ? 'bg-slate-100/70 border border-slate-300 rounded-xl p-3 space-y-2 opacity-70'
+                            : 'bg-slate-50 border border-slate-300 rounded-xl p-3 space-y-2';
+
+                        row.innerHTML =
+                            `<div class="flex flex-wrap items-center justify-between gap-2">` +
+                            `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Line #${index + 1}</span>` +
+                            `<div class="flex items-center gap-1.5">` +
+                            `<select data-line-status="${line.id}" aria-label="Approval status" class="rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold cursor-pointer">` +
+                            `<option value="approved" ${line.status === 'approved' ? 'selected' : ''}>✓ Approved / Included</option>` +
+                            `<option value="pending" ${line.status === 'pending' ? 'selected' : ''}>? Pending Approval</option>` +
+                            `<option value="declined" ${line.status === 'declined' ? 'selected' : ''}>✕ Declined</option>` +
+                            `</select>` +
+                            `<span class="font-heading text-sm font-bold text-gunmetal px-1.5">$${linePrice}</span>` +
+                            (item.serviceLines.length > 1
+                                ? `<button type="button" data-remove-line="${line.id}" class="text-xs font-bold text-red-700 hover:text-red-900 px-1.5 py-0.5 rounded cursor-pointer" title="Remove line">✕</button>`
+                                : '') +
+                            `</div>` +
+                            `</div>` +
+                            `<div class="grid grid-cols-1 sm:grid-cols-12 gap-2">` +
+                            `<div class="sm:col-span-6">` +
+                            `<input type="text" data-line-title="${line.id}" value="${String(line.title || '').replace(/"/g, '&quot;')}" placeholder="Service description" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-gunmetal">` +
+                            `</div>` +
+                            `<div class="sm:col-span-2">` +
+                            `<input type="number" step="0.25" min="0" data-line-hours="${line.id}" value="${line.hours}" aria-label="Hours" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold text-gunmetal">` +
+                            `</div>` +
+                            `<div class="sm:col-span-4">` +
+                            `<select data-line-diff="${line.id}" aria-label="Difficulty" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-gunmetal">` +
+                            `<option value="easy" ${line.difficulty === 'easy' ? 'selected' : ''}>Easy (1.0x)</option>` +
+                            `<option value="moderate" ${line.difficulty === 'moderate' ? 'selected' : ''}>Moderate (1.25x)</option>` +
+                            `<option value="hard" ${line.difficulty === 'hard' ? 'selected' : ''}>Hard / Rust (1.5x)</option>` +
+                            `</select>` +
+                            `</div>` +
+                            `</div>`;
+
+                        roServiceLinesContainer.appendChild(row);
+                    });
+
+                    roServiceLinesContainer.querySelectorAll('[data-line-title]').forEach((inp) => {
+                        inp.addEventListener('input', () => {
+                            const id = inp.getAttribute('data-line-title');
+                            const target = item.serviceLines.find((l) => l.id === id);
+                            if (target) {
+                                target.title = inp.value;
+                                if (item.serviceLines[0] && item.serviceLines[0].id === id) {
+                                    item.job = inp.value || 'Repair / Service';
+                                }
+                                recalculateQuoteAndReplies();
+                                renderQuoteQueue();
+                                persistState(state);
+                            }
+                        });
+                    });
+
+                    roServiceLinesContainer.querySelectorAll('[data-line-hours]').forEach((inp) => {
+                        inp.addEventListener('input', () => {
+                            const id = inp.getAttribute('data-line-hours');
+                            const target = item.serviceLines.find((l) => l.id === id);
+                            if (target) {
+                                target.hours = Math.max(0, parseFloat(inp.value) || 0);
+                                recalculateQuoteAndReplies();
+                                renderServiceLines(item);
+                                persistState(state);
+                            }
+                        });
+                    });
+
+                    roServiceLinesContainer.querySelectorAll('[data-line-diff]').forEach((sel) => {
+                        sel.addEventListener('change', () => {
+                            const id = sel.getAttribute('data-line-diff');
+                            const target = item.serviceLines.find((l) => l.id === id);
+                            if (target) {
+                                target.difficulty = sel.value;
+                                recalculateQuoteAndReplies();
+                                renderServiceLines(item);
+                                persistState(state);
+                            }
+                        });
+                    });
+
+                    roServiceLinesContainer.querySelectorAll('[data-line-status]').forEach((sel) => {
+                        sel.addEventListener('change', () => {
+                            const id = sel.getAttribute('data-line-status');
+                            const target = item.serviceLines.find((l) => l.id === id);
+                            if (target) {
+                                target.status = sel.value;
+                                recalculateQuoteAndReplies();
+                                renderServiceLines(item);
+                                persistState(state);
+                            }
+                        });
+                    });
+
+                    roServiceLinesContainer.querySelectorAll('[data-remove-line]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-remove-line');
+                            item.serviceLines = item.serviceLines.filter((l) => l.id !== id);
+                            recalculateQuoteAndReplies();
+                            renderServiceLines(item);
+                            persistState(state);
+                        });
+                    });
+                }
+
+                if (cannedJobPresetSelect) {
+                    cannedJobPresetSelect.addEventListener('change', () => {
+                        const val = cannedJobPresetSelect.value;
+                        cannedJobPresetSelect.value = '';
+                        if (!val) return;
+                        const active = getActiveItem();
+                        if (!active) {
+                            setAdminBanner('Select or create a Repair Order first.', 'error');
+                            return;
+                        }
+                        const [title, hrsStr, diff] = val.split('|');
+                        active.serviceLines.push({
+                            id: 'line-' + Date.now(),
+                            title: title || 'Service Item',
+                            hours: parseFloat(hrsStr) || 1.0,
+                            difficulty: diff || 'easy',
+                            status: 'approved',
+                            partNote: ''
+                        });
+                        recalculateQuoteAndReplies();
+                        renderServiceLines(active);
+                        persistState(state);
+                        setAdminBanner(`Added "${title}" to RO #${active.roNumber}.`, 'success');
+                    });
+                }
+
+                if (addBlankServiceLineBtn) {
+                    addBlankServiceLineBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
+                        if (!active) {
+                            setAdminBanner('Select or create a Repair Order first.', 'error');
+                            return;
+                        }
+                        active.serviceLines.push({
+                            id: 'line-' + Date.now(),
+                            title: 'Additional Labor / Repair',
+                            hours: 1.0,
+                            difficulty: 'easy',
+                            status: 'approved',
+                            partNote: ''
+                        });
+                        recalculateQuoteAndReplies();
+                        renderServiceLines(active);
+                        persistState(state);
+                    });
+                }
+
+                function renderDviChecklist(item) {
+                    if (!dviChecklistGrid) return;
+                    dviChecklistGrid.innerHTML = '';
+                    const dviList = (item && Array.isArray(item.dvi)) ? item.dvi : cloneDefaultDvi();
+
+                    const yellowCount = dviList.filter((d) => d.status === 'yellow').length;
+                    const redCount = dviList.filter((d) => d.status === 'red').length;
+                    if (dviSummaryBadge) {
+                        if (redCount > 0 || yellowCount > 0) {
+                            dviSummaryBadge.textContent = `${redCount} Attn • ${yellowCount} Monitor`;
+                            dviSummaryBadge.className = 'text-[11px] font-bold text-amber-700';
+                        } else {
+                            dviSummaryBadge.textContent = 'All Good';
+                            dviSummaryBadge.className = 'text-[11px] font-bold text-emerald-700';
+                        }
+                    }
+
+                    dviList.forEach((entry) => {
+                        const card = document.createElement('div');
+                        card.className = 'bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5';
+                        card.innerHTML =
+                            `<div class="flex items-center justify-between gap-2">` +
+                            `<span class="text-xs font-bold text-gunmetal">${entry.label}</span>` +
+                            `<div class="flex gap-1">` +
+                            `<button type="button" data-dvi-id="${entry.id}" data-dvi-val="green" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${entry.status === 'green' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">Good</button>` +
+                            `<button type="button" data-dvi-id="${entry.id}" data-dvi-val="yellow" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${entry.status === 'yellow' ? 'bg-amber-500 text-gunmetal' : 'bg-slate-100 text-slate-600'}">Watch</button>` +
+                            `<button type="button" data-dvi-id="${entry.id}" data-dvi-val="red" class="px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer ${entry.status === 'red' ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600'}">Attn</button>` +
+                            `</div>` +
+                            `</div>` +
+                            `<input type="text" data-dvi-note="${entry.id}" value="${String(entry.note || '').replace(/"/g, '&quot;')}" placeholder="Optional inspection note (e.g. ~3mm left)" class="w-full rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] text-gunmetal">`;
+                        dviChecklistGrid.appendChild(card);
+                    });
+
+                    dviChecklistGrid.querySelectorAll('[data-dvi-id]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            if (!item) return;
+                            const id = btn.getAttribute('data-dvi-id');
+                            const val = btn.getAttribute('data-dvi-val');
+                            const target = item.dvi.find((d) => d.id === id);
+                            if (target) {
+                                target.status = val;
+                                renderDviChecklist(item);
+                                recalculateQuoteAndReplies();
+                                persistState(state);
+                            }
+                        });
+                    });
+
+                    dviChecklistGrid.querySelectorAll('[data-dvi-note]').forEach((inp) => {
+                        inp.addEventListener('input', () => {
+                            if (!item) return;
+                            const id = inp.getAttribute('data-dvi-note');
+                            const target = item.dvi.find((d) => d.id === id);
+                            if (target) {
+                                target.note = inp.value;
+                                recalculateQuoteAndReplies();
+                                persistState(state);
+                            }
+                        });
+                    });
+                }
+
+                if (roStageSelect) {
+                    roStageSelect.addEventListener('change', () => {
+                        const active = getActiveItem();
+                        if (!active) return;
+                        active.stage = roStageSelect.value;
+                        persistState(state);
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        const st = getStageMeta(active.stage);
+                        setAdminBanner(`Moved RO #${active.roNumber} to "${st.label}".`, 'success');
+                    });
+                }
+
+                if (advanceStageBtn) {
+                    advanceStageBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
+                        if (!active) return;
+                        const idx = RO_STAGES.findIndex((s) => s.key === (active.stage || 'new'));
+                        const nextIdx = (idx + 1) % RO_STAGES.length;
+                        active.stage = RO_STAGES[nextIdx].key;
+                        if (roStageSelect) roStageSelect.value = active.stage;
+                        persistState(state);
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        setAdminBanner(`Advanced RO #${active.roNumber} to "${RO_STAGES[nextIdx].label}".`, 'success');
+                    });
+                }
+
+                if (createNewRoBtn) {
+                    createNewRoBtn.addEventListener('click', () => {
+                        const roNum = state.nextRoNumber++;
+                        const newId = 'ro-' + Date.now();
+                        const todayIso = new Date().toISOString().slice(0, 10);
+                        const defaultTime = state.openTime || '16:00';
+                        const newEntry = {
+                            id: newId,
+                            roNumber: roNum,
+                            stage: 'new',
+                            customerName: 'Walk-In Customer',
+                            phone: 'Not provided',
+                            replyContact: '',
+                            vehicle: 'Vehicle / Equipment',
+                            engineDesc: 'Engine not listed',
+                            engineSpec: '',
+                            job: 'General Repair / Inspection',
+                            partsStatus: 'Yes — Have customer-supplied parts on hand',
+                            partsNote: '',
+                            availabilityNote: 'By appointment',
+                            disclaimerAck: true,
+                            serviceLines: [{
+                                id: 'line-' + Date.now(),
+                                title: 'General Repair / Inspection',
+                                hours: 1.0,
+                                difficulty: 'easy',
+                                status: 'approved',
+                                partNote: ''
+                            }],
+                            dvi: cloneDefaultDvi(),
+                            flatAdjustment: 0,
+                            slotDate: todayIso,
+                            slotTime: defaultTime,
+                            slot: `${formatDateShort(todayIso)} • ${formatTime12(defaultTime)}`,
+                            bookingLink: ''
+                        };
+                        state.queueItems.unshift(newEntry);
+                        stageFilter = 'all';
+                        activeQueueId = newId;
+                        persistState(state);
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        loadItemIntoEditor(newId);
+                        setAdminBanner(`Created new walk-in Repair Order RO #${roNum}.`, 'success');
+                    });
+                }
+
+                function bindRoDetailField(inputEl, propKey) {
+                    if (!inputEl) return;
+                    inputEl.addEventListener('input', () => {
+                        const active = getActiveItem();
+                        if (!active) return;
+                        active[propKey] = inputEl.value;
+                        if (activeJobTitle) {
+                            activeJobTitle.textContent = `${active.customerName || 'Customer'} — ${formatVehicleTitle(active.vehicle)}`;
+                        }
+                        syncReplyButtonsForActiveJob(active);
+                        checkRepeatCustomerHistory(active);
+                        recalculateQuoteAndReplies();
+                        renderQuoteQueue();
+                        persistState(state);
+                    });
+                }
+
+                bindRoDetailField(roEditNameInput, 'customerName');
+                bindRoDetailField(roEditEmailInput, 'replyContact');
+                bindRoDetailField(roEditPhoneInput, 'phone');
+                bindRoDetailField(roEditVehicleInput, 'vehicle');
+                bindRoDetailField(roEditEngineInput, 'engineDesc');
+                bindRoDetailField(roEditAvailInput, 'availabilityNote');
+
                 function applyCalendarDateAndTimeToSlot() {
                     const dStr = slotCalendarDateInput ? slotCalendarDateInput.value : '';
                     const tStr = slotCalendarTimeInput ? slotCalendarTimeInput.value : '';
@@ -1355,12 +1997,8 @@
                     persistState(state);
                 }
 
-                if (slotCalendarDateInput) {
-                    slotCalendarDateInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
-                }
-                if (slotCalendarTimeInput) {
-                    slotCalendarTimeInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
-                }
+                if (slotCalendarDateInput) slotCalendarDateInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
+                if (slotCalendarTimeInput) slotCalendarTimeInput.addEventListener('change', applyCalendarDateAndTimeToSlot);
 
                 function extractCustomerEmail(item) {
                     if (!item) return '';
@@ -1393,17 +2031,17 @@
 
                     const btnLabel = item
                         ? (email ? `Email ${item.customerName}` : (tel ? `Call ${item.customerName}` : 'Copy & Reply'))
-                        : 'Reply to Customer';
+                        : 'Email Customer';
                     [replyEstimateDirectBtn, replyCompleteDirectBtn].forEach((btn) => {
                         if (btn) btn.textContent = btnLabel;
                     });
                 }
 
-                function sendReplyDirectToCustomer(messageText, replyKind) {
+                function sendReplyDirectToCustomer(messageText, replyKind, autoStage) {
                     const active = getActiveItem();
                     const body = (messageText || '').trim();
                     if (!active) {
-                        setAdminBanner('Select a customer request in the queue first before replying.', 'error');
+                        setAdminBanner('Select a Repair Order first before replying.', 'error');
                         return;
                     }
                     if (!body) {
@@ -1411,34 +2049,42 @@
                         return;
                     }
 
+                    if (autoStage && active.stage === 'new') {
+                        active.stage = autoStage;
+                        if (roStageSelect) roStageSelect.value = autoStage;
+                        persistState(state);
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                    }
+
                     const email = extractCustomerEmail(active);
                     const tel = extractCustomerPhoneTel(active);
                     const vehClean = formatVehicleTitle(active.vehicle);
-                    const subject = encodeURIComponent(`${replyKind} — Thompson's Repair Clinic (${vehClean})`);
+                    const subject = encodeURIComponent(`RO #${active.roNumber} ${replyKind} — Thompson's Repair Clinic (${vehClean})`);
                     const encodedBody = encodeURIComponent(body);
 
                     copyToClipboard(body, () => {});
 
                     if (email) {
                         window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${encodedBody}`;
-                        setAdminBanner(`Opened email reply to ${active.customerName} (${email}) and copied ${replyKind} text to clipboard.`, 'success');
+                        setAdminBanner(`Opened email reply to ${active.customerName} (${email}) and copied ${replyKind} text.`, 'success');
                     } else if (tel) {
                         window.location.href = `tel:${tel}`;
-                        setAdminBanner(`Copied ${replyKind} message to clipboard and initiated voice call to ${active.customerName} (${active.phone}).`, 'success');
+                        setAdminBanner(`Copied ${replyKind} message and initiated voice call to ${active.customerName} (${active.phone}).`, 'success');
                     } else {
-                        setAdminBanner(`No email or phone number on ${active.customerName}'s request—copied ${replyKind} text to clipboard so you can paste & send.`, 'neutral');
+                        setAdminBanner(`No email or phone number on RO #${active.roNumber}—copied ${replyKind} text to clipboard.`, 'neutral');
                     }
                 }
 
                 if (replyEstimateDirectBtn && estimateReplyText) {
                     replyEstimateDirectBtn.addEventListener('click', () => {
-                        sendReplyDirectToCustomer(estimateReplyText.value, 'Estimate & Open Bay Slot');
+                        sendReplyDirectToCustomer(estimateReplyText.value, 'Estimate & Open Bay Slot', 'quoted');
                     });
                 }
 
                 if (replyCompleteDirectBtn && completeReplyText) {
                     replyCompleteDirectBtn.addEventListener('click', () => {
-                        sendReplyDirectToCustomer(completeReplyText.value, 'Job Complete & Pickup Ready');
+                        sendReplyDirectToCustomer(completeReplyText.value, 'Job Complete & Pickup Ready', 'ready');
                     });
                 }
 
@@ -1446,13 +2092,14 @@
                     copyResearchPromptBtn.addEventListener('click', () => {
                         const active = getActiveItem();
                         if (!active) {
-                            setAdminBanner('Select a job in the queue first to copy research details.', 'error');
+                            setAdminBanner('Select a Repair Order first to copy research details.', 'error');
                             return;
                         }
                         const eng = active.engineDesc && active.engineDesc !== 'Engine not listed'
                             ? ` (${active.engineDesc}${active.engineSpec ? `, ${active.engineSpec}` : ''})`
                             : (active.engineSpec ? ` (${active.engineSpec})` : '');
-                        const promptText = `Research job details for ${formatVehicleTitle(active.vehicle)}${eng}: ${active.job}. Book time, common watch-outs, and key steps?`;
+                        const linesSummary = (active.serviceLines || []).map((l) => l.title).join(', ') || active.job;
+                        const promptText = `Research job details for ${formatVehicleTitle(active.vehicle)}${eng}: ${linesSummary}. Book time, common watch-outs, and key steps?`;
                         copyToClipboard(promptText, () => {
                             setAdminBanner('Copied job research prompt to clipboard—paste it straight into chat.', 'success');
                         });
@@ -1517,7 +2164,7 @@
 
                 function saveAllCurrentShopData(customMsg) {
                     const active = getActiveItem();
-                    const calc = computeCurrentLaborTotal();
+                    const calc = computeItemTotals(active);
                     state.baseLaborRate = calc.baseRate;
                     state.easyMult = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || 1.0);
                     state.moderateMult = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || 1.25);
@@ -1529,9 +2176,6 @@
                     if (pushWebhookUrlInput) state.pushWebhookUrl = pushWebhookUrlInput.value.trim();
 
                     if (active) {
-                        active.manualHours = calc.manualHrs;
-                        active.extraHours = calc.extraHrs;
-                        active.difficulty = calc.diffKey;
                         active.flatAdjustment = calc.flatAdj;
                         active.slotDate = slotCalendarDateInput ? slotCalendarDateInput.value : active.slotDate;
                         active.slotTime = slotCalendarTimeInput ? slotCalendarTimeInput.value : active.slotTime;
@@ -1541,20 +2185,19 @@
 
                     const ok = persistState(state);
                     if (ok) {
-                        setAdminBanner(customMsg || 'Saved all shop settings, queue, financials, and job history on this device.', 'success');
+                        setAdminBanner(customMsg || 'Saved all Repair Orders, shop settings, financials, and job history.', 'success');
                     } else {
                         setAdminBanner('Could not write to browser storage.', 'error');
                     }
                 }
 
-                if (saveAllShopDataBtn) {
-                    saveAllShopDataBtn.addEventListener('click', () => saveAllCurrentShopData());
-                }
+                if (saveAllShopDataBtn) saveAllShopDataBtn.addEventListener('click', () => saveAllCurrentShopData());
 
                 if (saveJobQuoteBtn) {
                     saveJobQuoteBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
                         recalculateQuoteAndReplies();
-                        saveAllCurrentShopData('Saved active job quote, offered slot, and pricing to storage.');
+                        saveAllCurrentShopData(active ? `Saved RO #${active.roNumber} quote, inspection, and bay slot.` : 'Saved shop data.');
                     });
                 }
 
@@ -1563,7 +2206,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 23,
+                            version: 24,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -1605,6 +2248,7 @@
                                 syncNotifInputsFromState();
                                 syncHoursUI();
                                 syncBayDisplay();
+                                renderWorkflowStageFilterBar();
                                 renderQuoteQueue();
                                 loadItemIntoEditor(activeQueueId);
                                 renderFinancials();
@@ -1683,6 +2327,7 @@
                     const headers = [
                         'Date',
                         'Tax Year',
+                        'RO Number',
                         'Customer Name',
                         'Vehicle / Equipment',
                         'Engine Description',
@@ -1728,6 +2373,7 @@
                         return [
                             job.date || '',
                             yr,
+                            job.roNumber ? `RO #${job.roNumber}` : '',
                             job.customerName || '',
                             job.vehicle || '',
                             job.engineDesc || '',
@@ -1830,7 +2476,7 @@
                                     }
                                     recalculateQuoteAndReplies();
                                     persistState(state);
-                                    setAdminBanner(`Set offered slot "${chosen}" on active job.`, 'success');
+                                    setAdminBanner(`Set offered slot "${chosen}" on active RO.`, 'success');
                                 }
                             });
                         });
@@ -1956,7 +2602,7 @@
                                 body: JSON.stringify({
                                     access_key: key,
                                     to_email: shopEmail,
-                                    subject: `Shop Request: ${entry.customerName} — ${entry.vehicle}`,
+                                    subject: `RO #${entry.roNumber} Request: ${entry.customerName} — ${entry.vehicle}`,
                                     from_name: "Thompson's Repair Clinic Site",
                                     message: summaryText,
                                     notification_email: shopEmail,
@@ -1999,26 +2645,38 @@
                             return;
                         }
 
-                        const newId = 'req-' + Date.now();
+                        const roNum = state.nextRoNumber++;
+                        const newId = 'ro-' + Date.now();
                         const availText = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
+                        const jobTitle = (custJobSelect && custJobSelect.value) || 'Repair request';
+                        const partsStat = (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts';
                         const todayIso = new Date().toISOString().slice(0, 10);
                         const defaultTime = state.openTime || '16:00';
+
                         const newEntry = {
                             id: newId,
+                            roNumber: roNum,
+                            stage: 'new',
                             customerName: (custNameInput && custNameInput.value.trim()) || 'Customer',
                             phone: (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided',
-                            replyContact: (custReplyContactInput && custReplyContactInput.value.trim()) || 'Email not provided',
+                            replyContact: (custReplyContactInput && custReplyContactInput.value.trim()) || '',
                             vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
                             engineDesc: (custEngineDescInput && custEngineDescInput.value.trim()) || 'Engine not listed',
                             engineSpec: (custEngineSpecInput && custEngineSpecInput.value.trim()) || '',
-                            job: (custJobSelect && custJobSelect.value) || 'Repair request',
-                            partsStatus: (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts',
+                            job: jobTitle,
+                            partsStatus: partsStat,
                             partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
                             availabilityNote: availText,
                             disclaimerAck: true,
-                            manualHours: 1.5,
-                            difficulty: 'easy',
-                            extraHours: 0.0,
+                            serviceLines: [{
+                                id: 'line-' + Date.now(),
+                                title: jobTitle,
+                                hours: 1.5,
+                                difficulty: 'easy',
+                                status: 'approved',
+                                partNote: partsStat
+                            }],
+                            dvi: cloneDefaultDvi(),
                             flatAdjustment: 0,
                             slotDate: todayIso,
                             slotTime: defaultTime,
@@ -2030,6 +2688,7 @@
                         state.queueItems.unshift(newEntry);
                         activeQueueId = newId;
                         persistState(state);
+                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(newId);
 
@@ -2048,7 +2707,7 @@
                         clearFormFieldsOnly();
 
                         const alertNote = alertsSent.length ? ` (${alertsSent.join(' + ')} sent)` : '';
-                        showIntakeFeedback(`✓ Request received for ${newEntry.customerName} (${newEntry.vehicle})${alertNote}. I will email your estimate and available bay times based on your availability.`);
+                        showIntakeFeedback(`✓ Request #${roNum} received for ${newEntry.customerName} (${newEntry.vehicle})${alertNote}. I will email your estimate and available bay times based on your availability.`);
                     });
                 }
 
@@ -2064,44 +2723,15 @@
                     }
                 }
 
-                function getActiveItem() {
-                    return state.queueItems.find((item) => item.id === activeQueueId) || state.queueItems[0] || null;
-                }
-
-                function getDifficultyMultiplier(key) {
-                    const easyM = Math.max(0.1, parseFloat(easyMultInput && easyMultInput.value) || state.easyMult || 1.0);
-                    const modM = Math.max(0.1, parseFloat(moderateMultInput && moderateMultInput.value) || state.moderateMult || 1.25);
-                    const hardM = Math.max(0.1, parseFloat(hardMultInput && hardMultInput.value) || state.hardMult || 1.5);
-                    if (key === 'moderate') return { mult: modM, label: 'Moderate' };
-                    if (key === 'hard') return { mult: hardM, label: 'Hard / Rusted or Severe' };
-                    return { mult: easyM, label: 'Easy / Standard' };
-                }
-
-                function computeCurrentLaborTotal() {
-                    const baseRate = Math.max(0, parseFloat(baseLaborRateInput && baseLaborRateInput.value) || state.baseLaborRate || 85);
-                    const manualHrs = Math.max(0, parseFloat(manualHoursInput && manualHoursInput.value) || 0);
-                    const extraHrs = parseFloat(extraHoursInput && extraHoursInput.value) || 0;
-                    const effectiveHrs = Math.max(0, manualHrs + extraHrs);
-                    const diffKey = (manualDifficultySelect && manualDifficultySelect.value) || 'easy';
-                    const diffInfo = getDifficultyMultiplier(diffKey);
-                    const flatAdj = parseFloat(flatAdjustmentInput && flatAdjustmentInput.value) || 0;
-                    const total = Math.max(0, effectiveHrs * baseRate * diffInfo.mult + flatAdj);
-                    return { baseRate, manualHrs, extraHrs, effectiveHrs, diffKey, diffInfo, flatAdj, total };
-                }
-
                 function recalculateQuoteAndReplies() {
                     const active = getActiveItem();
-                    const calc = computeCurrentLaborTotal();
+                    const calc = computeItemTotals(active);
                     const totalStr = calc.total.toFixed(2);
                     const adjStr = calc.flatAdj >= 0 ? `+$${calc.flatAdj.toFixed(2)}` : `-$${Math.abs(calc.flatAdj).toFixed(2)}`;
-                    const extraStr = calc.extraHrs >= 0 ? `+${calc.extraHrs.toFixed(1)} hr` : `${calc.extraHrs.toFixed(1)} hr`;
 
                     state.baseLaborRate = calc.baseRate;
 
                     if (active) {
-                        active.manualHours = calc.manualHrs;
-                        active.extraHours = calc.extraHrs;
-                        active.difficulty = calc.diffKey;
                         active.flatAdjustment = calc.flatAdj;
                         if (slotCalendarDateInput) active.slotDate = slotCalendarDateInput.value;
                         if (slotCalendarTimeInput) active.slotTime = slotCalendarTimeInput.value;
@@ -2111,7 +2741,7 @@
 
                     if (laborBreakdownFormula) {
                         laborBreakdownFormula.textContent =
-                            `Manual ${calc.manualHrs.toFixed(1)} hrs (${extraStr} tweak = ${calc.effectiveHrs.toFixed(1)} hrs) × $${calc.baseRate.toFixed(2)}/hr × ${calc.diffInfo.mult.toFixed(2)} (${calc.diffInfo.label}) ${adjStr} = $${totalStr}`;
+                            `${calc.computedLines.filter((l) => l.status !== 'declined').length} active service line(s) (${calc.approvedHours.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr) ${adjStr} = $${totalStr}`;
                     }
 
                     const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || 'To be confirmed';
@@ -2126,15 +2756,34 @@
                     if (calculatedLaborTotal) {
                         calculatedLaborTotal.textContent = `$${totalStr}`;
                     }
+                    if (declinedLaborNote) {
+                        if (calc.declinedSubtotal > 0) {
+                            declinedLaborNote.textContent = `Declined items excluded: $${calc.declinedSubtotal.toFixed(2)}`;
+                            declinedLaborNote.classList.remove('hidden');
+                        } else {
+                            declinedLaborNote.classList.add('hidden');
+                        }
+                    }
 
                     const custName = (active && active.customerName) || 'there';
+                    const roNum = (active && active.roNumber) || '101';
                     const vehicleClean = formatVehicleTitle(active && active.vehicle);
                     const engineRaw = (active && active.engineDesc && active.engineDesc !== 'Engine not listed') ? active.engineDesc.trim() : '';
                     const engineFormatted = engineRaw ? ` (${engineRaw.replace(/^\[|\]$/g, '')})` : '';
-                    const jobDesc = (active && active.job) || 'requested service';
                     const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
 
-                    let availLine = `Open Bay Slot Offered: ${slotVal} (1-bay shop by appointment; hours ${state.hoursLabel}).`;
+                    const activeLines = calc.computedLines.filter((l) => l.status !== 'declined');
+                    const declinedLines = calc.computedLines.filter((l) => l.status === 'declined');
+
+                    const itemizedLinesText = activeLines.length
+                        ? activeLines.map((l) => `  - ${l.title} (${l.hrs.toFixed(2)} hrs • ${l.diff.label}): $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Optional / Pending]' : ''}`).join('\n')
+                        : '  - Standard Service: $0.00';
+
+                    const declinedText = declinedLines.length
+                        ? `\n• Declined / Deferred Items:\n` + declinedLines.map((l) => `  - ${l.title} ($${l.lineTotal.toFixed(2)})`).join('\n')
+                        : '';
+
+                    let availLine = `Open Bay Slot Offered: ${slotVal} (1-bay hobby shop by appointment; hours ${state.hoursLabel}).`;
                     if (state.bayMode === 'open') {
                         availLine = `Open Bay Slot Offered: ${slotVal} (Open bay time available within ${state.hoursLabel}).`;
                     } else if (state.bayMode === 'booked') {
@@ -2151,11 +2800,11 @@
                     if (estimateReplyText) {
                         estimateReplyText.value =
                             `Hello ${custName},\n\n` +
-                            `Here is your labor estimate and open 1-bay time from Thompson's Repair Clinic:\n\n` +
+                            `Here is your itemized labor estimate (RO #${roNum}) and open 1-bay time from Thompson's Repair Clinic:\n\n` +
                             `• Vehicle / Equipment: ${vehicleClean}${engineFormatted}\n` +
-                            `• Service Needed: ${jobDesc}\n` +
                             `• Parts Status: ${partsDesc}\n` +
-                            `• Estimated Labor: $${totalStr} (${calc.effectiveHrs.toFixed(1)} hrs • ${calc.diffInfo.label})\n` +
+                            `• Itemized Services:\n${itemizedLinesText}${declinedText}\n` +
+                            `• Estimated Labor Total: $${totalStr}\n` +
                             `• ${availLine}\n` +
                             `${policyLines}${bookingLine}\n\n` +
                             `Reply to this email if this slot works for you and we'll lock it in, or let me know another time within my hours that fits better.\n\n` +
@@ -2164,13 +2813,24 @@
                             `Thompson's Repair Clinic • Charles City, IA`;
                     }
 
+                    const dviFlagged = (active && Array.isArray(active.dvi))
+                        ? active.dvi.filter((d) => d.status === 'yellow' || d.status === 'red')
+                        : [];
+                    const dviSectionText = dviFlagged.length
+                        ? `\n• Quick Inspection Notes (Recommended Next Time):\n` +
+                          dviFlagged.map((d) => `  - [${d.status === 'red' ? 'NEEDS ATTENTION' : 'MONITOR'}] ${d.label}${d.note ? `: ${d.note}` : ''}`).join('\n') + `\n`
+                        : '';
+
+                    const completedSummary = activeLines.map((l) => l.title).join(', ') || (active && active.job) || 'requested service';
+
                     if (completeReplyText) {
                         completeReplyText.value =
                             `Hello ${custName},\n\n` +
-                            `Your ${vehicleClean}${engineFormatted} (${jobDesc}) is finished and ready for pickup at Thompson's Repair Clinic.\n\n` +
+                            `Your ${vehicleClean}${engineFormatted} (RO #${roNum}: ${completedSummary}) is finished and ready for pickup at Thompson's Repair Clinic.\n\n` +
+                            `• Total Due at Pickup: $${totalStr} (${payLine})\n` +
                             `• Shop Hours: ${state.hoursLabel} (by appointment)\n` +
-                            `• Payment: ${payLine}\n` +
-                            `• Pickup Window: Please pick up within 24 hours of this notice ($50/day storage fee applies after 24 hours unless arranged ahead of time).\n\n` +
+                            `• Pickup Window: Please pick up within 24 hours of this notice ($50/day storage fee applies after 24 hours unless arranged ahead of time).\n` +
+                            `${dviSectionText}\n` +
                             `Reply to let me know when you plan to swing by.\n\n` +
                             `Thank you,\n` +
                             `Tim Thompson\n` +
@@ -2192,14 +2852,22 @@
                     activeQueueId = id;
                     const item = getActiveItem();
                     syncReplyButtonsForActiveJob(item);
+                    checkRepeatCustomerHistory(item);
+
                     if (!item) {
-                        if (activeJobTitle) activeJobTitle.textContent = 'No Active Jobs in Queue';
+                        if (activeRoBadge) activeRoBadge.textContent = 'NO RO';
+                        if (activeJobTitle) activeJobTitle.textContent = 'No Active Repair Orders';
                         if (activeJobSub) activeJobSub.textContent = 'Customer requests submitted on the main page appear here automatically.';
                         if (markJobCompleteBtn) markJobCompleteBtn.classList.add('hidden');
+                        renderServiceLines(null);
+                        renderDviChecklist(null);
                         recalculateQuoteAndReplies();
                         return;
                     }
+
                     if (markJobCompleteBtn) markJobCompleteBtn.classList.remove('hidden');
+                    if (activeRoBadge) activeRoBadge.textContent = `RO #${item.roNumber || 101}`;
+                    if (roStageSelect) roStageSelect.value = item.stage || 'new';
 
                     const engPart = item.engineDesc ? ` • Engine: ${item.engineDesc}${item.engineSpec ? ` (${item.engineSpec})` : ''}` : '';
                     const phonePart = item.phone ? ` • Phone: ${item.phone}` : '';
@@ -2211,15 +2879,22 @@
                     if (activeJobSub) {
                         activeJobSub.textContent = `${item.job}${engPart}${phonePart}${contactPart} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''}${availPart}`;
                     }
-                    if (manualHoursInput) manualHoursInput.value = item.manualHours;
-                    if (manualDifficultySelect) manualDifficultySelect.value = item.difficulty || 'easy';
-                    if (extraHoursInput) extraHoursInput.value = item.extraHours || 0;
+
+                    if (roEditNameInput) roEditNameInput.value = item.customerName || '';
+                    if (roEditEmailInput) roEditEmailInput.value = item.replyContact || '';
+                    if (roEditPhoneInput) roEditPhoneInput.value = item.phone || '';
+                    if (roEditVehicleInput) roEditVehicleInput.value = item.vehicle || '';
+                    if (roEditEngineInput) roEditEngineInput.value = item.engineDesc || '';
+                    if (roEditAvailInput) roEditAvailInput.value = item.availabilityNote || '';
+
                     if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
                     if (slotCalendarDateInput) slotCalendarDateInput.value = item.slotDate || new Date().toISOString().slice(0, 10);
                     if (slotCalendarTimeInput) slotCalendarTimeInput.value = item.slotTime || state.openTime || '16:00';
                     if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
                     if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
 
+                    renderServiceLines(item);
+                    renderDviChecklist(item);
                     renderQuoteQueue();
                     recalculateQuoteAndReplies();
                 }
@@ -2229,35 +2904,44 @@
                     if (!quoteQueueList) return;
                     quoteQueueList.innerHTML = '';
 
-                    if (state.queueItems.length === 0) {
-                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">No jobs in queue. Requests submitted on the main page appear here.</p>';
+                    const visibleItems = stageFilter === 'all'
+                        ? state.queueItems
+                        : state.queueItems.filter((q) => (q.stage || 'new') === stageFilter);
+
+                    if (visibleItems.length === 0) {
+                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">No Repair Orders in this lane.</p>';
                         return;
                     }
 
-                    state.queueItems.forEach((item) => {
+                    visibleItems.forEach((item) => {
                         const isSelected = item.id === activeQueueId;
+                        const stageMeta = getStageMeta(item.stage || 'new');
+                        const calc = computeItemTotals(item);
+                        const primaryService = (item.serviceLines && item.serviceLines[0]) ? item.serviceLines[0].title : item.job;
+                        const extraLineCount = (item.serviceLines && item.serviceLines.length > 1) ? ` (+${item.serviceLines.length - 1} more)` : '';
+
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = isSelected
-                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold transition-colors cursor-pointer space-y-1'
-                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1';
+                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold transition-colors cursor-pointer space-y-1.5'
+                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1.5';
 
-                        const engLine = item.engineDesc ? `Engine: ${item.engineDesc}${item.engineSpec ? ` • ${item.engineSpec}` : ''}` : 'Engine: Not specified';
+                        const engLine = item.engineDesc ? `Engine: ${item.engineDesc}` : 'Engine: Not specified';
                         const availLine = item.availabilityNote ? `Avail: ${item.availabilityNote}` : 'Avail: Flexible';
-                        const contactLine = `${item.phone && item.phone !== 'Not provided' ? `Phone: ${item.phone}` : 'No phone'}${item.replyContact ? ` • ${item.replyContact}` : ''}`;
 
                         btn.innerHTML =
                             `<div class="flex items-center justify-between gap-2">` +
-                            `<span class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">${item.customerName} • ${formatVehicleTitle(item.vehicle)}</span>` +
+                            `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${stageMeta.badgeClass}">RO #${item.roNumber || 101} • ${stageMeta.shortLabel}</span>` +
+                            `<span class="font-heading text-xs font-bold ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">$${calc.total.toFixed(2)}</span>` +
                             `</div>` +
-                            `<p class="text-xs font-medium ${isSelected ? 'text-white' : 'text-slate-700'}">${item.job}</p>` +
+                            `<div class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-white' : 'text-gunmetal'}">${item.customerName} • ${formatVehicleTitle(item.vehicle)}</div>` +
+                            `<p class="text-xs font-medium ${isSelected ? 'text-slate-200' : 'text-slate-700'}">${primaryService}${extraLineCount}</p>` +
                             `<p class="text-[11px] ${isSelected ? 'text-flyerGold' : 'text-amber-700'} font-semibold">${engLine}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-emerald-300' : 'text-emerald-700'} font-medium truncate">${availLine}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-slate-300' : 'text-slate-500'} truncate">${contactLine}</p>`;
+                            `<p class="text-[11px] ${isSelected ? 'text-emerald-300' : 'text-emerald-700'} font-medium truncate">${availLine}</p>`;
 
                         btn.addEventListener('click', () => {
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded ${item.customerName}'s ${formatVehicleTitle(item.vehicle)} request.`, 'success');
+                            setAdminBanner(`Loaded RO #${item.roNumber} (${item.customerName} — ${formatVehicleTitle(item.vehicle)}).`, 'success');
                         });
 
                         quoteQueueList.appendChild(btn);
@@ -2268,16 +2952,23 @@
                     markJobCompleteBtn.addEventListener('click', () => {
                         const active = getActiveItem();
                         if (!active) return;
-                        const calc = computeCurrentLaborTotal();
+                        const calc = computeItemTotals(active);
                         const todayStr = new Date().toISOString().slice(0, 10);
+                        const activeServices = (active.serviceLines || [])
+                            .filter((l) => l.status !== 'declined')
+                            .map((l) => l.title)
+                            .join('; ') || active.job;
 
                         state.completedJobs.unshift({
                             id: 'done-' + Date.now(),
+                            roNumber: active.roNumber || 101,
                             date: todayStr,
                             customerName: active.customerName,
+                            customerEmail: extractCustomerEmail(active),
+                            customerPhone: active.phone || '',
                             vehicle: formatVehicleTitle(active.vehicle),
                             engineDesc: active.engineDesc || 'Not listed',
-                            job: active.job,
+                            job: activeServices,
                             grossPaid: Number(calc.total.toFixed(2)),
                             partsCost: 0,
                             transferred: false
@@ -2289,11 +2980,12 @@
 
                         persistState(state);
                         syncYearDropdowns();
+                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`Completed ${active.customerName}'s ${formatVehicleTitle(active.vehicle)} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
+                        setAdminBanner(`Completed RO #${active.roNumber} for ${active.customerName} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
                     });
                 }
 
@@ -2317,7 +3009,7 @@
 
                     const filtered = yearJobs.filter((job) => {
                         if (!q) return true;
-                        const hay = `${job.customerName} ${job.vehicle} ${job.engineDesc} ${job.job} ${job.date}`.toLowerCase();
+                        const hay = `ro #${job.roNumber || ''} ${job.customerName} ${job.vehicle} ${job.engineDesc} ${job.job} ${job.date}`.toLowerCase();
                         return hay.includes(q);
                     });
 
@@ -2334,12 +3026,14 @@
                     filtered.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
                         const yrTag = extractJobYear(job.date) || 'N/A';
+                        const roTag = job.roNumber ? `<span class="text-[11px] font-bold bg-slate-200 text-gunmetal px-2 py-0.5 rounded">RO #${job.roNumber}</span>` : '';
 
                         const row = document.createElement('div');
                         row.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                         row.innerHTML =
                             `<div class="space-y-1">` +
                             `<div class="flex flex-wrap items-center gap-2">` +
+                            roTag +
                             `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${job.customerName} — ${job.vehicle}</span>` +
                             `<span class="text-[11px] font-bold bg-gunmetal text-flyerGold px-2 py-0.5 rounded">Tax Year ${yrTag}</span>` +
                             `<span class="text-[11px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Engine: ${job.engineDesc || 'N/A'}</span>` +
@@ -2384,8 +3078,10 @@
                             return;
                         }
 
+                        const roNum = state.nextRoNumber++;
                         state.completedJobs.unshift({
                             id: 'done-' + Date.now(),
+                            roNumber: roNum,
                             date: chosenDate,
                             customerName: cust,
                             vehicle: veh,
@@ -2407,7 +3103,7 @@
                         syncYearDropdowns();
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`Saved completed job for ${cust} (${chosenDate}, $${gross.toFixed(2)}) to Financials & Job History.`, 'success');
+                        setAdminBanner(`Saved completed job RO #${roNum} for ${cust} (${chosenDate}, $${gross.toFixed(2)}) to Financials & Job History.`, 'success');
                     });
                 }
 
@@ -2479,12 +3175,13 @@
                         }
 
                         if (financialJobBreakdownList) {
+                            const roPrefix = job.roNumber ? `RO #${job.roNumber} • ` : '';
                             const card = document.createElement('div');
                             card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2';
                             card.innerHTML =
                                 `<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">` +
                                 `<div class="space-y-0.5">` +
-                                `<div class="font-bold text-xs text-gunmetal">#${idx + 1} • ${job.date} • ${job.customerName} — ${job.vehicle} <span class="text-slate-500 font-normal">(${job.engineDesc || 'N/A'})</span></div>` +
+                                `<div class="font-bold text-xs text-gunmetal">#${idx + 1} • ${roPrefix}${job.date} • ${job.customerName} — ${job.vehicle} <span class="text-slate-500 font-normal">(${job.engineDesc || 'N/A'})</span></div>` +
                                 `<div class="text-[11px] text-slate-600">${job.job} • Gross: $${c.gross.toFixed(2)} | Parts: $${c.parts.toFixed(2)} | Net: $${c.net.toFixed(2)} | Est. SE: $${c.estSeTax.toFixed(2)} + Fed (${Math.round(c.fedRate * 100)}%): $${c.estFedTax.toFixed(2)}</div>` +
                                 `</div>` +
                                 `<div class="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">` +
@@ -2587,7 +3284,8 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Admin workspace unlocked.', 'success');
+                        setAdminBanner('Shop RO Board unlocked.', 'success');
+                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderFinancials();
@@ -2597,7 +3295,7 @@
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
                         if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                        setAdminBanner('Admin panel opened. Enter your shop passcode to unlock.', 'neutral');
+                        setAdminBanner('Shop RO Board opened. Enter your shop passcode to unlock.', 'neutral');
                         setTimeout(() => {
                             if (adminPasscodeInput) adminPasscodeInput.focus();
                         }, 100);
@@ -2628,7 +3326,8 @@
                         if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Unlocked Admin workspace.', 'success');
+                        setAdminBanner('Unlocked Shop RO Board.', 'success');
+                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderFinancials();
@@ -2650,7 +3349,7 @@
                     if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
                     if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
                     if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                    setAdminBanner('Admin workspace locked.', 'neutral');
+                    setAdminBanner('Shop RO Board locked.', 'neutral');
                 }
 
                 if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminPanel(false));
@@ -2685,7 +3384,7 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will email your estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will email your estimate and open bay times.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
@@ -2717,11 +3416,11 @@
                             publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0';
                         }
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = 'By Appointment Only • 1-Bay Home Shop';
+                            publicBayTitle.textContent = 'By Appointment Only • 1-Bay Hobby Shop';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
                         }
                     }
                     recalculateQuoteAndReplies();
@@ -2766,13 +3465,10 @@
 
                 [
                     baseLaborRateInput,
-                    manualHoursInput,
-                    manualDifficultySelect,
                     flatAdjustmentInput,
                     easyMultInput,
                     moderateMultInput,
                     hardMultInput,
-                    extraHoursInput,
                     appointmentSlotInput,
                     bookingLinkInput,
                     paymentMethodSelect,
@@ -2781,10 +3477,16 @@
                     if (el) {
                         el.addEventListener('input', () => {
                             recalculateQuoteAndReplies();
+                            const active = getActiveItem();
+                            if (active) renderServiceLines(active);
+                            renderQuoteQueue();
                             persistState(state);
                         });
                         el.addEventListener('change', () => {
                             recalculateQuoteAndReplies();
+                            const active = getActiveItem();
+                            if (active) renderServiceLines(active);
+                            renderQuoteQueue();
                             persistState(state);
                         });
                     }
@@ -2794,7 +3496,7 @@
                     copyEstimateReplyBtn.addEventListener('click', () => {
                         copyToClipboard(estimateReplyText.value, () => {
                             if (copiedEstimateBadge) copiedEstimateBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Estimate & Open Slot reply to clipboard.', 'success');
+                            setAdminBanner('Copied Itemized Estimate & Open Slot reply to clipboard.', 'success');
                             setTimeout(() => {
                                 if (copiedEstimateBadge) copiedEstimateBadge.classList.add('hidden');
                             }, 2200);
@@ -2820,6 +3522,7 @@
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
+                renderWorkflowStageFilterBar();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
                 renderFinancials();
@@ -2844,4 +3547,4 @@
         })();
     </script>
 </body>
-                                                                                                                                                                                                         </html>
+                        </html>

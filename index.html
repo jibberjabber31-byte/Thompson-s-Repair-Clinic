@@ -342,35 +342,6 @@
                 </button>
             </div>
 
-            <!-- Quick Text Intake Helper -->
-            <div class="bg-steelPanel/90 border border-brushedSteel rounded-2xl p-4 sm:p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h3 class="font-heading text-sm sm:text-base font-bold uppercase tracking-wide text-flyerGold">
-                            Quick Text Intake Helper
-                        </h3>
-                        <p class="text-xs text-slate-300">
-                            Paste a customer message, VIN, vehicle, engine, or repair note and fill matching form fields automatically.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button id="parseQuickTextBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
-                            Fill Form from Text
-                        </button>
-                        <button id="clearQuickTextBtn" type="button" class="bg-gunmetal hover:bg-brushedSteel text-slate-300 border border-slate-600 font-semibold text-xs px-3 py-2 rounded-lg transition-colors cursor-pointer">
-                            Clear Helper
-                        </button>
-                    </div>
-                </div>
-                <textarea
-                    id="quickTextIntakeInput"
-                    rows="2"
-                    placeholder="Example: John Doe, john@example.com, 641-555-0142, 2012 Chevy Silverado 5.3L 4WD, front brake pads and rotors, weeknights after 5 PM"
-                    class="w-full rounded-xl bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-xs sm:text-sm placeholder-slate-500 focus:outline-none focus:border-flyerGold"
-                ></textarea>
-                <p id="quickTextHelperStatus" class="hidden text-xs font-semibold text-flyerGold"></p>
-            </div>
-
             <form id="serviceRequestForm" class="bg-steelPanel rounded-2xl border border-brushedSteel p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6" novalidate>
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -410,20 +381,65 @@
                         <p id="vinLookupStatus" class="hidden text-xs font-medium text-concreteGray"></p>
                     </div>
 
-                    <div>
-                        <label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Vehicle or Equipment (Year / Make / Model)</label>
-                        <input id="custVehicleInput" name="vehicle_or_equipment" type="text" placeholder="Year, make, model, or equipment" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                    <!-- NHTSA vPIC Year, Make & Model Dropdowns -->
+                    <div class="bg-gunmetal/60 border border-slate-700/90 rounded-xl p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Vehicle Year, Make &amp; Model (NHTSA vPIC)</span>
+                            <span id="vpicCatalogStatus" class="text-[11px] text-concreteGray">vPIC Catalog</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label for="custYearSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Year</label>
+                                <select id="custYearSelect" name="vehicle_year" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3 py-2 text-sm focus:outline-none focus:border-flyerGold"></select>
+                            </div>
+                            <div>
+                                <label for="custMakeSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Make</label>
+                                <select id="custMakeSelect" name="vehicle_make" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3 py-2 text-sm focus:outline-none focus:border-flyerGold">
+                                    <option value="">Loading makes...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="custModelSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Model</label>
+                                <select id="custModelSelect" name="vehicle_model" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3 py-2 text-sm focus:outline-none focus:border-flyerGold">
+                                    <option value="">Select Year &amp; Make</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input
+                            id="custVehicleCustomInput"
+                            type="text"
+                            placeholder="Custom Year / Make / Model (for Pre-1980, small equipment, or unlisted items)"
+                            class="hidden w-full rounded-lg bg-steelPanel border border-flyerGold/50 text-white px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-flyerGold"
+                        >
+                        <input id="custVehicleInput" name="vehicle_or_equipment" type="hidden">
                     </div>
 
+                    <!-- Powerplant Dropdown & Engine Displacement/Specs -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Powerplant</label>
-                            <input id="custEngineDescInput" name="engine_description" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                            <label for="custPowerplantSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Powerplant / Engine Type</label>
+                            <select id="custPowerplantSelect" name="powerplant_type" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                                <option value="">Select powerplant...</option>
+                                <option value="4-Cylinder Gas">4-Cylinder Gas</option>
+                                <option value="6-Cylinder / V6 Gas">6-Cylinder / V6 Gas</option>
+                                <option value="8-Cylinder / V8 Gas">8-Cylinder / V8 Gas</option>
+                                <option value="Diesel Engine">Diesel Engine</option>
+                                <option value="Hybrid Powertrain">Hybrid Powertrain</option>
+                                <option value="Plug-In Hybrid (PHEV)">Plug-In Hybrid (PHEV)</option>
+                                <option value="Electric (EV)">Electric (EV)</option>
+                                <option value="Small Engine (4-Stroke / 2-Stroke)">Small Engine (4-Stroke / 2-Stroke)</option>
+                                <option value="Custom">Custom / Other Powerplant</option>
+                            </select>
                         </div>
                         <div>
-                            <label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Drivetrain / Model Notes</label>
-                            <input id="custEngineSpecInput" name="engine_specs" type="text" placeholder="4WD, trans, or model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                            <label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Displacement</label>
+                            <input id="custEngineDescInput" name="engine_description" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
+                    </div>
+
+                    <div>
+                        <label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Drivetrain / Model Notes</label>
+                        <input id="custEngineSpecInput" name="engine_specs" type="text" placeholder="e.g., 4WD, AWD, transmission, or equipment model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
 
                     <div>
@@ -1695,25 +1711,26 @@
                 let activeAdminTab = 'queue';
                 let activeEstimateSubTab = 'builder';
                 let emailBodyManuallyEdited = false;
+                let cachedMakes = null;
 
                 const customerView = document.getElementById('customerView');
                 const serviceRequestForm = document.getElementById('serviceRequestForm');
                 const clearIntakeBtn = document.getElementById('clearIntakeBtn');
 
-                // Quick Text Intake Helper elements
-                const quickTextIntakeInput = document.getElementById('quickTextIntakeInput');
-                const parseQuickTextBtn = document.getElementById('parseQuickTextBtn');
-                const clearQuickTextBtn = document.getElementById('clearQuickTextBtn');
-                const quickTextHelperStatus = document.getElementById('quickTextHelperStatus');
-
-                // VIN & Intake elements
+                // VIN, NHTSA vPIC Dropdowns & Intake elements
                 const custNameInput = document.getElementById('custNameInput');
                 const custPhoneInput = document.getElementById('custPhoneInput');
                 const custReplyContactInput = document.getElementById('custReplyContactInput');
                 const custVinInput = document.getElementById('custVinInput');
                 const decodeVinBtn = document.getElementById('decodeVinBtn');
                 const vinLookupStatus = document.getElementById('vinLookupStatus');
+                const vpicCatalogStatus = document.getElementById('vpicCatalogStatus');
+                const custYearSelect = document.getElementById('custYearSelect');
+                const custMakeSelect = document.getElementById('custMakeSelect');
+                const custModelSelect = document.getElementById('custModelSelect');
+                const custVehicleCustomInput = document.getElementById('custVehicleCustomInput');
                 const custVehicleInput = document.getElementById('custVehicleInput');
+                const custPowerplantSelect = document.getElementById('custPowerplantSelect');
                 const custEngineDescInput = document.getElementById('custEngineDescInput');
                 const custEngineSpecInput = document.getElementById('custEngineSpecInput');
                 const custJobSelect = document.getElementById('custJobSelect');
@@ -1926,6 +1943,212 @@
                     slotCalendarDateInput.value = new Date().toISOString().slice(0, 10);
                 }
 
+                // NHTSA vPIC Year, Make, Model & Powerplant dropdowns
+                function populateYearDropdown() {
+                    if (!custYearSelect) return;
+                    const maxYear = new Date().getFullYear() + 1;
+                    custYearSelect.innerHTML = '<option value="">Select Year...</option>';
+                    for (let y = maxYear; y >= 1980; y--) {
+                        const opt = document.createElement('option');
+                        opt.value = String(y);
+                        opt.textContent = String(y);
+                        custYearSelect.appendChild(opt);
+                    }
+                    const preOpt = document.createElement('option');
+                    preOpt.value = 'Pre-1980';
+                    preOpt.textContent = 'Pre-1980 / Custom';
+                    custYearSelect.appendChild(preOpt);
+                }
+
+                function renderMakeDropdown(makesList) {
+                    if (!custMakeSelect) return;
+                    const prevVal = custMakeSelect.value;
+                    custMakeSelect.innerHTML = '<option value="">Select Make...</option>';
+                    makesList.forEach((makeName) => {
+                        const opt = document.createElement('option');
+                        opt.value = makeName;
+                        opt.textContent = makeName;
+                        custMakeSelect.appendChild(opt);
+                    });
+                    const otherOpt = document.createElement('option');
+                    otherOpt.value = 'Other';
+                    otherOpt.textContent = 'Other / Custom Make';
+                    custMakeSelect.appendChild(otherOpt);
+                    if (prevVal && Array.from(custMakeSelect.options).some((o) => o.value === prevVal)) {
+                        custMakeSelect.value = prevVal;
+                    }
+                }
+
+                async function loadVpicMakesDropdown() {
+                    if (!custMakeSelect) return;
+                    if (Array.isArray(cachedMakes)) {
+                        renderMakeDropdown(cachedMakes);
+                        if (vpicCatalogStatus) vpicCatalogStatus.textContent = `${cachedMakes.length} makes ready`;
+                        return;
+                    }
+                    if (vpicCatalogStatus) vpicCatalogStatus.textContent = 'Loading makes...';
+                    try {
+                        const [carRes, truckRes] = await Promise.all([
+                            fetch('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/car?format=json'),
+                            fetch('https://vpic.nhtsa.dot.gov/api/vehicles/GetMakesForVehicleType/truck?format=json')
+                        ]);
+                        const carData = carRes.ok ? await carRes.json() : { Results: [] };
+                        const truckData = truckRes.ok ? await truckRes.json() : { Results: [] };
+                        const uniqueMakes = new Set();
+                        [...(carData.Results || []), ...(truckData.Results || [])].forEach((row) => {
+                            const name = (row.MakeName || row.Make_Name || '').trim();
+                            if (name) uniqueMakes.add(name);
+                        });
+                        cachedMakes = Array.from(uniqueMakes).sort((a, b) => a.localeCompare(b));
+                        renderMakeDropdown(cachedMakes);
+                        if (vpicCatalogStatus) vpicCatalogStatus.textContent = `${cachedMakes.length} makes ready`;
+                    } catch (err) {
+                        custMakeSelect.innerHTML = '<option value="">Select Make...</option><option value="Other">Other / Custom Make</option>';
+                        if (vpicCatalogStatus) vpicCatalogStatus.textContent = 'Offline — use custom';
+                    }
+                }
+
+                async function loadVpicModelsDropdown(make, year, preferredModel) {
+                    if (!custModelSelect) return;
+                    if (!make || make === 'Other' || !year || year === 'Pre-1980') {
+                        custModelSelect.innerHTML = '<option value="">Select Year &amp; Make</option><option value="Other">Other / Custom Model</option>';
+                        syncCombinedVehicleFromDropdowns();
+                        return;
+                    }
+                    custModelSelect.innerHTML = '<option value="">Loading models...</option>';
+                    if (vpicCatalogStatus) vpicCatalogStatus.textContent = `Loading ${year} ${make} models...`;
+
+                    try {
+                        const url = `https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${encodeURIComponent(year)}?format=json`;
+                        const res = await fetch(url);
+                        const data = res.ok ? await res.json() : { Results: [] };
+                        const models = Array.from(new Set(
+                            (data.Results || []).map((r) => (r.Model_Name || '').trim()).filter(Boolean)
+                        )).sort((a, b) => a.localeCompare(b));
+
+                        custModelSelect.innerHTML = '<option value="">Select Model...</option>';
+                        models.forEach((modName) => {
+                            const opt = document.createElement('option');
+                            opt.value = modName;
+                            opt.textContent = modName;
+                            custModelSelect.appendChild(opt);
+                        });
+                        const otherOpt = document.createElement('option');
+                        otherOpt.value = 'Other';
+                        otherOpt.textContent = 'Other / Custom Model';
+                        custModelSelect.appendChild(otherOpt);
+
+                        if (preferredModel) {
+                            const matchOpt = Array.from(custModelSelect.options).find(
+                                (o) => o.value.toLowerCase() === preferredModel.trim().toLowerCase()
+                            );
+                            if (matchOpt) {
+                                custModelSelect.value = matchOpt.value;
+                            } else {
+                                custModelSelect.value = 'Other';
+                                if (custVehicleCustomInput) {
+                                    custVehicleCustomInput.classList.remove('hidden');
+                                    custVehicleCustomInput.value = preferredModel.trim();
+                                }
+                            }
+                        }
+
+                        if (vpicCatalogStatus) vpicCatalogStatus.textContent = `${models.length} models for ${year} ${make}`;
+                    } catch (err) {
+                        custModelSelect.innerHTML = '<option value="">Select Model...</option><option value="Other">Other / Custom Model</option>';
+                        if (preferredModel) {
+                            custModelSelect.value = 'Other';
+                            if (custVehicleCustomInput) {
+                                custVehicleCustomInput.classList.remove('hidden');
+                                custVehicleCustomInput.value = preferredModel.trim();
+                            }
+                        }
+                        if (vpicCatalogStatus) vpicCatalogStatus.textContent = 'Model lookup unavailable';
+                    }
+                    syncCombinedVehicleFromDropdowns();
+                }
+
+                function syncCombinedVehicleFromDropdowns() {
+                    const yr = custYearSelect ? custYearSelect.value : '';
+                    const mk = custMakeSelect ? custMakeSelect.value : '';
+                    const md = custModelSelect ? custModelSelect.value : '';
+                    const needsCustom = yr === 'Pre-1980' || mk === 'Other' || md === 'Other';
+
+                    if (custVehicleCustomInput) {
+                        custVehicleCustomInput.classList.toggle('hidden', !needsCustom);
+                    }
+
+                    const customText = custVehicleCustomInput ? custVehicleCustomInput.value.trim() : '';
+                    const parts = [
+                        yr && yr !== 'Pre-1980' ? yr : '',
+                        mk && mk !== 'Other' ? mk : '',
+                        md && md !== 'Other' ? md : '',
+                        customText
+                    ].filter(Boolean);
+
+                    if (custVehicleInput) {
+                        custVehicleInput.value = parts.join(' ');
+                    }
+                    refreshRequestPreview();
+                }
+
+                function mapFuelAndCylToPowerplant(fuelType, cyl, engineModel) {
+                    const f = (fuelType || '').toLowerCase();
+                    const c = parseInt(cyl, 10) || 0;
+                    const em = (engineModel || '').toLowerCase();
+                    if (f.includes('electric') && !f.includes('hybrid')) return 'Electric (EV)';
+                    if (f.includes('plug-in') || f.includes('phev')) return 'Plug-In Hybrid (PHEV)';
+                    if (f.includes('hybrid')) return 'Hybrid Powertrain';
+                    if (f.includes('diesel')) return 'Diesel Engine';
+                    if (em.includes('small') || em.includes('mower') || em.includes('snow')) return 'Small Engine (4-Stroke / 2-Stroke)';
+                    if (c === 4) return '4-Cylinder Gas';
+                    if (c === 6) return '6-Cylinder / V6 Gas';
+                    if (c >= 8) return '8-Cylinder / V8 Gas';
+                    return '';
+                }
+
+                if (custYearSelect) {
+                    custYearSelect.addEventListener('change', () => {
+                        const yr = custYearSelect.value;
+                        const mk = custMakeSelect ? custMakeSelect.value : '';
+                        syncCombinedVehicleFromDropdowns();
+                        if (yr && yr !== 'Pre-1980' && mk && mk !== 'Other') {
+                            loadVpicModelsDropdown(mk, yr, '');
+                        }
+                    });
+                }
+
+                if (custMakeSelect) {
+                    custMakeSelect.addEventListener('change', () => {
+                        const yr = custYearSelect ? custYearSelect.value : '';
+                        const mk = custMakeSelect.value;
+                        syncCombinedVehicleFromDropdowns();
+                        if (yr && yr !== 'Pre-1980' && mk && mk !== 'Other') {
+                            loadVpicModelsDropdown(mk, yr, '');
+                        } else if (custModelSelect) {
+                            custModelSelect.innerHTML = '<option value="">Select Year &amp; Make</option><option value="Other">Other / Custom Model</option>';
+                        }
+                    });
+                }
+
+                if (custModelSelect) {
+                    custModelSelect.addEventListener('change', syncCombinedVehicleFromDropdowns);
+                }
+
+                if (custVehicleCustomInput) {
+                    custVehicleCustomInput.addEventListener('input', syncCombinedVehicleFromDropdowns);
+                }
+
+                if (custPowerplantSelect) {
+                    custPowerplantSelect.addEventListener('change', () => {
+                        const pp = custPowerplantSelect.value;
+                        if (pp && pp !== 'Custom' && custEngineDescInput && !custEngineDescInput.value.trim()) {
+                            custEngineDescInput.value = pp;
+                        }
+                        refreshRequestPreview();
+                    });
+                }
+
                 // "Other" service option visibility & helper
                 function syncOtherServiceField() {
                     const isOther = custJobSelect && custJobSelect.value === 'Other';
@@ -1954,7 +2177,7 @@
                     custOtherServiceInput.addEventListener('input', refreshRequestPreview);
                 }
 
-                // Live NHTSA vPIC VIN lookup
+                // Live NHTSA vPIC VIN lookup (also syncs Year, Make, Model & Powerplant dropdowns)
                 function setVinStatus(msg, tone) {
                     if (!vinLookupStatus) return;
                     vinLookupStatus.textContent = msg;
@@ -2001,6 +2224,30 @@
                         const driveType = (rec.DriveType || '').trim();
                         const transStyle = (rec.TransmissionStyle || '').trim();
 
+                        await loadVpicMakesDropdown();
+                        if (year && custYearSelect) {
+                            const yrOpt = Array.from(custYearSelect.options).find((o) => o.value === year);
+                            custYearSelect.value = yrOpt ? year : 'Pre-1980';
+                        }
+                        if (make && custMakeSelect) {
+                            const mkOpt = Array.from(custMakeSelect.options).find((o) => o.value.toLowerCase() === make.toLowerCase());
+                            if (mkOpt) {
+                                custMakeSelect.value = mkOpt.value;
+                            } else {
+                                custMakeSelect.value = 'Other';
+                            }
+                        }
+                        await loadVpicModelsDropdown(
+                            custMakeSelect && custMakeSelect.value !== 'Other' ? custMakeSelect.value : make,
+                            custYearSelect && custYearSelect.value !== 'Pre-1980' ? custYearSelect.value : year,
+                            model
+                        );
+
+                        const mappedPowerplant = mapFuelAndCylToPowerplant(fuelType, cyl, engineModel);
+                        if (mappedPowerplant && custPowerplantSelect) {
+                            custPowerplantSelect.value = mappedPowerplant;
+                        }
+
                         const ymmParts = [year, make, model].filter(Boolean);
                         if (ymmParts.length > 0 && custVehicleInput) {
                             custVehicleInput.value = ymmParts.join(' ');
@@ -2029,7 +2276,7 @@
                         }
                         refreshRequestPreview();
                     } catch (err) {
-                        setVinStatus('Could not reach NHTSA vPIC right now. You can still type Year/Make/Model & Engine manually.', 'error');
+                        setVinStatus('Could not reach NHTSA vPIC right now. Select Year/Make/Model/Powerplant manually.', 'error');
                     } finally {
                         if (decodeVinBtn) decodeVinBtn.disabled = false;
                     }
@@ -2051,144 +2298,6 @@
                 if (decodeVinBtn) {
                     decodeVinBtn.addEventListener('click', () => {
                         decodeVinViaNhtsa(custVinInput ? custVinInput.value : '', false);
-                    });
-                }
-
-                // Quick Text Intake Helper parser
-                function parseQuickTextIntoForm() {
-                    const raw = (quickTextIntakeInput && quickTextIntakeInput.value.trim()) || '';
-                    if (!raw) {
-                        if (quickTextHelperStatus) {
-                            quickTextHelperStatus.textContent = 'Paste customer or repair text above first.';
-                            quickTextHelperStatus.className = 'text-xs font-semibold text-amber-300';
-                            quickTextHelperStatus.classList.remove('hidden');
-                        }
-                        return;
-                    }
-
-                    const filledFields = [];
-
-                    // 1. VIN (17-char)
-                    const vinMatch = raw.match(/\b[A-HJ-NPR-Z0-9]{17}\b/i);
-                    if (vinMatch && custVinInput) {
-                        custVinInput.value = vinMatch[0].toUpperCase();
-                        filledFields.push('VIN');
-                    }
-
-                    // 2. Email
-                    const emailMatch = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-                    if (emailMatch && custReplyContactInput) {
-                        custReplyContactInput.value = emailMatch[0];
-                        filledFields.push('Email');
-                    }
-
-                    // 3. Phone number
-                    const phoneMatch = raw.match(/(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/);
-                    if (phoneMatch && custPhoneInput) {
-                        custPhoneInput.value = phoneMatch[0].trim();
-                        filledFields.push('Phone');
-                    }
-
-                    // 4. Vehicle Year + Make/Model
-                    const vehMatch = raw.match(/\b(19[5-9]\d|20[0-3]\d)\s+([A-Za-z0-9-]+(?:\s+[A-Za-z0-9-]+){0,3})/);
-                    if (vehMatch && custVehicleInput) {
-                        const candidateVeh = `${vehMatch[1]} ${vehMatch[2]}`
-                            .replace(/\b(with|engine|brakes?|rotor|rotors|pads?|alternator|starter|battery|plugs?|coil|coils|bearing|tie|rod|mower|snowblower|carb|tune-?up|diagnostic|diagnostics|avail\w*|weeknights?|after)\b.*/i, '')
-                            .trim();
-                        if (candidateVeh.length >= 6) {
-                            custVehicleInput.value = candidateVeh;
-                            filledFields.push('Vehicle');
-                        }
-                    }
-
-                    // 5. Engine / Powerplant
-                    const engMatch = raw.match(/\b(\d+\.\d+\s*[Ll](?:\s*(?:V\d|I\d|SOHC|DOHC|Turbo|EcoBoost|Hemi))?|\d+\s*(?:HP|hp|cc))\b/);
-                    if (engMatch && custEngineDescInput) {
-                        custEngineDescInput.value = engMatch[1].trim();
-                        filledFields.push('Engine');
-                    }
-
-                    // 6. Drivetrain / Spec
-                    const driveMatch = raw.match(/\b(4WD|AWD|2WD|RWD|FWD|4x4|manual|auto(?:matic)?)\b/i);
-                    if (driveMatch && custEngineSpecInput) {
-                        custEngineSpecInput.value = driveMatch[0].toUpperCase();
-                        filledFields.push('Drivetrain');
-                    }
-
-                    // 7. Service / Repair matching
-                    const lower = raw.toLowerCase();
-                    if (custJobSelect) {
-                        if (lower.includes('front brake') || (lower.includes('brake') && lower.includes('front'))) {
-                            custJobSelect.value = 'Front brake pads & rotors';
-                            filledFields.push('Service');
-                        } else if (lower.includes('rear brake') || (lower.includes('brake') && lower.includes('rear'))) {
-                            custJobSelect.value = 'Rear brake pads & rotors';
-                            filledFields.push('Service');
-                        } else if (lower.includes('alternator') || lower.includes('starter') || lower.includes('battery')) {
-                            custJobSelect.value = 'Alternator / starter / battery replacement';
-                            filledFields.push('Service');
-                        } else if (lower.includes('spark') || lower.includes('coil') || lower.includes('tune')) {
-                            custJobSelect.value = 'Tune-up / spark plugs / ignition coils';
-                            filledFields.push('Service');
-                        } else if (lower.includes('strut') || lower.includes('shock') || lower.includes('bearing') || lower.includes('tie rod') || lower.includes('suspension')) {
-                            custJobSelect.value = 'Suspension / wheel bearing / tie rod';
-                            filledFields.push('Service');
-                        } else if (lower.includes('mower') || lower.includes('snowblower') || lower.includes('carb') || lower.includes('small engine') || lower.includes('tiller')) {
-                            custJobSelect.value = 'Small engine / mower / snowblower repair';
-                            filledFields.push('Service');
-                        } else if (lower.includes('code') || lower.includes('check engine') || lower.includes('diagnostic') || lower.includes('no start') || lower.includes('no-start')) {
-                            custJobSelect.value = 'Diagnostics / other repair';
-                            filledFields.push('Service');
-                        }
-                        syncOtherServiceField();
-                    }
-
-                    // 8. Availability
-                    const availMatch = raw.match(/(?:avail\w*|free|open|can do|after \d+\s*(?:am|pm)|weeknights?|weekends?|mon\w*|tue\w*|wed\w*|thu\w*|fri\w*|sat\w*|sun\w*)[^,\n;]*/i);
-                    if (availMatch && custAvailabilityInput) {
-                        custAvailabilityInput.value = availMatch[0].trim();
-                        filledFields.push('Availability');
-                    }
-
-                    // 9. Customer Name (leading name before comma or email/phone)
-                    const leadingPart = raw.split(',')[0].trim();
-                    if (leadingPart && !leadingPart.includes('@') && !/\d{3}/.test(leadingPart) && /^[A-Za-z][A-Za-z.'-]+(?:\s+[A-Za-z][A-Za-z.'-]+){0,2}$/.test(leadingPart) && custNameInput) {
-                        custNameInput.value = leadingPart;
-                        filledFields.push('Name');
-                    }
-
-                    // 10. Notes fallback
-                    if (custPartsNoteInput && !custPartsNoteInput.value.trim()) {
-                        custPartsNoteInput.value = raw;
-                        filledFields.push('Notes');
-                    }
-
-                    refreshRequestPreview();
-
-                    if (quickTextHelperStatus) {
-                        if (filledFields.length > 0) {
-                            quickTextHelperStatus.textContent = `✓ Filled: ${filledFields.join(', ')}. Review fields below before sending.`;
-                            quickTextHelperStatus.className = 'text-xs font-semibold text-emerald-300';
-                        } else {
-                            quickTextHelperStatus.textContent = 'Added text to notes—check or type any specific fields below.';
-                            quickTextHelperStatus.className = 'text-xs font-semibold text-amber-300';
-                        }
-                        quickTextHelperStatus.classList.remove('hidden');
-                    }
-
-                    if (vinMatch && custVinInput && custVinInput.value.length === 17) {
-                        decodeVinViaNhtsa(custVinInput.value, true);
-                    }
-                }
-
-                if (parseQuickTextBtn) {
-                    parseQuickTextBtn.addEventListener('click', parseQuickTextIntoForm);
-                }
-
-                if (clearQuickTextBtn) {
-                    clearQuickTextBtn.addEventListener('click', () => {
-                        if (quickTextIntakeInput) quickTextIntakeInput.value = '';
-                        if (quickTextHelperStatus) quickTextHelperStatus.classList.add('hidden');
                     });
                 }
 
@@ -2938,7 +3047,6 @@
                         });
                     }
 
-                    // Populate printable/visual estimate sheet
                     if (estSheetRoBadge) estSheetRoBadge.textContent = `ESTIMATE • RO #${active.roNumber}`;
                     if (estSheetDate) estSheetDate.textContent = `Date: ${new Date().toLocaleDateString()}`;
                     if (estSheetCustName) estSheetCustName.textContent = active.customerName || 'Customer';
@@ -3011,7 +3119,6 @@
                         }
                     }
 
-                    // Sync Email sub-tab fields
                     const payload = buildEstimateEmailPayload(active);
                     if (estEmailToInput && document.activeElement !== estEmailToInput) {
                         estEmailToInput.value = customerEmail;
@@ -3762,20 +3869,31 @@
                     refreshRequestPreview();
                 }
 
+                function getEffectiveEngineSummary() {
+                    const pp = (custPowerplantSelect && custPowerplantSelect.value && custPowerplantSelect.value !== 'Custom')
+                        ? custPowerplantSelect.value
+                        : '';
+                    const desc = (custEngineDescInput && custEngineDescInput.value.trim()) || '';
+                    const spec = (custEngineSpecInput && custEngineSpecInput.value.trim()) || '';
+
+                    let baseEngine = desc || pp || '[Engine / Powerplant]';
+                    if (pp && desc && !desc.toLowerCase().includes(pp.toLowerCase())) {
+                        baseEngine = `${pp} — ${desc}`;
+                    }
+                    return spec ? `${baseEngine} (${spec})` : baseEngine;
+                }
+
                 function buildCustomerRequestSummary() {
                     const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
                     const phone = (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided';
                     const replyContact = (custReplyContactInput && custReplyContactInput.value.trim()) || 'Email not entered yet';
                     const vin = (custVinInput && custVinInput.value.trim().toUpperCase()) || '';
                     const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
-                    const engineDesc = (custEngineDescInput && custEngineDescInput.value.trim()) || '[Engine Description]';
-                    const engineSpec = (custEngineSpecInput && custEngineSpecInput.value.trim()) || '';
+                    const engineSummary = getEffectiveEngineSummary();
                     const job = getEffectiveRequestedJob();
                     const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
                     const availabilityNote = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
                     const partsNote = (custPartsNoteInput && custPartsNoteInput.value.trim()) || 'None noted';
-
-                    const engineLine = engineSpec ? `${engineDesc} (${engineSpec})` : engineDesc;
                     const vinLine = vin ? `VIN: ${vin}\n` : '';
 
                     return (
@@ -3785,7 +3903,7 @@
                         `Email for Estimate & Times: ${replyContact}\n` +
                         `${vinLine}` +
                         `Vehicle / Equipment: ${vehicle}\n` +
-                        `Engine: ${engineLine}\n` +
+                        `Engine / Powerplant: ${engineSummary}\n` +
                         `Job Needed: ${job}\n` +
                         `Parts: ${partsStatus} (${partsNote})\n` +
                         `Availability: ${availabilityNote}\n` +
@@ -3825,7 +3943,17 @@
                     if (custReplyContactInput) custReplyContactInput.value = '';
                     if (custVinInput) custVinInput.value = '';
                     if (vinLookupStatus) vinLookupStatus.classList.add('hidden');
+                    if (custYearSelect) custYearSelect.value = '';
+                    if (custMakeSelect) custMakeSelect.value = '';
+                    if (custModelSelect) {
+                        custModelSelect.innerHTML = '<option value="">Select Year &amp; Make</option><option value="Other">Other / Custom Model</option>';
+                    }
+                    if (custVehicleCustomInput) {
+                        custVehicleCustomInput.value = '';
+                        custVehicleCustomInput.classList.add('hidden');
+                    }
                     if (custVehicleInput) custVehicleInput.value = '';
+                    if (custPowerplantSelect) custPowerplantSelect.value = '';
                     if (custEngineDescInput) custEngineDescInput.value = '';
                     if (custEngineSpecInput) custEngineSpecInput.value = '';
                     if (custOtherServiceInput) custOtherServiceInput.value = '';
@@ -3919,6 +4047,12 @@
                         const defaultTime = state.openTime || '16:00';
                         const vinVal = (custVinInput && custVinInput.value.trim().toUpperCase()) || '';
 
+                        const ppVal = (custPowerplantSelect && custPowerplantSelect.value && custPowerplantSelect.value !== 'Custom') ? custPowerplantSelect.value : '';
+                        const descVal = (custEngineDescInput && custEngineDescInput.value.trim()) || '';
+                        const combinedEngineDesc = ppVal && descVal && !descVal.toLowerCase().includes(ppVal.toLowerCase())
+                            ? `${ppVal} • ${descVal}`
+                            : (descVal || ppVal || 'Engine not listed');
+
                         const newEntry = {
                             id: newId,
                             roNumber: roNum,
@@ -3928,7 +4062,7 @@
                             replyContact: (custReplyContactInput && custReplyContactInput.value.trim()) || '',
                             vin: vinVal,
                             vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
-                            engineDesc: (custEngineDescInput && custEngineDescInput.value.trim()) || 'Engine not listed',
+                            engineDesc: combinedEngineDesc,
                             engineSpec: (custEngineSpecInput && custEngineSpecInput.value.trim()) || '',
                             job: jobTitle,
                             partsStatus: partsStat,
@@ -4196,44 +4330,68 @@
                         ? state.queueItems
                         : state.queueItems.filter((q) => (q.stage || 'new') === stageFilter);
 
+                    if (state.queueItems.length === 0) {
+                        quoteQueueList.innerHTML = '<div class="bg-gunmetal border border-slate-700 rounded-xl p-4 text-xs text-slate-400">No open Repair Orders right now. Submit a request on the customer form or click "+ New Walk-In RO".</div>';
+                        return;
+                    }
+
                     if (visibleItems.length === 0) {
-                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">No Repair Orders in this lane.</p>';
+                        quoteQueueList.innerHTML = '<div class="bg-gunmetal border border-slate-700 rounded-xl p-4 text-xs text-slate-400">No Repair Orders in this stage filter.</div>';
                         return;
                     }
 
                     visibleItems.forEach((item) => {
                         const isSelected = item.id === activeQueueId;
-                        const stageMeta = getStageMeta(item.stage || 'new');
-                        const calc = computeItemTotals(item);
-                        const primaryService = (item.serviceLines && item.serviceLines[0]) ? item.serviceLines[0].title : item.job;
-                        const extraLineCount = (item.serviceLines && item.serviceLines.length > 1) ? ` (+${item.serviceLines.length - 1} more)` : '';
+                        const stMeta = getStageMeta(item.stage);
+                        const itemTotals = computeItemTotals(item);
+                        const card = document.createElement('div');
+                        card.className = isSelected
+                            ? 'bg-gunmetal border-2 border-flyerGold rounded-xl p-3 space-y-1.5 cursor-pointer'
+                            : 'bg-gunmetal/80 border border-slate-700 hover:border-slate-500 rounded-xl p-3 space-y-1.5 cursor-pointer transition-colors';
 
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.className = isSelected
-                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold transition-colors cursor-pointer space-y-1.5'
-                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1.5';
-
-                        const engLine = item.engineDesc ? `Engine: ${item.engineDesc}` : 'Engine: Not specified';
-                        const availLine = item.availabilityNote ? `Avail: ${item.availabilityNote}` : 'Avail: Flexible';
-
-                        btn.innerHTML =
+                        card.innerHTML =
                             `<div class="flex items-center justify-between gap-2">` +
-                            `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${stageMeta.badgeClass}">RO #${item.roNumber || 101} • ${stageMeta.shortLabel}</span>` +
-                            `<span class="font-heading text-xs font-bold ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">$${calc.total.toFixed(2)}</span>` +
+                            `<div class="flex items-center gap-1.5 min-w-0">` +
+                            `<span class="font-heading text-xs font-bold text-flyerGold shrink-0">RO #${item.roNumber || 101}</span>` +
+                            `<span class="font-bold text-sm text-white truncate">${item.customerName}</span>` +
                             `</div>` +
-                            `<div class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-white' : 'text-gunmetal'}">${item.customerName} • ${formatVehicleTitle(item.vehicle)}</div>` +
-                            `<p class="text-xs font-medium ${isSelected ? 'text-slate-200' : 'text-slate-700'}">${primaryService}${extraLineCount}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-flyerGold' : 'text-amber-700'} font-semibold">${engLine}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-emerald-300' : 'text-emerald-700'} font-medium truncate">${availLine}</p>`;
+                            `<span class="text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${stMeta.badgeClass}">${stMeta.shortLabel}</span>` +
+                            `</div>` +
+                            `<div class="text-xs text-flyerGold font-medium truncate">${formatVehicleTitle(item.vehicle)}${item.engineDesc ? ` • ${item.engineDesc}` : ''}</div>` +
+                            `<div class="flex items-center justify-between gap-2 text-[11px] text-slate-300">` +
+                            `<span class="truncate">${item.job}</span>` +
+                            `<span class="font-bold text-white shrink-0">$${itemTotals.total.toFixed(0)}</span>` +
+                            `</div>` +
+                            (item.availabilityNote ? `<div class="text-[11px] text-emerald-300 truncate">Avail: ${item.availabilityNote}</div>` : '') +
+                            `<div class="flex items-center justify-between pt-1">` +
+                            `<span class="text-[11px] text-slate-400 truncate">${item.replyContact || item.phone || ''}</span>` +
+                            `<button type="button" data-remove-id="${item.id}" class="text-[11px] font-semibold text-red-400 hover:text-red-300 cursor-pointer shrink-0">Remove</button>` +
+                            `</div>`;
 
-                        btn.addEventListener('click', () => {
+                        card.addEventListener('click', (e) => {
+                            if (e.target && e.target.getAttribute('data-remove-id')) return;
                             emailBodyManuallyEdited = false;
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded RO #${item.roNumber} (${item.customerName} — ${formatVehicleTitle(item.vehicle)}).`, 'success');
                         });
 
-                        quoteQueueList.appendChild(btn);
+                        const rmBtn = card.querySelector('[data-remove-id]');
+                        if (rmBtn) {
+                            rmBtn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                state.queueItems = state.queueItems.filter((q) => q.id !== item.id);
+                                if (activeQueueId === item.id) {
+                                    activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                                }
+                                emailBodyManuallyEdited = false;
+                                persistState(state);
+                                renderWorkflowStageFilterBar();
+                                renderQuoteQueue();
+                                loadItemIntoEditor(activeQueueId);
+                                setAdminBanner('Removed Repair Order from active board.', 'neutral');
+                            });
+                        }
+
+                        quoteQueueList.appendChild(card);
                     });
                 }
 
@@ -4241,107 +4399,293 @@
                     markJobCompleteBtn.addEventListener('click', () => {
                         const active = getActiveItem();
                         if (!active) return;
+
                         const calc = computeItemTotals(active);
-                        const todayStr = new Date().toISOString().slice(0, 10);
-                        const activeServices = (active.serviceLines || [])
+                        const suggestedGross = calc.total > 0 ? calc.total.toFixed(2) : '';
+                        const approvedSummary = calc.computedLines
                             .filter((l) => l.status !== 'declined')
                             .map((l) => l.title)
-                            .join('; ') || active.job;
+                            .join(', ') || active.job;
 
-                        state.completedJobs.unshift({
-                            id: 'done-' + Date.now(),
-                            roNumber: active.roNumber || 101,
-                            date: todayStr,
+                        const completedRecord = {
+                            id: 'job-' + Date.now(),
+                            roNumber: active.roNumber,
+                            date: new Date().toISOString().slice(0, 10),
                             customerName: active.customerName,
                             customerEmail: extractCustomerEmail(active),
-                            customerPhone: active.phone || '',
+                            customerPhone: active.phone,
                             vehicle: formatVehicleTitle(active.vehicle),
-                            engineDesc: active.engineDesc || 'Not listed',
-                            job: activeServices,
-                            grossPaid: Number(calc.total.toFixed(2)),
+                            engineDesc: `${active.engineDesc || ''}${active.engineSpec ? ` (${active.engineSpec})` : ''}`.trim(),
+                            job: approvedSummary,
+                            grossPaid: Number(suggestedGross) || 0,
                             partsCost: 0,
                             transferred: false
-                        });
+                        };
 
-                        const idx = state.queueItems.findIndex((q) => q.id === active.id);
-                        if (idx !== -1) state.queueItems.splice(idx, 1);
+                        state.completedJobs.unshift(completedRecord);
+                        state.queueItems = state.queueItems.filter((q) => q.id !== active.id);
                         activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
                         emailBodyManuallyEdited = false;
+
+                        const recYear = extractJobYear(completedRecord.date);
+                        if (recYear && state.selectedYear !== 'all') {
+                            state.selectedYear = recYear;
+                        }
 
                         persistState(state);
                         syncYearDropdowns();
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`Completed RO #${active.roNumber} for ${active.customerName} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
+
+                        if (compCustomerInput) compCustomerInput.value = completedRecord.customerName;
+                        if (compVehicleInput) compVehicleInput.value = completedRecord.vehicle;
+                        if (compEngineInput) compEngineInput.value = completedRecord.engineDesc;
+                        if (compJobInput) compJobInput.value = completedRecord.job;
+                        if (compGrossInput) compGrossInput.value = suggestedGross;
+                        if (compPartsCostInput) compPartsCostInput.value = '';
+
+                        switchAdminTab('financials');
+                        setAdminBanner(`Completed RO #${completedRecord.roNumber} for ${completedRecord.customerName}—added to Financials & Job History. Enter cash collected and shop parts cost below.`, 'success');
                     });
                 }
 
-                function deleteCompletedJob(jobId) {
-                    const idx = state.completedJobs.findIndex((j) => j.id === jobId);
-                    if (idx === -1) return;
-                    const removed = state.completedJobs[idx];
-                    state.completedJobs.splice(idx, 1);
-                    persistState(state);
-                    syncYearDropdowns();
-                    renderFinancials();
-                    renderJobHistory();
-                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed records.`, 'success');
+                function syncSplitInputsFromState() {
+                    if (taxPercentInput) taxPercentInput.value = state.taxPercent;
+                    if (shopFeePercentInput) shopFeePercentInput.value = state.shopFeePercent;
+                    if (takeHomePercentInput) takeHomePercentInput.value = state.takeHomePercent;
+                    if (fedBracketSelect) fedBracketSelect.value = String(state.fedBracket);
+                }
+
+                function updateSplitIndicator() {
+                    const t = parseFloat(taxPercentInput && taxPercentInput.value) || 0;
+                    const s = parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0;
+                    const h = parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0;
+                    const sum = Math.round((t + s + h) * 100) / 100;
+                    if (splitTotalIndicator) {
+                        splitTotalIndicator.textContent = `Total: ${sum}%`;
+                        splitTotalIndicator.className = sum === 100
+                            ? 'text-xs font-bold text-emerald-700'
+                            : 'text-xs font-bold text-red-600';
+                    }
+                    return { t, s, h, sum };
+                }
+
+                function renderFinancials() {
+                    updateBadges();
+                    const { t, s, h } = updateSplitIndicator();
+                    const fedRate = parseFloat(fedBracketSelect && fedBracketSelect.value) || state.fedBracket || 0.12;
+                    const yrJobs = getYearFilteredJobs();
+
+                    let totalGross = 0;
+                    let totalParts = 0;
+                    let totalNet = 0;
+                    let totalReserveTax = 0;
+                    let totalShop = 0;
+                    let totalHome = 0;
+                    let totalEstSe = 0;
+                    let totalEstFed = 0;
+                    let movedCount = 0;
+                    let movedDollars = 0;
+                    let remainingDollars = 0;
+
+                    const tempState = {
+                        ...state,
+                        taxPercent: t,
+                        shopFeePercent: s,
+                        takeHomePercent: h,
+                        fedBracket: fedRate
+                    };
+
+                    yrJobs.forEach((job) => {
+                        const c = calculateJobTaxAndSplit(job, tempState);
+                        totalGross += c.gross;
+                        totalParts += c.parts;
+                        totalNet += c.net;
+                        totalReserveTax += c.reserveTaxAmt;
+                        totalShop += c.shopAmt;
+                        totalHome += c.homeAmt;
+                        totalEstSe += c.estSeTax;
+                        totalEstFed += c.estFedTax;
+
+                        const allocatable = c.reserveTaxAmt + c.shopAmt;
+                        if (job.transferred) {
+                            movedCount += 1;
+                            movedDollars += allocatable;
+                        } else {
+                            remainingDollars += allocatable;
+                        }
+                    });
+
+                    if (finGrossTotal) finGrossTotal.textContent = `$${totalGross.toFixed(2)}`;
+                    if (finPartsReimbTotal) finPartsReimbTotal.textContent = `Parts Reimb: $${totalParts.toFixed(2)} • Net: $${totalNet.toFixed(2)}`;
+                    if (finTaxLabel) finTaxLabel.textContent = `Tax Reserve (${t}%)`;
+                    if (finTaxTotal) finTaxTotal.textContent = `$${totalReserveTax.toFixed(2)}`;
+                    if (finEstTaxBreakdown) {
+                        finEstTaxBreakdown.textContent = `Est. SE: $${totalEstSe.toFixed(2)} • Fed (${Math.round(fedRate * 100)}%): $${totalEstFed.toFixed(2)}`;
+                    }
+                    if (finShopLabel) finShopLabel.textContent = `Shop Fees (${s}%)`;
+                    if (finShopTotal) finShopTotal.textContent = `$${totalShop.toFixed(2)}`;
+                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Take-Home (${h}%)`;
+                    if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${totalHome.toFixed(2)}`;
+
+                    if (finAllocationSummary) {
+                        finAllocationSummary.textContent = `${movedCount} of ${yrJobs.length} jobs marked Moved • Tax + Shop Allocated: $${(totalReserveTax + totalShop).toFixed(2)}`;
+                    }
+                    if (finMovedAmountBadge) finMovedAmountBadge.textContent = `Moved: $${movedDollars.toFixed(2)}`;
+                    if (finRemainingAmountBadge) finRemainingAmountBadge.textContent = `Still to Move: $${remainingDollars.toFixed(2)}`;
+
+                    if (!financialJobBreakdownList) return;
+                    financialJobBreakdownList.innerHTML = '';
+
+                    if (yrJobs.length === 0) {
+                        const yrLabel = state.selectedYear === 'all' ? '' : ` for ${state.selectedYear}`;
+                        financialJobBreakdownList.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-500">No completed jobs${yrLabel} yet. Complete an RO or add a completed job above to calculate taxes and payout splits.</div>`;
+                        return;
+                    }
+
+                    yrJobs.forEach((job) => {
+                        const c = calculateJobTaxAndSplit(job, tempState);
+                        const isMoved = Boolean(job.transferred);
+                        const roTag = job.roNumber ? `<span class="bg-slate-200 text-gunmetal text-[10px] font-bold px-1.5 py-0.5 rounded mr-1.5">RO #${job.roNumber}</span>` : '';
+
+                        const row = document.createElement('div');
+                        row.className = isMoved
+                            ? 'bg-emerald-50/60 border border-emerald-300 rounded-xl p-3.5 space-y-2.5'
+                            : 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5';
+
+                        row.innerHTML =
+                            `<div class="flex flex-wrap items-center justify-between gap-2">` +
+                            `<div>` +
+                            `<div class="text-sm font-bold text-gunmetal flex flex-wrap items-center">${roTag}${job.customerName} — ${job.vehicle}${job.engineDesc ? ` <span class="text-slate-500 font-normal">(${job.engineDesc})</span>` : ''}</div>` +
+                            `<div class="text-xs text-slate-600">${job.date} • ${job.job}</div>` +
+                            `</div>` +
+                            `<div class="flex items-center gap-2">` +
+                            `<button type="button" data-toggle-moved="${job.id}" class="${isMoved ? 'bg-emerald-600 text-white' : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-300'} text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">${isMoved ? '✓ Funds Moved' : 'Mark Funds Moved'}</button>` +
+                            `<button type="button" data-del-job="${job.id}" class="text-xs font-semibold text-red-600 hover:text-red-800 px-2 py-1 cursor-pointer">Delete</button>` +
+                            `</div>` +
+                            `</div>` +
+                            `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">` +
+                            `<div><label class="block text-[10px] font-bold uppercase text-slate-500">Collected ($)</label><input type="number" step="0.01" data-edit-gross="${job.id}" value="${c.gross}" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold"></div>` +
+                            `<div><label class="block text-[10px] font-bold uppercase text-slate-500">Shop Parts Cost ($)</label><input type="number" step="0.01" data-edit-parts="${job.id}" value="${c.parts}" class="w-full rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold"></div>` +
+                            `<div><label class="block text-[10px] font-bold uppercase text-slate-500">Net Profit ($)</label><div class="rounded border border-slate-200 bg-slate-100 px-2.5 py-1 text-xs font-bold text-gunmetal">$${c.net.toFixed(2)}</div></div>` +
+                            `</div>` +
+                            `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">` +
+                            `<div class="bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5"><span class="text-[10px] uppercase font-bold text-red-700 block">Tax (${t}%)</span><span class="font-bold text-red-900">$${c.reserveTaxAmt.toFixed(2)}</span></div>` +
+                            `<div class="bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5"><span class="text-[10px] uppercase font-bold text-amber-800 block">Shop (${s}%)</span><span class="font-bold text-amber-950">$${c.shopAmt.toFixed(2)}</span></div>` +
+                            `<div class="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5"><span class="text-[10px] uppercase font-bold text-emerald-700 block">Take-Home (${h}%)</span><span class="font-bold text-emerald-900">$${c.homeAmt.toFixed(2)}</span></div>` +
+                            `<div class="bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5"><span class="text-[10px] uppercase font-bold text-slate-600 block">Est. SE + Fed</span><span class="font-bold text-slate-800">$${c.estCombinedTax.toFixed(2)}</span></div>` +
+                            `</div>`;
+
+                        financialJobBreakdownList.appendChild(row);
+                    });
+
+                    financialJobBreakdownList.querySelectorAll('[data-edit-gross]').forEach((inp) => {
+                        inp.addEventListener('input', () => {
+                            const id = inp.getAttribute('data-edit-gross');
+                            const target = state.completedJobs.find((j) => j.id === id);
+                            if (target) {
+                                target.grossPaid = parseFloat(inp.value) || 0;
+                                persistState(state);
+                                renderFinancials();
+                                renderJobHistory();
+                            }
+                        });
+                    });
+
+                    financialJobBreakdownList.querySelectorAll('[data-edit-parts]').forEach((inp) => {
+                        inp.addEventListener('input', () => {
+                            const id = inp.getAttribute('data-edit-parts');
+                            const target = state.completedJobs.find((j) => j.id === id);
+                            if (target) {
+                                target.partsCost = parseFloat(inp.value) || 0;
+                                persistState(state);
+                                renderFinancials();
+                                renderJobHistory();
+                            }
+                        });
+                    });
+
+                    financialJobBreakdownList.querySelectorAll('[data-toggle-moved]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-toggle-moved');
+                            const target = state.completedJobs.find((j) => j.id === id);
+                            if (target) {
+                                target.transferred = !target.transferred;
+                                persistState(state);
+                                renderFinancials();
+                            }
+                        });
+                    });
+
+                    financialJobBreakdownList.querySelectorAll('[data-del-job]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-del-job');
+                            state.completedJobs = state.completedJobs.filter((j) => j.id !== id);
+                            persistState(state);
+                            syncYearDropdowns();
+                            renderFinancials();
+                            renderJobHistory();
+                        });
+                    });
                 }
 
                 function renderJobHistory() {
                     updateBadges();
                     if (!jobHistoryList) return;
-                    const q = (historySearchInput && historySearchInput.value.trim().toLowerCase()) || '';
-                    const yearJobs = getYearFilteredJobs();
+                    jobHistoryList.innerHTML = '';
 
-                    const filtered = yearJobs.filter((job) => {
-                        if (!q) return true;
-                        const hay = `ro #${job.roNumber || ''} ${job.customerName} ${job.vehicle} ${job.engineDesc} ${job.job} ${job.date}`.toLowerCase();
-                        return hay.includes(q);
+                    const query = (historySearchInput && historySearchInput.value.trim().toLowerCase()) || '';
+                    const yrJobs = getYearFilteredJobs();
+
+                    const filtered = yrJobs.filter((job) => {
+                        if (!query) return true;
+                        const haystack = [
+                            job.roNumber ? `ro #${job.roNumber}` : '',
+                            job.date,
+                            job.customerName,
+                            job.vehicle,
+                            job.engineDesc,
+                            job.job,
+                            String(job.grossPaid || '')
+                        ].join(' ').toLowerCase();
+                        return haystack.includes(query);
                     });
 
                     if (filtered.length === 0) {
-                        const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
-                        const msg = q
-                            ? `No matching jobs found for "${historySearchInput.value.trim()}"${yrText}.`
-                            : `No completed jobs saved in Job History${yrText}.`;
-                        jobHistoryList.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">${msg}</p>`;
+                        const msg = query
+                            ? `No completed jobs match "${historySearchInput.value.trim()}".`
+                            : 'No completed jobs in Job History yet. Complete a Repair Order or add a completed job under Financials.';
+                        jobHistoryList.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-500">${msg}</div>`;
                         return;
                     }
 
-                    jobHistoryList.innerHTML = '';
                     filtered.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
-                        const yrTag = extractJobYear(job.date) || 'N/A';
-                        const roTag = job.roNumber ? `<span class="text-[11px] font-bold bg-slate-200 text-gunmetal px-2 py-0.5 rounded">RO #${job.roNumber}</span>` : '';
+                        const roBadge = job.roNumber
+                            ? `<span class="bg-gunmetal text-flyerGold text-[10px] font-heading font-bold uppercase px-2 py-0.5 rounded">RO #${job.roNumber}</span>`
+                            : '';
 
-                        const row = document.createElement('div');
-                        row.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                        row.innerHTML =
+                        const card = document.createElement('div');
+                        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                        card.innerHTML =
                             `<div class="space-y-1">` +
                             `<div class="flex flex-wrap items-center gap-2">` +
-                            roTag +
-                            `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${job.customerName} • ${job.vehicle}</span>` +
-                            `<span class="text-[11px] font-semibold text-slate-500">(${job.date} • ${yrTag})</span>` +
+                            `${roBadge}` +
+                            `<span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">${job.date || 'Completed'}</span>` +
+                            `<span class="font-bold text-sm text-gunmetal">${job.customerName || 'Customer'}</span>` +
+                            `<span class="text-xs font-semibold text-slate-700">• ${job.vehicle || 'Vehicle / Equipment'}</span>` +
+                            (job.engineDesc ? `<span class="text-xs text-slate-500">(${job.engineDesc})</span>` : '') +
                             `</div>` +
-                            `<p class="text-xs text-slate-700 font-medium">${job.job}</p>` +
-                            `<p class="text-[11px] text-amber-800 font-semibold">Engine: ${job.engineDesc || 'Not listed'}</p>` +
+                            `<div class="text-xs text-slate-700 font-medium">${job.job || 'Service completed'}</div>` +
                             `</div>` +
-                            `<div class="flex sm:flex-col items-end justify-between gap-2 shrink-0">` +
+                            `<div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">` +
                             `<span class="font-heading text-base font-bold text-gunmetal">$${c.gross.toFixed(2)}</span>` +
-                            `<button type="button" data-del-job="${job.id}" class="text-[11px] font-semibold text-red-700 hover:text-red-900 underline cursor-pointer">Delete</button>` +
+                            `<span class="text-[11px] font-semibold text-emerald-700">Take-Home: $${c.homeAmt.toFixed(2)}</span>` +
                             `</div>`;
-                        jobHistoryList.appendChild(row);
-                    });
-
-                    jobHistoryList.querySelectorAll('[data-del-job]').forEach((btn) => {
-                        btn.addEventListener('click', () => {
-                            deleteCompletedJob(btn.getAttribute('data-del-job'));
-                        });
+                        jobHistoryList.appendChild(card);
                     });
                 }
 
@@ -4349,154 +4693,13 @@
                     historySearchInput.addEventListener('input', renderJobHistory);
                 }
 
-                function syncSplitInputsFromState() {
-                    if (taxPercentInput) taxPercentInput.value = state.taxPercent;
-                    if (shopFeePercentInput) shopFeePercentInput.value = state.shopFeePercent;
-                    if (takeHomePercentInput) takeHomePercentInput.value = state.takeHomePercent;
-                    if (fedBracketSelect) fedBracketSelect.value = String(state.fedBracket || 0.12);
-                }
-
-                function renderFinancials() {
-                    updateBadges();
-                    const taxPct = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
-                    const shopPct = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
-                    const homePct = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
-                    const sumPct = taxPct + shopPct + homePct;
-
-                    if (splitTotalIndicator) {
-                        splitTotalIndicator.textContent = `Total: ${sumPct}%`;
-                        splitTotalIndicator.className = sumPct === 100
-                            ? 'text-xs font-bold text-emerald-700'
-                            : 'text-xs font-bold text-red-700';
-                    }
-
-                    if (finTaxLabel) finTaxLabel.textContent = `Tax Reserve (${taxPct}%)`;
-                    if (finShopLabel) finShopLabel.textContent = `Shop Fees (${shopPct}%)`;
-                    if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Take-Home (${homePct}%)`;
-
-                    const activeJobs = getYearFilteredJobs();
-                    let totalGross = 0;
-                    let totalParts = 0;
-                    let totalNet = 0;
-                    let totalTax = 0;
-                    let totalShop = 0;
-                    let totalHome = 0;
-                    let totalEstSe = 0;
-                    let totalEstFed = 0;
-                    let transferredCount = 0;
-                    let movedAmount = 0;
-                    let remainingAmount = 0;
-
-                    if (financialJobBreakdownList) financialJobBreakdownList.innerHTML = '';
-
-                    if (activeJobs.length === 0) {
-                        if (financialJobBreakdownList) {
-                            const yrLabel = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
-                            financialJobBreakdownList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No completed jobs in the financial ledger${yrLabel}.</p>`;
-                        }
-                    } else {
-                        activeJobs.forEach((job) => {
-                            const c = calculateJobTaxAndSplit(job, state);
-                            totalGross += c.gross;
-                            totalParts += c.parts;
-                            totalNet += c.net;
-                            totalTax += c.reserveTaxAmt;
-                            totalShop += c.shopAmt;
-                            totalHome += c.homeAmt;
-                            totalEstSe += c.estSeTax;
-                            totalEstFed += c.estFedTax;
-
-                            const isMoved = Boolean(job.transferred);
-                            if (isMoved) {
-                                transferredCount += 1;
-                                movedAmount += c.gross;
-                            } else {
-                                remainingAmount += c.gross;
-                            }
-
-                            if (financialJobBreakdownList) {
-                                const card = document.createElement('div');
-                                card.className = isMoved
-                                    ? 'bg-emerald-50/70 border border-emerald-300 rounded-xl p-4 space-y-2.5'
-                                    : 'bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5';
-
-                                const moveBadge = isMoved
-                                    ? '<span class="text-[11px] font-bold bg-emerald-700 text-white px-2 py-0.5 rounded">✓ Moved</span>'
-                                    : '<span class="text-[11px] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded">Unmoved</span>';
-
-                                card.innerHTML =
-                                    `<div class="flex flex-wrap items-center justify-between gap-2">` +
-                                    `<div class="flex flex-wrap items-center gap-2">` +
-                                    `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${job.customerName} • ${job.vehicle}</span>` +
-                                    `<span class="text-xs text-slate-500">(${job.date})</span>` +
-                                    moveBadge +
-                                    `</div>` +
-                                    `<div class="flex items-center gap-3">` +
-                                    `<span class="font-heading text-base font-bold text-gunmetal">Gross: $${c.gross.toFixed(2)}</span>` +
-                                    `<button type="button" data-del-fin="${job.id}" class="text-[11px] font-semibold text-red-700 hover:text-red-900 underline cursor-pointer">Delete</button>` +
-                                    `</div>` +
-                                    `</div>` +
-                                    `<p class="text-xs text-slate-600">${job.job} • Parts Cost: $${c.parts.toFixed(2)} • <strong>Net: $${c.net.toFixed(2)}</strong></p>` +
-                                    `<div class="grid grid-cols-3 gap-2 text-xs pt-1">` +
-                                    `<div class="bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5 text-red-900"><span class="font-semibold">Tax (${taxPct}%):</span> <strong>$${c.reserveTaxAmt.toFixed(2)}</strong></div>` +
-                                    `<div class="bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 text-amber-950"><span class="font-semibold">Shop (${shopPct}%):</span> <strong>$${c.shopAmt.toFixed(2)}</strong></div>` +
-                                    `<div class="bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 text-emerald-950"><span class="font-semibold">Take-Home (${homePct}%):</span> <strong>$${c.homeAmt.toFixed(2)}</strong></div>` +
-                                    `</div>` +
-                                    `<label class="inline-flex items-center gap-2 pt-1 cursor-pointer select-none text-xs font-bold text-gunmetal">` +
-                                    `<input type="checkbox" data-job-transferred="${job.id}" class="w-4 h-4 rounded accent-emerald-700 cursor-pointer" ${isMoved ? 'checked' : ''}>` +
-                                    `<span>Moved / Allocated</span>` +
-                                    `</label>`;
-
-                                financialJobBreakdownList.appendChild(card);
-                            }
-                        });
-
-                        if (financialJobBreakdownList) {
-                            financialJobBreakdownList.querySelectorAll('[data-job-transferred]').forEach((cb) => {
-                                cb.addEventListener('change', () => {
-                                    const jid = cb.getAttribute('data-job-transferred');
-                                    const target = state.completedJobs.find((j) => j.id === jid);
-                                    if (!target) return;
-                                    target.transferred = cb.checked;
-                                    persistState(state);
-                                    renderFinancials();
-                                    setAdminBanner(
-                                        cb.checked
-                                            ? `Marked "${target.customerName} — ${target.vehicle}" as Moved.`
-                                            : `Marked "${target.customerName} — ${target.vehicle}" as Unmoved.`,
-                                        'success'
-                                    );
-                                });
-                            });
-
-                            financialJobBreakdownList.querySelectorAll('[data-del-fin]').forEach((btn) => {
-                                btn.addEventListener('click', () => {
-                                    deleteCompletedJob(btn.getAttribute('data-del-fin'));
-                                });
-                            });
-                        }
-                    }
-
-                    if (finGrossTotal) finGrossTotal.textContent = `$${totalGross.toFixed(2)}`;
-                    if (finPartsReimbTotal) {
-                        finPartsReimbTotal.textContent = `Parts Reimb: $${totalParts.toFixed(2)} • Net: $${totalNet.toFixed(2)}`;
-                    }
-                    if (finTaxTotal) finTaxTotal.textContent = `$${totalTax.toFixed(2)}`;
-                    if (finEstTaxBreakdown) {
-                        finEstTaxBreakdown.textContent = `Est. SE: $${totalEstSe.toFixed(2)} • Fed: $${totalEstFed.toFixed(2)}`;
-                    }
-                    if (finShopTotal) finShopTotal.textContent = `$${totalShop.toFixed(2)}`;
-                    if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${totalHome.toFixed(2)}`;
-
-                    if (finAllocationSummary) {
-                        finAllocationSummary.textContent = `${transferredCount} of ${activeJobs.length} jobs marked Moved • Allocated: $${movedAmount.toFixed(2)} • Remaining to Move: $${remainingAmount.toFixed(2)}`;
-                    }
-                    if (finMovedAmountBadge) finMovedAmountBadge.textContent = `Moved: $${movedAmount.toFixed(2)}`;
-                    if (finRemainingAmountBadge) finRemainingAmountBadge.textContent = `Still to Move: $${remainingAmount.toFixed(2)}`;
-                }
-
                 [taxPercentInput, shopFeePercentInput, takeHomePercentInput].forEach((inp) => {
-                    if (inp) inp.addEventListener('input', renderFinancials);
+                    if (inp) {
+                        inp.addEventListener('input', () => {
+                            updateSplitIndicator();
+                            renderFinancials();
+                        });
+                    }
                 });
 
                 if (fedBracketSelect) {
@@ -4509,54 +4712,57 @@
 
                 if (saveFinanceSplitBtn) {
                     saveFinanceSplitBtn.addEventListener('click', () => {
-                        const taxPct = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
-                        const shopPct = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
-                        const homePct = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
-                        state.taxPercent = taxPct;
-                        state.shopFeePercent = shopPct;
-                        state.takeHomePercent = homePct;
+                        const { t, s, h, sum } = updateSplitIndicator();
+                        if (sum !== 100) {
+                            setAdminBanner(`Split percentages add up to ${sum}%. Set Taxes + Shop Fees + Take-Home to 100% before saving.`, 'error');
+                            return;
+                        }
+                        state.taxPercent = t;
+                        state.shopFeePercent = s;
+                        state.takeHomePercent = h;
                         state.fedBracket = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
                         persistState(state);
                         renderFinancials();
-                        const sum = taxPct + shopPct + homePct;
-                        setAdminBanner(
-                            sum === 100
-                                ? `Saved split: ${taxPct}% Taxes / ${shopPct}% Shop Fees / ${homePct}% Take-Home.`
-                                : `Saved split (${sum}% total—adjust to 100% if needed).`,
-                            sum === 100 ? 'success' : 'error'
-                        );
+                        renderJobHistory();
+                        setAdminBanner(`Saved payout split (${t}% Tax, ${s}% Shop Fees, ${h}% Take-Home).`, 'success');
                     });
                 }
 
                 if (addCompletedJobBtn) {
                     addCompletedJobBtn.addEventListener('click', () => {
-                        const customer = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
-                        const vehicle = formatVehicleTitle((compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment');
-                        const engineDesc = (compEngineInput && compEngineInput.value.trim()) || 'Not listed';
-                        const job = (compJobInput && compJobInput.value.trim()) || 'Completed repair';
-                        const gross = Math.max(0, parseFloat(compGrossInput && compGrossInput.value) || 0);
-                        const partsCost = Math.max(0, parseFloat(compPartsCostInput && compPartsCostInput.value) || 0);
-                        const dateStr = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
+                        const dateVal = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
+                        const custVal = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
+                        const vehVal = formatVehicleTitle(compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment';
+                        const engVal = (compEngineInput && compEngineInput.value.trim()) || '';
+                        const jobVal = (compJobInput && compJobInput.value.trim()) || 'Repair Service';
+                        const grossVal = parseFloat(compGrossInput && compGrossInput.value) || 0;
+                        const partsVal = parseFloat(compPartsCostInput && compPartsCostInput.value) || 0;
 
-                        if (gross <= 0) {
-                            setAdminBanner('Enter an amount collected greater than $0 before saving.', 'error');
+                        if (grossVal <= 0) {
+                            setAdminBanner('Enter the cash amount collected before saving a completed job.', 'error');
                             return;
                         }
 
-                        state.completedJobs.unshift({
-                            id: 'done-' + Date.now(),
+                        const newJob = {
+                            id: 'job-' + Date.now(),
                             roNumber: null,
-                            date: dateStr,
-                            customerName: customer,
+                            date: dateVal,
+                            customerName: custVal,
                             customerEmail: '',
                             customerPhone: '',
-                            vehicle,
-                            engineDesc,
-                            job,
-                            grossPaid: gross,
-                            partsCost,
+                            vehicle: vehVal,
+                            engineDesc: engVal,
+                            job: jobVal,
+                            grossPaid: grossVal,
+                            partsCost: partsVal,
                             transferred: false
-                        });
+                        };
+
+                        state.completedJobs.unshift(newJob);
+                        const jobYear = extractJobYear(dateVal);
+                        if (jobYear && state.selectedYear !== 'all') {
+                            state.selectedYear = jobYear;
+                        }
 
                         persistState(state);
                         syncYearDropdowns();
@@ -4570,38 +4776,38 @@
                         if (compGrossInput) compGrossInput.value = '';
                         if (compPartsCostInput) compPartsCostInput.value = '';
 
-                        setAdminBanner(`Saved completed job for ${customer} ($${gross.toFixed(2)}) in Financials and Job History.`, 'success');
+                        setAdminBanner(`Saved completed job for ${custVal} ($${grossVal.toFixed(2)}) to Financials and Job History.`, 'success');
                     });
                 }
 
                 function syncBayDisplay() {
                     if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = '1 Bay Open Within Shop Hours';
+                            adminBayStatusText.textContent = 'Open Bay Time Available (1 Bay)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Open Slot Available • By Appointment';
-                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-300';
+                            publicBayTitle.textContent = 'Open Bay Time Available • 1-Bay Hobby Shop';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Open 1-bay hobby shop time is available within <strong class="text-white">${state.hoursLabel}</strong>. Submit your request with your availability and I will email your estimate and open times.`;
+                            publicBayDesc.innerHTML = `Openings available within <strong class="text-white">${state.hoursLabel}</strong>. Submit your request and availability below—I will email your estimate and exact open times.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = '1 Bay Full — Booking Future Slots';
+                            adminBayStatusText.textContent = 'Current Bay Full — Next Slots Emailed';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/50 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
-                        if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-500 shrink-0';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Currently Full • Booking Next Openings';
-                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-300';
+                            publicBayTitle.textContent = 'Current Bay Full • Next Slots Emailed';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `The single bay is currently full (<strong class="text-white">${state.hoursLabel}</strong>). Submit your request to get on the list and I will email your estimate and the next open time.`;
+                            publicBayDesc.innerHTML = `Current 1-bay openings are filled (<strong class="text-white">${state.hoursLabel}</strong>). Submit your request below and I will email the next available bay date.`;
                         }
                     } else {
                         if (adminBayStatusText) {
@@ -4615,7 +4821,7 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<strong class="text-flyerGold">${state.hoursLabel}</strong>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
                         }
                     }
                     recalculateQuoteAndReplies();
@@ -4634,7 +4840,7 @@
                         state.bayMode = 'open';
                         persistState(state);
                         syncBayDisplay();
-                        setAdminBanner('Bay status set to Open Bay Available.', 'success');
+                        setAdminBanner('Bay status set to Open Bay Time Available.', 'success');
                     });
                 }
                 if (setBayBookedBtn) {
@@ -4642,24 +4848,27 @@
                         state.bayMode = 'booked';
                         persistState(state);
                         syncBayDisplay();
-                        setAdminBanner('Bay status set to Bay Full / Booked.', 'success');
+                        setAdminBanner('Bay status set to Current Bay Full.', 'success');
                     });
                 }
 
                 if (saveHoursBtn) {
                     saveHoursBtn.addEventListener('click', () => {
-                        const checkedDays = [];
+                        const selectedDays = [];
                         dayCheckboxes.forEach((cb) => {
-                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
+                            if (cb.checked) selectedDays.push(parseInt(cb.value, 10));
                         });
-                        state.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
+                        if (!selectedDays.length) {
+                            setAdminBanner('Select at least one active day before saving hours.', 'error');
+                            return;
+                        }
+                        state.activeDays = selectedDays;
                         state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
                         state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
-                        const customLabel = shopHoursLabelInput && shopHoursLabelInput.value.trim();
-                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
+                        const customLbl = (shopHoursLabelInput && shopHoursLabelInput.value.trim()) || '';
+                        state.hoursLabel = customLbl || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
                         persistState(state);
                         syncHoursUI();
-                        syncBayDisplay();
                         setAdminBanner(`Saved shop hours: ${state.hoursLabel}.`, 'success');
                     });
                 }
@@ -4670,30 +4879,14 @@
                         adminSection.classList.remove('hidden');
                         adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
-                    if (!isAdminUnlocked) {
+                    if (isAdminUnlocked) {
+                        showUnlockedWorkspace();
+                    } else {
                         if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
                         if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
                         setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
-                        if (adminPasscodeInput) setTimeout(() => adminPasscodeInput.focus(), 80);
-                    } else {
-                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        syncYearDropdowns();
-                        syncSplitInputsFromState();
-                        syncRateAndPricingInputsFromState();
-                        syncNotifInputsFromState();
-                        syncHoursUI();
-                        syncBayDisplay();
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        if (!activeQueueId && state.queueItems.length) activeQueueId = state.queueItems[0].id;
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner('Shop RO Board unlocked.', 'success');
+                        if (adminPasscodeInput) setTimeout(() => adminPasscodeInput.focus(), 50);
                     }
                 }
 
@@ -4701,7 +4894,42 @@
                     if (adminSection) adminSection.classList.add('hidden');
                     if (customerView) {
                         customerView.classList.remove('hidden');
-                        customerView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+
+                function showUnlockedWorkspace() {
+                    isAdminUnlocked = true;
+                    if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
+                    if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
+                    if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                    if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+
+                    syncYearDropdowns();
+                    syncSplitInputsFromState();
+                    syncRateAndPricingInputsFromState();
+                    syncNotifInputsFromState();
+                    syncHoursUI();
+                    renderWorkflowStageFilterBar();
+                    renderQuoteQueue();
+                    if (!activeQueueId && state.queueItems.length > 0) {
+                        activeQueueId = state.queueItems[0].id;
+                    }
+                    loadItemIntoEditor(activeQueueId);
+                    renderFinancials();
+                    renderJobHistory();
+                    switchAdminTab(activeAdminTab);
+                    setAdminBanner('Shop RO Board unlocked.', 'success');
+                }
+
+                function attemptUnlock() {
+                    const entered = (adminPasscodeInput && adminPasscodeInput.value.trim()) || '';
+                    if (entered === ADMIN_PASSCODE) {
+                        if (adminPasscodeInput) adminPasscodeInput.value = '';
+                        showUnlockedWorkspace();
+                    } else {
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
+                        setAdminBanner('Incorrect passcode.', 'error');
                     }
                 }
 
@@ -4712,44 +4940,11 @@
                 if (adminQuickLockBtn) {
                     adminQuickLockBtn.addEventListener('click', () => {
                         isAdminUnlocked = false;
-                        if (adminPasscodeInput) adminPasscodeInput.value = '';
                         if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
                         if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
-                        adminQuickLockBtn.classList.add('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
                         setAdminBanner('Shop RO Board locked.', 'neutral');
                     });
-                }
-
-                function attemptUnlock() {
-                    const entered = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
-                    if (entered === ADMIN_PASSCODE) {
-                        isAdminUnlocked = true;
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        syncYearDropdowns();
-                        syncSplitInputsFromState();
-                        syncRateAndPricingInputsFromState();
-                        syncNotifInputsFromState();
-                        syncHoursUI();
-                        syncBayDisplay();
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        if (!activeQueueId && state.queueItems.length) activeQueueId = state.queueItems[0].id;
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner('Shop RO Board unlocked.', 'success');
-                    } else {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
-                        setAdminBanner('Incorrect passcode.', 'error');
-                        if (adminPasscodeInput) {
-                            adminPasscodeInput.value = '';
-                            adminPasscodeInput.focus();
-                        }
-                    }
                 }
 
                 if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', attemptUnlock);
@@ -4762,7 +4957,7 @@
                     });
                 }
 
-                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentHandleInput].forEach((el) => {
+                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentMethodSelect, paymentHandleInput].forEach((el) => {
                     if (el) {
                         el.addEventListener('input', () => {
                             if (el === baseLaborRateInput && estLaborRateInput) {
@@ -4774,22 +4969,19 @@
                             if (el === appointmentSlotInput && estSlotInput) {
                                 estSlotInput.value = appointmentSlotInput.value;
                             }
-                            emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
                             renderServiceLines(getActiveItem());
                             renderQuoteQueue();
-                            renderEstimateTab();
+                            if (activeAdminTab === 'estimate') renderEstimateTab();
+                        });
+                        el.addEventListener('change', () => {
+                            recalculateQuoteAndReplies();
+                            renderServiceLines(getActiveItem());
+                            renderQuoteQueue();
+                            if (activeAdminTab === 'estimate') renderEstimateTab();
                         });
                     }
                 });
-
-                if (paymentMethodSelect) {
-                    paymentMethodSelect.addEventListener('change', () => {
-                        emailBodyManuallyEdited = false;
-                        recalculateQuoteAndReplies();
-                        renderEstimateTab();
-                    });
-                }
 
                 if (copyEstimateReplyBtn && estimateReplyText) {
                     copyEstimateReplyBtn.addEventListener('click', () => {
@@ -4798,7 +4990,6 @@
                                 copiedEstimateBadge.classList.remove('hidden');
                                 setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 2000);
                             }
-                            setAdminBanner('Copied itemized estimate & open slot reply.', 'success');
                         });
                     });
                 }
@@ -4810,22 +5001,22 @@
                                 copiedCompleteBadge.classList.remove('hidden');
                                 setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 2000);
                             }
-                            setAdminBanner('Copied job complete & pickup reply.', 'success');
                         });
                     });
                 }
 
-                // Initial hydration
+                // Initialize NHTSA vPIC dropdowns & shop state
+                populateYearDropdown();
+                loadVpicMakesDropdown();
+                syncOtherServiceField();
                 syncYearDropdowns();
                 syncSplitInputsFromState();
                 syncRateAndPricingInputsFromState();
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
-                syncOtherServiceField();
-                resetDisclaimerBox();
-                refreshRequestPreview();
                 updateBadges();
+                refreshRequestPreview();
             }
 
             if (document.readyState === 'loading') {
@@ -4836,4 +5027,4 @@
         })();
     </script>
 </body>
-                                </html>
+    </html>

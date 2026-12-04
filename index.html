@@ -48,6 +48,25 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #printableEstimateSheet, #printableEstimateSheet * {
+                visibility: visible !important;
+            }
+            #printableEstimateSheet {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                background: #FFFFFF !important;
+                color: #12161D !important;
+                padding: 24px !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
@@ -436,7 +455,7 @@
         </section>
     </main>
 
-    <!-- Shop Repair Order Board, Multi-Line Estimate Builder, DVI, Financials & History (Passcode: 0189) -->
+    <!-- Shop Repair Order Board, Estimate & Email Tabs, DVI, Financials & History (Passcode: 0189) -->
     <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-8 sm:py-12 border-t-4 border-flyerGold">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -479,7 +498,7 @@
             <!-- Passcode Gate -->
             <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Unlock to manage Repair Orders, multi-line quotes, inspections, financials, and job history.</p>
+                <p class="text-xs text-slate-300">Unlock to manage Repair Orders, customer estimates &amp; emails, inspections, financials, and job history.</p>
                 <div class="flex gap-2">
                     <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
                     <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
@@ -497,6 +516,9 @@
                     <div class="flex flex-wrap gap-2">
                         <button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
                             Workflow &amp; ROs (<span id="tabQueueCount">0</span>)
+                        </button>
+                        <button id="tabEstimateBtn" type="button" data-admin-tab="estimate" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+                            Estimate &amp; Email
                         </button>
                         <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
                             Financials (<span id="tabFinancialsCount">0</span>)
@@ -660,6 +682,9 @@
                                     </div>
 
                                     <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                        <button id="openEstimateFromRoBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+                                            Open Estimate Tab
+                                        </button>
                                         <button id="copyResearchPromptBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                             Copy for Research
                                         </button>
@@ -866,7 +891,214 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: Financials & Completed Jobs Ledger -->
+                <!-- TAB 2: Dedicated Estimate Generator & Email Sub-Tab -->
+                <div id="adminTabEstimate" class="hidden space-y-5">
+                    <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Request-Driven Quote &amp; Direct Delivery</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">Customer Estimate Builder</h3>
+                                <p class="text-xs text-slate-500">Uses all request form details and your labor rate to build a clean estimate and email it directly to the customer.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="estRoSelect" class="text-xs font-bold uppercase text-slate-600">Repair Order:</label>
+                                <select id="estRoSelect" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-gunmetal cursor-pointer">
+                                    <option value="">No open ROs yet</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Tabs Inside Estimate Tab: Estimate vs. Email -->
+                        <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-fit">
+                            <button id="estSubTabBuilderBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-gunmetal text-flyerGold cursor-pointer">
+                                Estimate Sheet
+                            </button>
+                            <button id="estSubTabEmailBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-transparent text-slate-700 hover:bg-white cursor-pointer">
+                                Email Tab (<span id="estEmailRecipientBadge">No email</span>)
+                            </button>
+                        </div>
+
+                        <!-- SUB-TAB A: Detailed Estimate Builder & Printable Sheet -->
+                        <div id="estSubPanelBuilder" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- Left Column: Labor Rate, Request Info & Line Items -->
+                            <div class="lg:col-span-6 space-y-4">
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                                    <h4 class="font-heading text-sm font-bold uppercase text-gunmetal">1. Your Labor Rate &amp; Estimate Controls</h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label for="estLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Your Labor Rate ($/hr)</label>
+                                            <input id="estLaborRateInput" type="number" step="5" min="0" value="85" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-gunmetal">
+                                        </div>
+                                        <div>
+                                            <label for="estFlatAdjInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Parts / Shop Adj ($)</label>
+                                            <input id="estFlatAdjInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-gunmetal">
+                                        </div>
+                                        <div>
+                                            <label for="estSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Bay Time</label>
+                                            <input id="estSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-gunmetal">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="estTechNotesInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Notes / Scope Details for Customer</label>
+                                        <input id="estTechNotesInput" type="text" placeholder="e.g., Customer supplies pads/rotors; includes hub cleanup & torque check" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-gunmetal">
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h4 class="font-heading text-sm font-bold uppercase text-gunmetal">2. Estimate Labor Lines</h4>
+                                        <button id="estAddLineBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+                                            + Add Labor Line
+                                        </button>
+                                    </div>
+                                    <div id="estLinesEditorContainer" class="space-y-2"></div>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                                    <h4 class="font-heading text-sm font-bold uppercase text-gunmetal">3. Request Form Details Captured</h4>
+                                    <div id="estRequestDetailsBox" class="text-xs text-slate-700 space-y-1 bg-white border border-slate-200 rounded-lg p-3 font-mono">
+                                        Select or submit a Repair Order to view request details.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Clean Customer Estimate Preview & Actions -->
+                            <div class="lg:col-span-6 space-y-3">
+                                <div id="printableEstimateSheet" class="border-2 border-gunmetal rounded-2xl p-5 bg-white text-gunmetal space-y-4">
+                                    <div class="flex items-start justify-between gap-3 border-b-2 border-gunmetal pb-3">
+                                        <div>
+                                            <h4 class="font-heading text-xl font-bold uppercase text-gunmetal">Thompson's Repair Clinic</h4>
+                                            <p class="text-[11px] text-slate-600">Charles City, IA • 1-Bay Hobby Shop • By Appointment</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span id="estSheetRoBadge" class="inline-block bg-gunmetal text-flyerGold font-heading text-xs font-bold uppercase px-2.5 py-1 rounded">ESTIMATE • RO #101</span>
+                                            <p id="estSheetDate" class="text-[11px] text-slate-500 mt-1"></p>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-200">
+                                        <div>
+                                            <p class="text-[10px] font-bold uppercase text-slate-400">Customer</p>
+                                            <p id="estSheetCustName" class="font-bold text-gunmetal">—</p>
+                                            <p id="estSheetCustEmail" class="text-slate-600 font-mono text-[11px]">—</p>
+                                            <p id="estSheetCustPhone" class="text-slate-600 text-[11px]">—</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] font-bold uppercase text-slate-400">Vehicle / Equipment &amp; Engine</p>
+                                            <p id="estSheetVehicle" class="font-bold text-gunmetal">—</p>
+                                            <p id="estSheetEngine" class="text-slate-600 text-[11px]">—</p>
+                                            <p id="estSheetAvail" class="text-emerald-800 font-semibold text-[11px]">—</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-xs space-y-1">
+                                        <p><strong class="text-gunmetal">Requested Service:</strong> <span id="estSheetJobNeeded">—</span></p>
+                                        <p><strong class="text-gunmetal">Parts Status &amp; Notes:</strong> <span id="estSheetPartsInfo">—</span></p>
+                                        <p><strong class="text-gunmetal">Offered Bay Slot:</strong> <span id="estSheetSlot" class="font-semibold text-amber-800">—</span></p>
+                                    </div>
+
+                                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                                        <table class="w-full text-xs text-left">
+                                            <thead class="bg-gunmetal text-white font-heading uppercase text-[11px]">
+                                                <tr>
+                                                    <th class="py-2 px-3">Labor / Service Line</th>
+                                                    <th class="py-2 px-2 text-right">Hrs</th>
+                                                    <th class="py-2 px-2 text-right">Rate</th>
+                                                    <th class="py-2 px-3 text-right">Amount</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="estSheetLinesBody" class="divide-y divide-slate-200"></tbody>
+                                        </table>
+                                    </div>
+
+                                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5 text-xs">
+                                        <div class="flex justify-between text-slate-600">
+                                            <span>Labor Subtotal (<span id="estSheetTotalHours">0.00</span> hrs @ $<span id="estSheetRateVal">85.00</span>/hr)</span>
+                                            <span id="estSheetLaborSubtotal" class="font-semibold">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-slate-600">
+                                            <span>Parts / Shop Adjustment</span>
+                                            <span id="estSheetFlatAdj" class="font-semibold">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between items-baseline border-t border-slate-300 pt-2">
+                                            <span class="font-heading text-sm font-bold uppercase text-gunmetal">Estimated Total</span>
+                                            <span id="estSheetGrandTotal" class="font-heading text-2xl font-bold text-gunmetal">$0.00</span>
+                                        </div>
+                                    </div>
+
+                                    <p id="estSheetTechNoteDisplay" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-950 rounded-lg p-2.5"></p>
+
+                                    <div class="text-[11px] text-slate-500 border-t border-slate-200 pt-2.5 space-y-0.5">
+                                        <p><strong class="text-slate-700">Payment:</strong> Cash upon pickup only.</p>
+                                        <p><strong class="text-slate-700">Pickup &amp; Parts:</strong> Pick up within 24 hours of completion notice ($50/day storage fee after 24 hours). Customer-supplied parts carry no shop defect/warranty liability.</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button id="estGoToEmailTabBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
+                                        Send via Email Tab →
+                                    </button>
+                                    <button id="estCopyEstimateBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
+                                        Copy Estimate Text
+                                    </button>
+                                    <button id="estPrintBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
+                                        Print / Save PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUB-TAB B: Direct Customer Email Sender -->
+                        <div id="estSubPanelEmail" class="hidden space-y-4">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Send Estimate Straight to Customer Email</h4>
+                                        <p class="text-xs text-slate-600">Pre-filled from the request form's supplied email address, request details, and your labor rate.</p>
+                                    </div>
+                                    <span id="estEmailDeliveryStatus" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Ready</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="estEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Email (To)</label>
+                                        <input id="estEmailToInput" type="email" placeholder="customer@example.com" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-semibold text-gunmetal">
+                                    </div>
+                                    <div>
+                                        <label for="estEmailSubjectInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Email Subject</label>
+                                        <input id="estEmailSubjectInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-gunmetal">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label for="estEmailBodyTextarea" class="block text-[11px] font-bold uppercase text-slate-600">Estimate Email Body</label>
+                                        <button id="estRegenerateEmailBtn" type="button" class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer">
+                                            Refresh from Current Labor Rate &amp; Request
+                                        </button>
+                                    </div>
+                                    <textarea id="estEmailBodyTextarea" rows="13" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-xs font-mono leading-relaxed text-gunmetal"></textarea>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                                    <p class="text-[11px] text-slate-500">
+                                        If a Web3Forms key is saved in Email &amp; Push Endpoints, it sends automatically in the background; otherwise it opens your email client pre-addressed to the customer and copies the estimate.
+                                    </p>
+                                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                        <button id="estCopyEmailBodyBtn" type="button" class="bg-slate-200 hover:bg-slate-300 text-gunmetal font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer">
+                                            Copy Email
+                                        </button>
+                                        <button id="estSendEmailDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
+                                            ✉ Send Estimate Email
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Financials & Completed Jobs Ledger -->
                 <div id="adminTabFinancials" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -982,7 +1214,7 @@
                     </div>
                 </div>
 
-                <!-- TAB 3: Job History (Saved Completed Jobs Reference + Search) -->
+                <!-- TAB 4: Job History (Saved Completed Jobs Reference + Search) -->
                 <div id="adminTabHistory" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
@@ -1035,7 +1267,7 @@
     <script>
         (function () {
             const ADMIN_PASSCODE = '0189';
-            const STORAGE_KEY = 'trc_shop_settings_v24';
+            const STORAGE_KEY = 'trc_shop_settings_v25';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
@@ -1200,7 +1432,8 @@
                     roNumber: roNum,
                     stage,
                     serviceLines: lines,
-                    dvi
+                    dvi,
+                    estimateNotes: typeof item.estimateNotes === 'string' ? item.estimateNotes : ''
                 };
             }
 
@@ -1258,15 +1491,11 @@
             function loadSavedState() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY)
+                        || localStorage.getItem('trc_shop_settings_v24')
                         || localStorage.getItem('trc_shop_settings_v23')
                         || localStorage.getItem('trc_shop_settings_v22')
                         || localStorage.getItem('trc_shop_settings_v21')
-                        || localStorage.getItem('trc_shop_settings_v20')
-                        || localStorage.getItem('trc_shop_settings_v19')
-                        || localStorage.getItem('trc_shop_settings_v18')
-                        || localStorage.getItem('trc_shop_settings_v17')
-                        || localStorage.getItem('trc_shop_settings_v16')
-                        || localStorage.getItem('trc_shop_settings_v15');
+                        || localStorage.getItem('trc_shop_settings_v20');
                     if (!raw) return getDefaultState();
                     return sanitizeState(JSON.parse(raw));
                 } catch (e) {
@@ -1355,6 +1584,8 @@
                 let stageFilter = 'all';
                 let isAdminUnlocked = false;
                 let activeAdminTab = 'queue';
+                let activeEstimateSubTab = 'builder';
+                let emailBodyManuallyEdited = false;
 
                 const customerView = document.getElementById('customerView');
                 const serviceRequestForm = document.getElementById('serviceRequestForm');
@@ -1403,9 +1634,55 @@
                 const tabFinancialsCount = document.getElementById('tabFinancialsCount');
                 const tabHistoryCount = document.getElementById('tabHistoryCount');
                 const adminTabQueue = document.getElementById('adminTabQueue');
+                const adminTabEstimate = document.getElementById('adminTabEstimate');
                 const adminTabFinancials = document.getElementById('adminTabFinancials');
                 const adminTabHistory = document.getElementById('adminTabHistory');
                 const createNewRoBtn = document.getElementById('createNewRoBtn');
+                const openEstimateFromRoBtn = document.getElementById('openEstimateFromRoBtn');
+
+                // Estimate & Email Tab elements
+                const estRoSelect = document.getElementById('estRoSelect');
+                const estSubTabBuilderBtn = document.getElementById('estSubTabBuilderBtn');
+                const estSubTabEmailBtn = document.getElementById('estSubTabEmailBtn');
+                const estEmailRecipientBadge = document.getElementById('estEmailRecipientBadge');
+                const estSubPanelBuilder = document.getElementById('estSubPanelBuilder');
+                const estSubPanelEmail = document.getElementById('estSubPanelEmail');
+                const estLaborRateInput = document.getElementById('estLaborRateInput');
+                const estFlatAdjInput = document.getElementById('estFlatAdjInput');
+                const estSlotInput = document.getElementById('estSlotInput');
+                const estTechNotesInput = document.getElementById('estTechNotesInput');
+                const estAddLineBtn = document.getElementById('estAddLineBtn');
+                const estLinesEditorContainer = document.getElementById('estLinesEditorContainer');
+                const estRequestDetailsBox = document.getElementById('estRequestDetailsBox');
+                const estSheetRoBadge = document.getElementById('estSheetRoBadge');
+                const estSheetDate = document.getElementById('estSheetDate');
+                const estSheetCustName = document.getElementById('estSheetCustName');
+                const estSheetCustEmail = document.getElementById('estSheetCustEmail');
+                const estSheetCustPhone = document.getElementById('estSheetCustPhone');
+                const estSheetVehicle = document.getElementById('estSheetVehicle');
+                const estSheetEngine = document.getElementById('estSheetEngine');
+                const estSheetAvail = document.getElementById('estSheetAvail');
+                const estSheetJobNeeded = document.getElementById('estSheetJobNeeded');
+                const estSheetPartsInfo = document.getElementById('estSheetPartsInfo');
+                const estSheetSlot = document.getElementById('estSheetSlot');
+                const estSheetLinesBody = document.getElementById('estSheetLinesBody');
+                const estSheetTotalHours = document.getElementById('estSheetTotalHours');
+                const estSheetRateVal = document.getElementById('estSheetRateVal');
+                const estSheetLaborSubtotal = document.getElementById('estSheetLaborSubtotal');
+                const estSheetFlatAdj = document.getElementById('estSheetFlatAdj');
+                const estSheetGrandTotal = document.getElementById('estSheetGrandTotal');
+                const estSheetTechNoteDisplay = document.getElementById('estSheetTechNoteDisplay');
+                const estGoToEmailTabBtn = document.getElementById('estGoToEmailTabBtn');
+                const estCopyEstimateBtn = document.getElementById('estCopyEstimateBtn');
+                const estPrintBtn = document.getElementById('estPrintBtn');
+
+                const estEmailDeliveryStatus = document.getElementById('estEmailDeliveryStatus');
+                const estEmailToInput = document.getElementById('estEmailToInput');
+                const estEmailSubjectInput = document.getElementById('estEmailSubjectInput');
+                const estRegenerateEmailBtn = document.getElementById('estRegenerateEmailBtn');
+                const estEmailBodyTextarea = document.getElementById('estEmailBodyTextarea');
+                const estCopyEmailBodyBtn = document.getElementById('estCopyEmailBodyBtn');
+                const estSendEmailDirectBtn = document.getElementById('estSendEmailDirectBtn');
 
                 const setBayApptBtn = document.getElementById('setBayApptBtn');
                 const setBayOpenBtn = document.getElementById('setBayOpenBtn');
@@ -1904,6 +2181,13 @@
                     });
                 }
 
+                if (openEstimateFromRoBtn) {
+                    openEstimateFromRoBtn.addEventListener('click', () => {
+                        switchAdminTab('estimate');
+                        renderEstimateTab();
+                    });
+                }
+
                 if (createNewRoBtn) {
                     createNewRoBtn.addEventListener('click', () => {
                         const roNum = state.nextRoNumber++;
@@ -1925,6 +2209,7 @@
                             partsNote: '',
                             availabilityNote: 'By appointment',
                             disclaimerAck: true,
+                            estimateNotes: '',
                             serviceLines: [{
                                 id: 'line-' + Date.now(),
                                 title: 'General Repair / Inspection',
@@ -1943,6 +2228,7 @@
                         state.queueItems.unshift(newEntry);
                         stageFilter = 'all';
                         activeQueueId = newId;
+                        emailBodyManuallyEdited = false;
                         persistState(state);
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
@@ -2034,6 +2320,482 @@
                         : 'Email Customer';
                     [replyEstimateDirectBtn, replyCompleteDirectBtn].forEach((btn) => {
                         if (btn) btn.textContent = btnLabel;
+                    });
+                }
+
+                function buildEstimateEmailPayload(item) {
+                    const calc = computeItemTotals(item);
+                    const custName = (item && item.customerName) || 'there';
+                    const roNum = (item && item.roNumber) || '101';
+                    const vehicleClean = formatVehicleTitle(item && item.vehicle);
+                    const engineRaw = (item && item.engineDesc && item.engineDesc !== 'Engine not listed') ? item.engineDesc.trim() : '';
+                    const engineSpecRaw = (item && item.engineSpec) ? item.engineSpec.trim() : '';
+                    const engineDisplay = engineRaw
+                        ? `${engineRaw.replace(/^\[|\]$/g, '')}${engineSpecRaw ? ` (${engineSpecRaw})` : ''}`
+                        : (engineSpecRaw || 'Not specified');
+                    const jobNeeded = (item && item.job) || 'Requested service';
+                    const partsStatus = (item && item.partsStatus) || 'Customer-supplied parts';
+                    const partsNote = (item && item.partsNote) ? item.partsNote.trim() : '';
+                    const availNote = (item && item.availabilityNote) ? item.availabilityNote.trim() : 'Flexible';
+                    const slotVal = (item && item.slot && item.slot.trim()) || (appointmentSlotInput && appointmentSlotInput.value.trim()) || 'To be confirmed';
+                    const techNotes = (item && item.estimateNotes && item.estimateNotes.trim()) || '';
+
+                    const activeLines = calc.computedLines.filter((l) => l.status !== 'declined');
+                    const linesFormatted = activeLines.length
+                        ? activeLines.map((l) =>
+                            `  - ${l.title}: ${l.hrs.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr (${l.diff.label} ${l.diff.mult}x) = $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Pending]' : ''}`
+                        ).join('\n')
+                        : `  - Labor Estimate: $0.00`;
+
+                    const flatLine = calc.flatAdj !== 0
+                        ? `  - Parts / Shop Adjustment: ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}\n`
+                        : '';
+
+                    const notesLine = techNotes ? `\n• Shop Notes: ${techNotes}` : '';
+
+                    const subject = `Estimate (RO #${roNum}) — Thompson's Repair Clinic • ${vehicleClean}`;
+                    const body =
+                        `Hello ${custName},\n\n` +
+                        `Here is your detailed estimate from Thompson's Repair Clinic based on your service request:\n\n` +
+                        `--- REQUEST DETAILS ---\n` +
+                        `• RO Number: #${roNum}\n` +
+                        `• Customer: ${custName}\n` +
+                        `• Phone: ${(item && item.phone) || 'Not provided'}\n` +
+                        `• Vehicle / Equipment: ${vehicleClean}\n` +
+                        `• Engine / Specs: ${engineDisplay}\n` +
+                        `• Service Requested: ${jobNeeded}\n` +
+                        `• Parts Status: ${partsStatus}${partsNote ? ` (${partsNote})` : ''}\n` +
+                        `• Your Availability: ${availNote}\n\n` +
+                        `--- LABOR ESTIMATE (RATE: $${calc.baseRate.toFixed(2)}/HR) ---\n` +
+                        `${linesFormatted}\n` +
+                        `${flatLine}` +
+                        `• Estimated Total: $${calc.total.toFixed(2)}\n` +
+                        `• Offered Bay Slot: ${slotVal} (Hours: ${state.hoursLabel})${notesLine}\n\n` +
+                        `--- SHOP TERMS ---\n` +
+                        `• Payment: Cash upon pickup only.\n` +
+                        `• Pickup & Storage: Please pick up within 24 hours of completion notice ($50/day storage fee after 24 hours unless arranged ahead).\n` +
+                        `• Customer Parts: Shop is not responsible for defects, misboxed parts, or premature failure.\n\n` +
+                        `Reply to this email to confirm this bay time or suggest another time that works for you.\n\n` +
+                        `Thank you,\n` +
+                        `Tim Thompson\n` +
+                        `Thompson's Repair Clinic • Charles City, IA`;
+
+                    return { subject, body, total: calc.total };
+                }
+
+                function renderEstimateTab() {
+                    const active = getActiveItem();
+
+                    if (estRoSelect) {
+                        estRoSelect.innerHTML = '';
+                        if (state.queueItems.length === 0) {
+                            const opt = document.createElement('option');
+                            opt.value = '';
+                            opt.textContent = 'No open ROs — click "+ New Walk-In RO"';
+                            estRoSelect.appendChild(opt);
+                        } else {
+                            state.queueItems.forEach((q) => {
+                                const opt = document.createElement('option');
+                                opt.value = q.id;
+                                opt.textContent = `RO #${q.roNumber} • ${q.customerName} — ${formatVehicleTitle(q.vehicle)}`;
+                                if (active && q.id === active.id) opt.selected = true;
+                                estRoSelect.appendChild(opt);
+                            });
+                        }
+                    }
+
+                    const customerEmail = extractCustomerEmail(active);
+                    if (estEmailRecipientBadge) {
+                        estEmailRecipientBadge.textContent = customerEmail || 'No email';
+                    }
+
+                    if (!active) {
+                        if (estRequestDetailsBox) estRequestDetailsBox.textContent = 'No active Repair Order selected. Submit a request on the main page or create a new RO.';
+                        if (estLinesEditorContainer) estLinesEditorContainer.innerHTML = '';
+                        if (estSheetLinesBody) estSheetLinesBody.innerHTML = '<tr><td colspan="4" class="py-4 px-3 text-center text-slate-400">No service lines</td></tr>';
+                        if (estSheetGrandTotal) estSheetGrandTotal.textContent = '$0.00';
+                        if (estEmailToInput) estEmailToInput.value = '';
+                        if (estEmailSubjectInput) estEmailSubjectInput.value = '';
+                        if (estEmailBodyTextarea) estEmailBodyTextarea.value = '';
+                        return;
+                    }
+
+                    const calc = computeItemTotals(active);
+                    if (estLaborRateInput && document.activeElement !== estLaborRateInput) {
+                        estLaborRateInput.value = String(calc.baseRate);
+                    }
+                    if (estFlatAdjInput && document.activeElement !== estFlatAdjInput) {
+                        estFlatAdjInput.value = String(calc.flatAdj);
+                    }
+                    if (estSlotInput && document.activeElement !== estSlotInput) {
+                        estSlotInput.value = active.slot || (appointmentSlotInput ? appointmentSlotInput.value : '');
+                    }
+                    if (estTechNotesInput && document.activeElement !== estTechNotesInput) {
+                        estTechNotesInput.value = active.estimateNotes || '';
+                    }
+
+                    const vehicleClean = formatVehicleTitle(active.vehicle);
+                    const engineFull = `${active.engineDesc || 'Not listed'}${active.engineSpec ? ` (${active.engineSpec})` : ''}`;
+
+                    if (estRequestDetailsBox) {
+                        estRequestDetailsBox.innerHTML =
+                            `<div><strong>Customer:</strong> ${active.customerName || '—'}</div>` +
+                            `<div><strong>Email:</strong> ${customerEmail || 'Not provided'}</div>` +
+                            `<div><strong>Phone:</strong> ${active.phone || 'Not provided'}</div>` +
+                            `<div><strong>Vehicle / Equip:</strong> ${vehicleClean}</div>` +
+                            `<div><strong>Engine / Specs:</strong> ${engineFull}</div>` +
+                            `<div><strong>Job Needed:</strong> ${active.job || '—'}</div>` +
+                            `<div><strong>Parts Status:</strong> ${active.partsStatus || '—'}${active.partsNote ? ` (${active.partsNote})` : ''}</div>` +
+                            `<div><strong>Availability:</strong> ${active.availabilityNote || '—'}</div>`;
+                    }
+
+                    if (estLinesEditorContainer) {
+                        estLinesEditorContainer.innerHTML = '';
+                        active.serviceLines.forEach((ln, idx) => {
+                            const diff = getDifficultyMultiplier(ln.difficulty);
+                            const lineAmt = (Math.max(0, Number(ln.hours) || 0) * calc.baseRate * diff.mult).toFixed(2);
+                            const row = document.createElement('div');
+                            row.className = 'bg-white border border-slate-300 rounded-lg p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2';
+                            row.innerHTML =
+                                `<span class="text-[11px] font-bold text-slate-400 shrink-0">#${idx + 1}</span>` +
+                                `<input type="text" data-est-line-title="${ln.id}" value="${String(ln.title || '').replace(/"/g, '&quot;')}" class="flex-1 min-w-[140px] rounded border border-slate-300 px-2 py-1 text-xs font-semibold text-gunmetal">` +
+                                `<input type="number" step="0.25" min="0" data-est-line-hrs="${ln.id}" value="${ln.hours}" class="w-20 rounded border border-slate-300 px-2 py-1 text-xs font-bold text-gunmetal text-right" title="Hours">` +
+                                `<span class="text-[11px] font-bold text-gunmetal shrink-0 w-16 text-right">$${lineAmt}</span>` +
+                                (active.serviceLines.length > 1
+                                    ? `<button type="button" data-est-del-line="${ln.id}" class="text-xs font-bold text-red-700 hover:text-red-900 px-1.5 cursor-pointer">✕</button>`
+                                    : '');
+                            estLinesEditorContainer.appendChild(row);
+                        });
+
+                        estLinesEditorContainer.querySelectorAll('[data-est-line-title]').forEach((inp) => {
+                            inp.addEventListener('input', () => {
+                                const id = inp.getAttribute('data-est-line-title');
+                                const target = active.serviceLines.find((l) => l.id === id);
+                                if (target) {
+                                    target.title = inp.value;
+                                    if (active.serviceLines[0] && active.serviceLines[0].id === id) {
+                                        active.job = inp.value || 'Repair / Service';
+                                    }
+                                    emailBodyManuallyEdited = false;
+                                    recalculateQuoteAndReplies();
+                                    renderEstimateTab();
+                                    persistState(state);
+                                }
+                            });
+                        });
+
+                        estLinesEditorContainer.querySelectorAll('[data-est-line-hrs]').forEach((inp) => {
+                            inp.addEventListener('input', () => {
+                                const id = inp.getAttribute('data-est-line-hrs');
+                                const target = active.serviceLines.find((l) => l.id === id);
+                                if (target) {
+                                    target.hours = Math.max(0, parseFloat(inp.value) || 0);
+                                    emailBodyManuallyEdited = false;
+                                    recalculateQuoteAndReplies();
+                                    renderEstimateTab();
+                                    persistState(state);
+                                }
+                            });
+                        });
+
+                        estLinesEditorContainer.querySelectorAll('[data-est-del-line]').forEach((btn) => {
+                            btn.addEventListener('click', () => {
+                                const id = btn.getAttribute('data-est-del-line');
+                                active.serviceLines = active.serviceLines.filter((l) => l.id !== id);
+                                emailBodyManuallyEdited = false;
+                                recalculateQuoteAndReplies();
+                                renderEstimateTab();
+                                persistState(state);
+                            });
+                        });
+                    }
+
+                    // Populate printable/visual estimate sheet
+                    if (estSheetRoBadge) estSheetRoBadge.textContent = `ESTIMATE • RO #${active.roNumber}`;
+                    if (estSheetDate) estSheetDate.textContent = `Date: ${new Date().toLocaleDateString()}`;
+                    if (estSheetCustName) estSheetCustName.textContent = active.customerName || 'Customer';
+                    if (estSheetCustEmail) estSheetCustEmail.textContent = customerEmail || 'No email provided';
+                    if (estSheetCustPhone) estSheetCustPhone.textContent = active.phone ? `Phone: ${active.phone}` : '';
+                    if (estSheetVehicle) estSheetVehicle.textContent = vehicleClean;
+                    if (estSheetEngine) estSheetEngine.textContent = `Engine: ${engineFull}`;
+                    if (estSheetAvail) estSheetAvail.textContent = `Availability: ${active.availabilityNote || 'By appointment'}`;
+                    if (estSheetJobNeeded) estSheetJobNeeded.textContent = active.job || 'Requested service';
+                    if (estSheetPartsInfo) estSheetPartsInfo.textContent = `${active.partsStatus || 'Customer-supplied parts'}${active.partsNote ? ` — ${active.partsNote}` : ''}`;
+                    if (estSheetSlot) estSheetSlot.textContent = (estSlotInput && estSlotInput.value.trim()) || active.slot || 'To be confirmed';
+
+                    if (estSheetLinesBody) {
+                        estSheetLinesBody.innerHTML = '';
+                        const activeLines = calc.computedLines.filter((l) => l.status !== 'declined');
+                        if (activeLines.length === 0) {
+                            estSheetLinesBody.innerHTML = '<tr><td colspan="4" class="py-3 px-3 text-slate-400 text-center">No active labor lines</td></tr>';
+                        } else {
+                            activeLines.forEach((ln) => {
+                                const effectiveRate = calc.baseRate * ln.diff.mult;
+                                const tr = document.createElement('tr');
+                                tr.innerHTML =
+                                    `<td class="py-2 px-3 font-medium text-gunmetal">${ln.title} <span class="text-[10px] text-slate-400">(${ln.diff.label})</span></td>` +
+                                    `<td class="py-2 px-2 text-right font-mono">${ln.hrs.toFixed(2)}</td>` +
+                                    `<td class="py-2 px-2 text-right font-mono">$${effectiveRate.toFixed(2)}</td>` +
+                                    `<td class="py-2 px-3 text-right font-bold font-mono">$${ln.lineTotal.toFixed(2)}</td>`;
+                                estSheetLinesBody.appendChild(tr);
+                            });
+                        }
+                    }
+
+                    if (estSheetTotalHours) estSheetTotalHours.textContent = calc.approvedHours.toFixed(2);
+                    if (estSheetRateVal) estSheetRateVal.textContent = calc.baseRate.toFixed(2);
+                    if (estSheetLaborSubtotal) estSheetLaborSubtotal.textContent = `$${calc.approvedSubtotal.toFixed(2)}`;
+                    if (estSheetFlatAdj) {
+                        estSheetFlatAdj.textContent = calc.flatAdj >= 0
+                            ? `$${calc.flatAdj.toFixed(2)}`
+                            : `-$${Math.abs(calc.flatAdj).toFixed(2)}`;
+                    }
+                    if (estSheetGrandTotal) estSheetGrandTotal.textContent = `$${calc.total.toFixed(2)}`;
+
+                    if (estSheetTechNoteDisplay) {
+                        const nText = (active.estimateNotes || '').trim();
+                        if (nText) {
+                            estSheetTechNoteDisplay.textContent = `Shop Notes: ${nText}`;
+                            estSheetTechNoteDisplay.classList.remove('hidden');
+                        } else {
+                            estSheetTechNoteDisplay.classList.add('hidden');
+                        }
+                    }
+
+                    // Sync Email sub-tab fields
+                    const payload = buildEstimateEmailPayload(active);
+                    if (estEmailToInput && document.activeElement !== estEmailToInput) {
+                        estEmailToInput.value = customerEmail;
+                    }
+                    if (estEmailSubjectInput && document.activeElement !== estEmailSubjectInput) {
+                        estEmailSubjectInput.value = payload.subject;
+                    }
+                    if (estEmailBodyTextarea && !emailBodyManuallyEdited && document.activeElement !== estEmailBodyTextarea) {
+                        estEmailBodyTextarea.value = payload.body;
+                    }
+                }
+
+                function switchEstimateSubTab(subKey) {
+                    activeEstimateSubTab = subKey;
+                    const isEmail = subKey === 'email';
+                    if (estSubPanelBuilder) estSubPanelBuilder.classList.toggle('hidden', isEmail);
+                    if (estSubPanelEmail) estSubPanelEmail.classList.toggle('hidden', !isEmail);
+
+                    if (estSubTabBuilderBtn) {
+                        estSubTabBuilderBtn.className = !isEmail
+                            ? 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-gunmetal text-flyerGold cursor-pointer'
+                            : 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-transparent text-slate-700 hover:bg-white cursor-pointer';
+                    }
+                    if (estSubTabEmailBtn) {
+                        estSubTabEmailBtn.className = isEmail
+                            ? 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-gunmetal text-flyerGold cursor-pointer'
+                            : 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-transparent text-slate-700 hover:bg-white cursor-pointer';
+                    }
+                    renderEstimateTab();
+                }
+
+                if (estSubTabBuilderBtn) estSubTabBuilderBtn.addEventListener('click', () => switchEstimateSubTab('builder'));
+                if (estSubTabEmailBtn) estSubTabEmailBtn.addEventListener('click', () => switchEstimateSubTab('email'));
+                if (estGoToEmailTabBtn) estGoToEmailTabBtn.addEventListener('click', () => switchEstimateSubTab('email'));
+
+                if (estRoSelect) {
+                    estRoSelect.addEventListener('change', () => {
+                        if (!estRoSelect.value) return;
+                        emailBodyManuallyEdited = false;
+                        loadItemIntoEditor(estRoSelect.value);
+                        renderEstimateTab();
+                    });
+                }
+
+                if (estLaborRateInput) {
+                    estLaborRateInput.addEventListener('input', () => {
+                        const rateVal = Math.max(0, parseFloat(estLaborRateInput.value) || 0);
+                        state.baseLaborRate = rateVal;
+                        if (baseLaborRateInput) baseLaborRateInput.value = String(rateVal);
+                        emailBodyManuallyEdited = false;
+                        recalculateQuoteAndReplies();
+                        renderServiceLines(getActiveItem());
+                        renderQuoteQueue();
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
+
+                if (estFlatAdjInput) {
+                    estFlatAdjInput.addEventListener('input', () => {
+                        const adjVal = parseFloat(estFlatAdjInput.value) || 0;
+                        const active = getActiveItem();
+                        if (active) active.flatAdjustment = adjVal;
+                        if (flatAdjustmentInput) flatAdjustmentInput.value = String(adjVal);
+                        emailBodyManuallyEdited = false;
+                        recalculateQuoteAndReplies();
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
+
+                if (estSlotInput) {
+                    estSlotInput.addEventListener('input', () => {
+                        const active = getActiveItem();
+                        if (active) active.slot = estSlotInput.value;
+                        if (appointmentSlotInput) appointmentSlotInput.value = estSlotInput.value;
+                        emailBodyManuallyEdited = false;
+                        recalculateQuoteAndReplies();
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
+
+                if (estTechNotesInput) {
+                    estTechNotesInput.addEventListener('input', () => {
+                        const active = getActiveItem();
+                        if (active) active.estimateNotes = estTechNotesInput.value;
+                        emailBodyManuallyEdited = false;
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
+
+                if (estAddLineBtn) {
+                    estAddLineBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
+                        if (!active) {
+                            setAdminBanner('Select or create a Repair Order first.', 'error');
+                            return;
+                        }
+                        active.serviceLines.push({
+                            id: 'line-' + Date.now(),
+                            title: 'Additional Labor / Repair',
+                            hours: 1.0,
+                            difficulty: 'easy',
+                            status: 'approved',
+                            partNote: ''
+                        });
+                        emailBodyManuallyEdited = false;
+                        recalculateQuoteAndReplies();
+                        renderServiceLines(active);
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
+
+                if (estCopyEstimateBtn) {
+                    estCopyEstimateBtn.addEventListener('click', () => {
+                        const active = getActiveItem();
+                        if (!active) return;
+                        const payload = buildEstimateEmailPayload(active);
+                        copyToClipboard(payload.body, () => {
+                            setAdminBanner(`Copied estimate for RO #${active.roNumber} to clipboard.`, 'success');
+                        });
+                    });
+                }
+
+                if (estPrintBtn) {
+                    estPrintBtn.addEventListener('click', () => {
+                        window.print();
+                    });
+                }
+
+                if (estEmailBodyTextarea) {
+                    estEmailBodyTextarea.addEventListener('input', () => {
+                        emailBodyManuallyEdited = true;
+                    });
+                }
+
+                if (estRegenerateEmailBtn) {
+                    estRegenerateEmailBtn.addEventListener('click', () => {
+                        emailBodyManuallyEdited = false;
+                        renderEstimateTab();
+                        if (estEmailDeliveryStatus) {
+                            estEmailDeliveryStatus.textContent = 'Refreshed';
+                            estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900';
+                        }
+                    });
+                }
+
+                if (estCopyEmailBodyBtn && estEmailBodyTextarea) {
+                    estCopyEmailBodyBtn.addEventListener('click', () => {
+                        copyToClipboard(estEmailBodyTextarea.value, () => {
+                            setAdminBanner('Copied estimate email text to clipboard.', 'success');
+                        });
+                    });
+                }
+
+                if (estSendEmailDirectBtn) {
+                    estSendEmailDirectBtn.addEventListener('click', async () => {
+                        const active = getActiveItem();
+                        const toEmail = (estEmailToInput && estEmailToInput.value.trim()) || extractCustomerEmail(active);
+                        const subj = (estEmailSubjectInput && estEmailSubjectInput.value.trim()) || 'Repair Estimate — Thompson\'s Repair Clinic';
+                        const bodyText = (estEmailBodyTextarea && estEmailBodyTextarea.value.trim()) || '';
+
+                        if (!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
+                            if (estEmailDeliveryStatus) {
+                                estEmailDeliveryStatus.textContent = 'Valid Email Required';
+                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-800';
+                            }
+                            setAdminBanner('Enter a valid customer email address in the Email tab before sending.', 'error');
+                            if (estEmailToInput) estEmailToInput.focus();
+                            return;
+                        }
+
+                        if (!bodyText) {
+                            setAdminBanner('Estimate email body cannot be empty.', 'error');
+                            return;
+                        }
+
+                        if (active) {
+                            active.replyContact = toEmail;
+                            if (roEditEmailInput) roEditEmailInput.value = toEmail;
+                            active.stage = 'quoted';
+                            if (roStageSelect) roStageSelect.value = 'quoted';
+                            persistState(state);
+                            renderWorkflowStageFilterBar();
+                            renderQuoteQueue();
+                        }
+
+                        copyToClipboard(bodyText, () => {});
+
+                        const key = (state.web3formsKey || '').trim();
+                        let directSent = false;
+
+                        if (key) {
+                            estSendEmailDirectBtn.disabled = true;
+                            estSendEmailDirectBtn.textContent = 'Sending...';
+                            try {
+                                const res = await fetch('https://api.web3forms.com/submit', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                                    body: JSON.stringify({
+                                        access_key: key,
+                                        to_email: toEmail,
+                                        replyto: state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL,
+                                        subject: subj,
+                                        from_name: "Thompson's Repair Clinic",
+                                        message: bodyText
+                                    })
+                                });
+                                directSent = res.ok;
+                            } catch (err) {
+                                directSent = false;
+                            }
+                            estSendEmailDirectBtn.disabled = false;
+                            estSendEmailDirectBtn.textContent = '✉ Send Estimate Email';
+                        }
+
+                        if (directSent) {
+                            if (estEmailDeliveryStatus) {
+                                estEmailDeliveryStatus.textContent = `Sent to ${toEmail}`;
+                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+                            }
+                            setAdminBanner(`Sent estimate email directly to ${toEmail} and marked RO #${active ? active.roNumber : ''} as Estimate Sent.`, 'success');
+                        } else {
+                            if (estEmailDeliveryStatus) {
+                                estEmailDeliveryStatus.textContent = `Opened Mail for ${toEmail}`;
+                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900';
+                            }
+                            window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`;
+                            setAdminBanner(`Opened email to ${toEmail} with estimate ready to send (also copied to clipboard).`, 'success');
+                        }
                     });
                 }
 
@@ -2155,6 +2917,7 @@
 
                 function syncRateAndPricingInputsFromState() {
                     if (baseLaborRateInput) baseLaborRateInput.value = state.baseLaborRate;
+                    if (estLaborRateInput) estLaborRateInput.value = state.baseLaborRate;
                     if (easyMultInput) easyMultInput.value = state.easyMult;
                     if (moderateMultInput) moderateMultInput.value = state.moderateMult;
                     if (hardMultInput) hardMultInput.value = state.hardMult;
@@ -2181,11 +2944,12 @@
                         active.slotTime = slotCalendarTimeInput ? slotCalendarTimeInput.value : active.slotTime;
                         active.slot = appointmentSlotInput ? appointmentSlotInput.value.trim() : active.slot;
                         active.bookingLink = bookingLinkInput ? bookingLinkInput.value.trim() : active.bookingLink;
+                        if (estTechNotesInput) active.estimateNotes = estTechNotesInput.value;
                     }
 
                     const ok = persistState(state);
                     if (ok) {
-                        setAdminBanner(customMsg || 'Saved all Repair Orders, shop settings, financials, and job history.', 'success');
+                        setAdminBanner(customMsg || 'Saved all Repair Orders, estimates, shop settings, financials, and job history.', 'success');
                     } else {
                         setAdminBanner('Could not write to browser storage.', 'error');
                     }
@@ -2206,7 +2970,7 @@
                         saveAllCurrentShopData();
                         const payload = {
                             app: 'ThompsonsRepairClinic',
-                            version: 24,
+                            version: 25,
                             exportedAt: new Date().toISOString(),
                             data: state
                         };
@@ -2241,6 +3005,7 @@
                                 state = sanitizeState(rawData);
                                 persistState(state);
                                 activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                                emailBodyManuallyEdited = false;
 
                                 syncYearDropdowns();
                                 syncSplitInputsFromState();
@@ -2251,6 +3016,7 @@
                                 renderWorkflowStageFilterBar();
                                 renderQuoteQueue();
                                 loadItemIntoEditor(activeQueueId);
+                                renderEstimateTab();
                                 renderFinancials();
                                 renderJobHistory();
                                 setAdminBanner(`Restored backup from "${file.name}".`, 'success');
@@ -2428,9 +3194,11 @@
                             : 'admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer';
                     });
                     if (adminTabQueue) adminTabQueue.classList.toggle('hidden', tabKey !== 'queue');
+                    if (adminTabEstimate) adminTabEstimate.classList.toggle('hidden', tabKey !== 'estimate');
                     if (adminTabFinancials) adminTabFinancials.classList.toggle('hidden', tabKey !== 'financials');
                     if (adminTabHistory) adminTabHistory.classList.toggle('hidden', tabKey !== 'history');
 
+                    if (tabKey === 'estimate') renderEstimateTab();
                     if (tabKey === 'financials') renderFinancials();
                     if (tabKey === 'history') renderJobHistory();
                 }
@@ -2474,7 +3242,9 @@
                                         active.slotTime = t24 || active.slotTime;
                                         active.slot = chosen;
                                     }
+                                    emailBodyManuallyEdited = false;
                                     recalculateQuoteAndReplies();
+                                    renderEstimateTab();
                                     persistState(state);
                                     setAdminBanner(`Set offered slot "${chosen}" on active RO.`, 'success');
                                 }
@@ -2668,6 +3438,7 @@
                             partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
                             availabilityNote: availText,
                             disclaimerAck: true,
+                            estimateNotes: '',
                             serviceLines: [{
                                 id: 'line-' + Date.now(),
                                 title: jobTitle,
@@ -2687,10 +3458,12 @@
                         const summaryText = buildCustomerRequestSummary();
                         state.queueItems.unshift(newEntry);
                         activeQueueId = newId;
+                        emailBodyManuallyEdited = false;
                         persistState(state);
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(newId);
+                        renderEstimateTab();
 
                         if (submitRequestBtn) {
                             submitRequestBtn.disabled = true;
@@ -2862,6 +3635,7 @@
                         renderServiceLines(null);
                         renderDviChecklist(null);
                         recalculateQuoteAndReplies();
+                        renderEstimateTab();
                         return;
                     }
 
@@ -2897,6 +3671,7 @@
                     renderDviChecklist(item);
                     renderQuoteQueue();
                     recalculateQuoteAndReplies();
+                    renderEstimateTab();
                 }
 
                 function renderQuoteQueue() {
@@ -2940,6 +3715,7 @@
                             `<p class="text-[11px] ${isSelected ? 'text-emerald-300' : 'text-emerald-700'} font-medium truncate">${availLine}</p>`;
 
                         btn.addEventListener('click', () => {
+                            emailBodyManuallyEdited = false;
                             loadItemIntoEditor(item.id);
                             setAdminBanner(`Loaded RO #${item.roNumber} (${item.customerName} — ${formatVehicleTitle(item.vehicle)}).`, 'success');
                         });
@@ -2977,12 +3753,14 @@
                         const idx = state.queueItems.findIndex((q) => q.id === active.id);
                         if (idx !== -1) state.queueItems.splice(idx, 1);
                         activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                        emailBodyManuallyEdited = false;
 
                         persistState(state);
                         syncYearDropdowns();
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
                         setAdminBanner(`Completed RO #${active.roNumber} for ${active.customerName} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
@@ -3288,6 +4066,7 @@
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
                     } else {
@@ -3330,6 +4109,7 @@
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
                         switchAdminTab(activeAdminTab);
@@ -3476,17 +4256,21 @@
                 ].forEach((el) => {
                     if (el) {
                         el.addEventListener('input', () => {
+                            emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
                             const active = getActiveItem();
                             if (active) renderServiceLines(active);
                             renderQuoteQueue();
+                            renderEstimateTab();
                             persistState(state);
                         });
                         el.addEventListener('change', () => {
+                            emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
                             const active = getActiveItem();
                             if (active) renderServiceLines(active);
                             renderQuoteQueue();
+                            renderEstimateTab();
                             persistState(state);
                         });
                     }
@@ -3525,6 +4309,7 @@
                 renderWorkflowStageFilterBar();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
+                renderEstimateTab();
                 renderFinancials();
                 renderJobHistory();
             }
@@ -3547,4 +4332,4 @@
         })();
     </script>
 </body>
-                        </html>
+                                                                                                       </html>

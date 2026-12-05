@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -9,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+        // Tailwind design tokens matching Thompson's Repair Clinic industrial aesthetic
         tailwind.config = {
             theme: {
                 extend: {
@@ -31,6 +33,7 @@
         }
     </script>
     <style>
+        /* Subtle brushed steel and gold radial glow for hero section */
         .steel-texture {
             background-color: #12161D;
             background-image:
@@ -43,11 +46,13 @@
                     transparent 3px
                 );
         }
+        /* Metallic title treatment */
         .metallic-title {
             background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 55%, #94A3B8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Clean printable estimate view */
         @media print {
             body * {
                 visibility: hidden !important;
@@ -71,7 +76,7 @@
 </head>
 <body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
 
-    <!-- Shared SVG Gradients -->
+    <!-- Shared SVG Gradients for Shield & Tool Emblems -->
     <svg class="w-0 h-0 absolute" aria-hidden="true">
         <defs>
             <linearGradient id="shieldMetal" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
@@ -119,7 +124,7 @@
                 </svg>
                 <div>
                     <span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none text-white">Thompson's Repair Clinic</span>
-                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City • 1-Bay Hobby Shop</span>
+                    <span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City &bull; 1-Bay Hobby Shop</span>
                 </div>
             </a>
 
@@ -143,7 +148,7 @@
 
     <!-- Customer Facing Main Content -->
     <main id="customerView">
-        <!-- Streamlined Hero -->
+        <!-- Hero & 1-Bay Status Strip -->
         <section class="steel-texture text-shopChalk py-10 sm:py-12 border-b border-brushedSteel">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -155,7 +160,7 @@
                             <span class="text-flyerGold">Skip</span> the shop prices, keep the quality.
                         </p>
                         <p class="text-xs sm:text-sm text-concreteGray">
-                            Brakes • Suspension • Tune-Ups • Diagnostics • Small Engines • Charles City Area
+                            Brakes &bull; Suspension &bull; Tune-Ups &bull; Diagnostics &bull; Small Engines &bull; Charles City Area
                         </p>
                     </div>
 
@@ -199,13 +204,13 @@
                         <span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0"></span>
                         <div class="space-y-0.5">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Hobby Shop</span>
+                                <span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only &bull; 1-Bay Hobby Shop</span>
                                 <span id="publicHoursPill" class="text-xs font-semibold bg-gunmetal text-slate-200 border border-slate-600 px-2.5 py-0.5 rounded-full">
-                                    Mon – Fri: 4:00 PM – 10:00 PM
+                                    Mon &ndash; Fri: 4:00 PM &ndash; 10:00 PM
                                 </span>
                             </div>
                             <p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
-                                Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.
+                                Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</span>). Share your availability and vehicle or small engine details here&mdash;I will email you an estimate and open bay times.
                             </p>
                         </div>
                     </div>
@@ -231,33 +236,33 @@
                 <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
                     <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Auto &amp; Light Repair</h3>
                     <ul class="text-sm text-slate-200 space-y-1.5">
-                        <li>• Brakes (Pads, Rotors, Calipers, Bearings)</li>
-                        <li>• Shocks, Struts &amp; Suspension</li>
-                        <li>• Alternators, Starters &amp; Batteries</li>
-                        <li>• Oil Changes, Belts &amp; Tune-Ups</li>
-                        <li>• Check Engine OBD-II Diagnostics</li>
+                        <li>&bull; Brakes (Pads, Rotors, Calipers, Bearings)</li>
+                        <li>&bull; Shocks, Struts &amp; Suspension</li>
+                        <li>&bull; Alternators, Starters &amp; Batteries</li>
+                        <li>&bull; Oil Changes, Belts &amp; Tune-Ups</li>
+                        <li>&bull; Check Engine OBD-II Diagnostics</li>
                     </ul>
                 </div>
 
                 <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
                     <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Small Engines</h3>
                     <ul class="text-sm text-slate-200 space-y-1.5">
-                        <li>• Push Mowers, Riders &amp; Garden Tractors</li>
-                        <li>• Snowblowers, Tillers &amp; Generators</li>
-                        <li>• Carburetor Cleaning &amp; Fuel Lines</li>
-                        <li>• No-Start Troubleshooting &amp; Tune-Ups</li>
-                        <li>• Blades, Belts &amp; Seasonal Prep</li>
+                        <li>&bull; Push Mowers, Riders &amp; Garden Tractors</li>
+                        <li>&bull; Snowblowers, Tillers &amp; Generators</li>
+                        <li>&bull; Carburetor Cleaning &amp; Fuel Lines</li>
+                        <li>&bull; No-Start Troubleshooting &amp; Tune-Ups</li>
+                        <li>&bull; Blades, Belts &amp; Seasonal Prep</li>
                     </ul>
                 </div>
 
                 <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
                     <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Booking Process</h3>
                     <ul class="text-sm text-slate-200 space-y-1.5">
-                        <li>• Submit your request online (no texting)</li>
-                        <li>• Include your email &amp; general availability</li>
-                        <li>• Bring your parts—no retail parts markup</li>
-                        <li>• Receive your labor estimate &amp; open times via email</li>
-                        <li>• Pay cash upon pickup</li>
+                        <li>&bull; Submit your request online (email follow-up)</li>
+                        <li>&bull; Include your email &amp; general availability</li>
+                        <li>&bull; Bring your parts&mdash;no retail parts markup</li>
+                        <li>&bull; Receive your labor estimate &amp; open times via email</li>
+                        <li>&bull; Pay cash upon pickup</li>
                     </ul>
                 </div>
             </div>
@@ -274,8 +279,8 @@
                     <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
                         <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Hours</h3>
                         <div id="publicHoursCardList" class="text-sm text-slate-200 space-y-1">
-                            <p><strong class="text-flyerGold">Monday – Friday:</strong> 4:00 PM – 10:00 PM</p>
-                            <p><strong class="text-slate-400">Saturday – Sunday:</strong> Closed / Special Request Only</p>
+                            <p><strong class="text-flyerGold">Monday &ndash; Friday:</strong> 4:00 PM &ndash; 10:00 PM</p>
+                            <p><strong class="text-slate-400">Saturday &ndash; Sunday:</strong> Closed / Special Request Only</p>
                         </div>
                         <p class="text-xs text-concreteGray pt-1">
                             1-bay hobby shop by appointment only.
@@ -303,6 +308,7 @@
                         <img
                             src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
                             alt="QR code for Thompson's Repair Clinic website"
+                            onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/12161D?text=TRC+QR';"
                             class="w-20 h-20 rounded-lg bg-white p-1 border border-flyerGold shrink-0"
                         >
                         <div class="space-y-0.5">
@@ -334,7 +340,7 @@
                         Request Service
                     </h2>
                     <p class="text-concreteGray text-sm">
-                        Online requests only—I will <strong class="text-white">email your labor estimate and available bay times</strong> once reviewed.
+                        Online requests only&mdash;I will <strong class="text-white">email your labor estimate and available bay times</strong> once reviewed.
                     </p>
                 </div>
                 <button id="clearIntakeBtn" type="button" class="text-xs font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
@@ -350,7 +356,7 @@
                             <input id="custNameInput" name="customer_name" type="text" placeholder="Customer name" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                         <div>
-                            <label for="custPhoneInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Phone Number (Voice Only)</label>
+                            <label for="custPhoneInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Phone Number (Optional)</label>
                             <input id="custPhoneInput" name="phone_number" type="tel" placeholder="(641) 555-0199" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                         </div>
                     </div>
@@ -376,6 +382,29 @@
                         </div>
                     </div>
 
+                    <!-- Flat-Rate Maintenance Preset Selector (Customer-Supplied Parts — Labor + Standard Consumables) -->
+                    <div>
+                        <label for="flatRatePresetSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Flat-Rate Maintenance Preset (Customer-Supplied Parts &mdash; Labor + Standard Consumables)</label>
+                        <select id="flatRatePresetSelect" name="flat_rate_preset" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+                            <option value="">-- Custom / Hourly Repair or Diagnostic (No Flat-Rate Preset) --</option>
+                            <option value="air_cabin_filter">Engine or Cabin Air Filter Swap &mdash; $20.00 (Labor + Consumables)</option>
+                            <option value="front_wipers">Wiper Blade Replacement (Front Pair) &mdash; $20.00 (Labor + Consumables)</option>
+                            <option value="fluid_tire_check">Basic Fluid Top-Off &amp; Tire Pressure Check &mdash; $20.00 (Labor + Consumables)</option>
+                            <option value="plugs_4cyl">Spark Plug Replacement (4-Cylinder / Easy Access) &mdash; $65.00 (Labor + Consumables)</option>
+                            <option value="plugs_v6_v8">Spark Plug Replacement (V6 / V8 / Tight Access) &mdash; $125.00 (Labor + Consumables)</option>
+                            <option value="small_engine_tune_basic">Small-Engine Plug, Air Filter &amp; Basic Check &mdash; $35.00 (Labor + Consumables)</option>
+                        </select>
+                    </div>
+
+                    <!-- Preset Pricing & Scope Box -->
+                    <div id="presetDetailsBox" class="bg-gunmetal border border-brushedSteel border-l-4 border-l-flyerGold rounded-xl p-3.5 space-y-1">
+                        <div class="text-xs text-slate-200"><strong class="text-white">Selected Pricing Mode:</strong> <span id="presetTitleText" class="text-flyerGold font-semibold">Custom / Hourly Labor Quote</span></div>
+                        <div id="presetPriceText" class="font-heading text-base font-bold text-flyerGold">Quoted per job / labor hours</div>
+                        <p id="presetScopeText" class="text-xs text-concreteGray leading-relaxed">
+                            Standard shop consumables (rags, cleaners, lubricants, disposal) are rolled into flat-rate maintenance presets. Extra fluid beyond basic top-off, heavy rust, seized/broken hardware, or stripped threads may add time/charges with approval.
+                        </p>
+                    </div>
+
                     <div>
                         <label for="custJobSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Repair / Service Needed</label>
                         <select id="custJobSelect" name="job_needed" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
@@ -393,7 +422,7 @@
                         <div>
                             <label for="custPartsStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Parts Status</label>
                             <select id="custPartsStatusSelect" name="parts_status" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
-                                <option value="Yes — Have customer-supplied parts on hand">Yes — Have parts on hand</option>
+                                <option value="Yes — Have customer-supplied parts on hand">Yes &mdash; Have parts on hand</option>
                                 <option value="Need fitment check before ordering parts">Need fitment check before ordering</option>
                                 <option value="Not sure what parts are needed yet">Not sure what parts are needed</option>
                             </select>
@@ -409,7 +438,7 @@
                         <input id="custPartsNoteInput" name="notes_and_symptoms" type="text" placeholder="Parts on hand, symptoms, or notes" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
                     </div>
 
-                    <!-- Required Disclaimer Ticker Box -->
+                    <!-- Required Policy & Disclaimer Box -->
                     <div id="disclaimerTickerBox" class="bg-gunmetal border border-flyerGold/50 rounded-xl p-3.5 space-y-2">
                         <label for="disclaimerAckCheckbox" class="flex items-start gap-3 cursor-pointer select-none">
                             <input
@@ -420,7 +449,7 @@
                                 class="mt-0.5 w-4 h-4 rounded accent-flyerGold cursor-pointer shrink-0"
                             >
                             <span class="text-xs text-slate-200 leading-relaxed">
-                                <strong class="text-flyerGold">Shop Policy Agreement:</strong> By appointment in a 1-bay shop, <strong class="text-white">cash upon pickup only</strong>, <strong class="text-white">$50/day storage fee</strong> after 24 hours of completion notice, and <strong class="text-white">no shop warranty or defect liability on customer-supplied parts</strong>.
+                                <strong class="text-flyerGold">Shop Policy Agreement:</strong> Communication is via <strong class="text-white">email</strong>, flat-rate presets cover <strong class="text-white">labor + standard shop consumables</strong> for customer-supplied parts, <strong class="text-white">cash upon pickup only</strong>, <strong class="text-white">$50/day storage fee</strong> after 24 hours of completion notice, and <strong class="text-white">no shop warranty or defect liability on customer-supplied parts</strong>.
                             </span>
                         </label>
                         <p id="disclaimerWarningMsg" class="hidden text-xs font-semibold text-amber-300 pl-7">
@@ -482,6 +511,14 @@
                     <button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
                         Export Tax CSV
                     </button>
+                    <!-- TRC Emblem Lock Button -->
+                    <button id="trcLockConsoleBtn" type="button" aria-label="Lock TRC Admin Console" class="hidden inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-white border border-flyerGold/70 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 38 38" aria-hidden="true">
+                            <path d="M19 2 L34 8 V19 C34 28.5 27.5 34.5 19 36.5 C10.5 34.5 4 28.5 4 19 V8 Z" fill="#1f2430" stroke="#f2b705" stroke-width="2.2"/>
+                            <path d="M13 24 L24 13 M21 12 L26 17 M12 21 L17 26" stroke="#e03c31" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                        <span>TRC Lock Admin</span>
+                    </button>
                     <button id="adminQuickLockBtn" type="button" class="hidden bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
                         Lock
                     </button>
@@ -534,7 +571,6 @@
 
                 <!-- TAB 1: Workflow Board & Itemized RO Builder -->
                 <div id="adminTabQueue" class="space-y-5">
-                    <!-- Bay Status + Collapsible Hours & Alert Settings -->
                     <div class="bg-white text-gunmetal rounded-2xl p-4 sm:p-5 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
@@ -649,7 +685,6 @@
 
                     <!-- RO Queue List + Itemized RO Editor -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <!-- Left Rail: Repair Orders -->
                         <div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
                             <div class="flex items-center justify-between">
                                 <h3 class="font-heading text-base font-bold uppercase text-white">Repair Orders</h3>
@@ -658,9 +693,7 @@
                             <div id="quoteQueueList" class="space-y-2.5"></div>
                         </div>
 
-                        <!-- Right Workspace: Active Repair Order Ticket -->
                         <div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-4 sm:p-6 space-y-5">
-                            <!-- RO Header + Stage Switcher -->
                             <div class="border-b border-slate-200 pb-4 space-y-3">
                                 <div class="flex flex-wrap items-start justify-between gap-3">
                                     <div class="space-y-1">
@@ -674,7 +707,7 @@
                                                 <option value="ready">5. Ready for Pickup</option>
                                             </select>
                                             <button id="advanceStageBtn" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-[11px] px-2.5 py-1 rounded-lg cursor-pointer">
-                                                Next Stage →
+                                                Next Stage &rarr;
                                             </button>
                                         </div>
                                         <h3 id="activeJobTitle" class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">No Active Repair Orders</h3>
@@ -692,19 +725,17 @@
                                             Save RO
                                         </button>
                                         <button id="markJobCompleteBtn" type="button" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
-                                            ✓ Complete &amp; Invoice
+                                            &checkmark; Complete &amp; Invoice
                                         </button>
                                     </div>
                                 </div>
 
-                                <!-- Repeat Customer History Match Banner -->
                                 <div id="repeatCustomerBanner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-950 space-y-1">
-                                    <div class="font-bold uppercase tracking-wider text-amber-800">★ Repeat Customer History Found</div>
+                                    <div class="font-bold uppercase tracking-wider text-amber-800">&starf; Repeat Customer History Found</div>
                                     <div id="repeatCustomerDetails" class="text-slate-700"></div>
                                 </div>
                             </div>
 
-                            <!-- Editable Customer & Vehicle Info Strip (Great for Walk-in ROs or Edits) -->
                             <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
                                 <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
                                     Customer, Vehicle &amp; Intake Details
@@ -737,7 +768,6 @@
                                 </div>
                             </details>
 
-                            <!-- Itemized Service Lines & Canned Jobs Builder -->
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
@@ -764,15 +794,14 @@
                                 <div id="roServiceLinesContainer" class="space-y-2.5"></div>
                             </div>
 
-                            <!-- Shop Rate, Flat Adjustment & Slot Scheduling -->
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                                 <div>
                                     <label for="baseLaborRateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Rate ($/hr)</label>
                                     <input id="baseLaborRateInput" type="number" step="5" value="85" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
                                 </div>
                                 <div>
-                                    <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat Adj ($ +/-)</label>
-                                    <input id="flatAdjustmentInput" type="number" step="5" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
+                                    <label for="flatAdjustmentInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Flat / Preset Adj ($ +/-)</label>
+                                    <input id="flatAdjustmentInput" type="number" step="0.01" value="0" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold">
                                 </div>
                                 <div>
                                     <label for="slotCalendarDateInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Bay Date</label>
@@ -780,11 +809,11 @@
                                 </div>
                                 <div>
                                     <label for="slotCalendarTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Bay Time</label>
-                                    <input id="slotCalendarTimeInput" type="time" value="16:30" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                    <input id="slotCalendarTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label for="appointmentSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Appointment Slot</label>
-                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
+                                    <input id="appointmentSlotInput" type="text" placeholder="Thu, Dec 3 &bull; 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label for="paymentMethodSelect" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Payment Policy</label>
@@ -794,7 +823,6 @@
                                 </div>
                             </div>
 
-                            <!-- 6-Point Digital Vehicle Inspection (DVI) Checklist -->
                             <details class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                                 <summary class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
                                     <span>6-Point Quick Inspection Checklist (Green / Yellow / Red)</span>
@@ -806,10 +834,9 @@
                                 </div>
                             </details>
 
-                            <!-- Difficulty Multipliers & Optional Fields -->
                             <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
-                                <summary class="font-bold uppercase tracking-wider cursor-pointer text-gunmetal">Difficulty Multipliers &amp; Extra Notes</summary>
-                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-3">
+                                <summary class="font-bold uppercase tracking-wider cursor-pointer text-gunmetal">Difficulty Multipliers, Consumables &amp; Extra Notes</summary>
+                                <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 mt-3">
                                     <div>
                                         <label for="easyMultInput" class="block text-[10px] font-bold uppercase">Easy</label>
                                         <input id="easyMultInput" type="number" step="0.05" value="1.0" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
@@ -830,10 +857,13 @@
                                         <label for="paymentHandleInput" class="block text-[10px] font-bold uppercase">Payment Note</label>
                                         <input id="paymentHandleInput" type="text" placeholder="Cash only" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
                                     </div>
+                                    <div>
+                                        <label for="roConsumablesNoteInput" class="block text-[10px] font-bold uppercase">Consumables Note</label>
+                                        <input id="roConsumablesNoteInput" type="text" placeholder="Standard consumables" class="w-full rounded border border-slate-300 px-2 py-1 bg-white">
+                                    </div>
                                 </div>
                             </details>
 
-                            <!-- RO Total Summary Banner -->
                             <div class="bg-gunmetal text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                                 <div class="space-y-0.5">
                                     <span class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Approved Repair Order Labor Total</span>
@@ -846,7 +876,6 @@
                                 </div>
                             </div>
 
-                            <!-- Customer Reply Target & Email Templates -->
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs">
                                     <span class="font-bold uppercase text-slate-600">Customer Reply Target:</span>
@@ -908,7 +937,6 @@
                             </div>
                         </div>
 
-                        <!-- Sub-Tabs Inside Estimate Tab: Estimate vs. Email -->
                         <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200 w-fit">
                             <button id="estSubTabBuilderBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-gunmetal text-flyerGold cursor-pointer">
                                 Estimate Sheet
@@ -918,9 +946,7 @@
                             </button>
                         </div>
 
-                        <!-- SUB-TAB A: Detailed Estimate Builder & Printable Sheet -->
                         <div id="estSubPanelBuilder" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                            <!-- Left Column: Labor Rate, Request Info & Line Items -->
                             <div class="lg:col-span-6 space-y-4">
                                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                                     <h4 class="font-heading text-sm font-bold uppercase text-gunmetal">1. Your Labor Rate &amp; Estimate Controls</h4>
@@ -935,7 +961,7 @@
                                         </div>
                                         <div>
                                             <label for="estSlotInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Offered Bay Time</label>
-                                            <input id="estSlotInput" type="text" placeholder="Thu, Dec 3 • 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-gunmetal">
+                                            <input id="estSlotInput" type="text" placeholder="Thu, Dec 3 &bull; 4:30 PM" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-gunmetal">
                                         </div>
                                     </div>
                                     <div>
@@ -962,16 +988,15 @@
                                 </div>
                             </div>
 
-                            <!-- Right Column: Clean Customer Estimate Preview & Actions -->
                             <div class="lg:col-span-6 space-y-3">
                                 <div id="printableEstimateSheet" class="border-2 border-gunmetal rounded-2xl p-5 bg-white text-gunmetal space-y-4">
                                     <div class="flex items-start justify-between gap-3 border-b-2 border-gunmetal pb-3">
                                         <div>
                                             <h4 class="font-heading text-xl font-bold uppercase text-gunmetal">Thompson's Repair Clinic</h4>
-                                            <p class="text-[11px] text-slate-600">Charles City, IA • 1-Bay Hobby Shop • By Appointment</p>
+                                            <p class="text-[11px] text-slate-600">Charles City, IA &bull; 1-Bay Hobby Shop &bull; By Appointment</p>
                                         </div>
                                         <div class="text-right">
-                                            <span id="estSheetRoBadge" class="inline-block bg-gunmetal text-flyerGold font-heading text-xs font-bold uppercase px-2.5 py-1 rounded">ESTIMATE • RO #101</span>
+                                            <span id="estSheetRoBadge" class="inline-block bg-gunmetal text-flyerGold font-heading text-xs font-bold uppercase px-2.5 py-1 rounded">ESTIMATE &bull; RO #101</span>
                                             <p id="estSheetDate" class="text-[11px] text-slate-500 mt-1"></p>
                                         </div>
                                     </div>
@@ -979,22 +1004,22 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-200">
                                         <div>
                                             <p class="text-[10px] font-bold uppercase text-slate-400">Customer</p>
-                                            <p id="estSheetCustName" class="font-bold text-gunmetal">—</p>
-                                            <p id="estSheetCustEmail" class="text-slate-600 font-mono text-[11px]">—</p>
-                                            <p id="estSheetCustPhone" class="text-slate-600 text-[11px]">—</p>
+                                            <p id="estSheetCustName" class="font-bold text-gunmetal">&mdash;</p>
+                                            <p id="estSheetCustEmail" class="text-slate-600 font-mono text-[11px]">&mdash;</p>
+                                            <p id="estSheetCustPhone" class="text-slate-600 text-[11px]">&mdash;</p>
                                         </div>
                                         <div>
                                             <p class="text-[10px] font-bold uppercase text-slate-400">Vehicle / Equipment &amp; Engine</p>
-                                            <p id="estSheetVehicle" class="font-bold text-gunmetal">—</p>
-                                            <p id="estSheetEngine" class="text-slate-600 text-[11px]">—</p>
-                                            <p id="estSheetAvail" class="text-emerald-800 font-semibold text-[11px]">—</p>
+                                            <p id="estSheetVehicle" class="font-bold text-gunmetal">&mdash;</p>
+                                            <p id="estSheetEngine" class="text-slate-600 text-[11px]">&mdash;</p>
+                                            <p id="estSheetAvail" class="text-emerald-800 font-semibold text-[11px]">&mdash;</p>
                                         </div>
                                     </div>
 
                                     <div class="text-xs space-y-1">
-                                        <p><strong class="text-gunmetal">Requested Service:</strong> <span id="estSheetJobNeeded">—</span></p>
-                                        <p><strong class="text-gunmetal">Parts Status &amp; Notes:</strong> <span id="estSheetPartsInfo">—</span></p>
-                                        <p><strong class="text-gunmetal">Offered Bay Slot:</strong> <span id="estSheetSlot" class="font-semibold text-amber-800">—</span></p>
+                                        <p><strong class="text-gunmetal">Requested Service:</strong> <span id="estSheetJobNeeded">&mdash;</span></p>
+                                        <p><strong class="text-gunmetal">Parts Status &amp; Notes:</strong> <span id="estSheetPartsInfo">&mdash;</span></p>
+                                        <p><strong class="text-gunmetal">Offered Bay Slot:</strong> <span id="estSheetSlot" class="font-semibold text-amber-800">&mdash;</span></p>
                                     </div>
 
                                     <div class="border border-slate-200 rounded-xl overflow-hidden">
@@ -1036,7 +1061,7 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <button id="estGoToEmailTabBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
-                                        Send via Email Tab →
+                                        Send via Email Tab &rarr;
                                     </button>
                                     <button id="estCopyEstimateBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
                                         Copy Estimate Text
@@ -1048,7 +1073,6 @@
                             </div>
                         </div>
 
-                        <!-- SUB-TAB B: Direct Customer Email Sender -->
                         <div id="estSubPanelEmail" class="hidden space-y-4">
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1089,7 +1113,7 @@
                                             Copy Email
                                         </button>
                                         <button id="estSendEmailDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
-                                            ✉ Send Estimate Email
+                                            &#9993; Send Estimate Email
                                         </button>
                                     </div>
                                 </div>
@@ -1119,7 +1143,6 @@
                             </div>
                         </div>
 
-                        <!-- Log Completed Job into Financials & History -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                             <span class="text-xs font-bold uppercase text-slate-700">Record Completed Job &amp; Payout</span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
@@ -1139,7 +1162,6 @@
                             </div>
                         </div>
 
-                        <!-- Payout Split Controls -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs font-bold uppercase text-slate-700">Net Revenue Allocation (% of Collected minus Shop Parts Cost)</span>
@@ -1173,17 +1195,16 @@
                             </div>
                         </div>
 
-                        <!-- Summary Cards -->
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
                             <div class="bg-gunmetal text-white rounded-xl p-4 space-y-1">
                                 <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Gross Collected</span>
                                 <div id="finGrossTotal" class="font-heading text-2xl font-bold text-white">$0.00</div>
-                                <p id="finPartsReimbTotal" class="text-[11px] text-slate-400">Parts Reimb: $0.00 • Net: $0.00</p>
+                                <p id="finPartsReimbTotal" class="text-[11px] text-slate-400">Parts Reimb: $0.00 &bull; Net: $0.00</p>
                             </div>
                             <div class="bg-red-950/90 text-white rounded-xl p-4 border border-red-700/60 space-y-1">
                                 <span id="finTaxLabel" class="text-[11px] uppercase tracking-wider text-red-300 font-bold">Tax Reserve (25%)</span>
                                 <div id="finTaxTotal" class="font-heading text-2xl font-bold text-red-200">$0.00</div>
-                                <p id="finEstTaxBreakdown" class="text-[11px] text-red-300/80">Est. SE: $0.00 • Fed: $0.00</p>
+                                <p id="finEstTaxBreakdown" class="text-[11px] text-red-300/80">Est. SE: $0.00 &bull; Fed: $0.00</p>
                             </div>
                             <div class="bg-amber-950/90 text-white rounded-xl p-4 border border-amber-600/60 space-y-1">
                                 <span id="finShopLabel" class="text-[11px] uppercase tracking-wider text-flyerGold font-bold">Shop Fees (15%)</span>
@@ -1199,7 +1220,7 @@
 
                         <div class="bg-slate-900 text-white rounded-xl p-4 border border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
                             <p id="finAllocationSummary" class="text-xs text-slate-300">
-                                0 of 0 jobs marked Moved • Allocated: $0.00 • Remaining to Move: $0.00
+                                0 of 0 jobs marked Moved &bull; Allocated: $0.00 &bull; Remaining to Move: $0.00
                             </p>
                             <div class="flex flex-wrap items-center gap-2 text-xs font-bold shrink-0">
                                 <span id="finMovedAmountBadge" class="bg-emerald-900/80 text-emerald-200 border border-emerald-700 px-3 py-1.5 rounded-lg">Moved: $0.00</span>
@@ -1232,7 +1253,6 @@
                             </div>
                         </div>
 
-                        <!-- Dedicated Search Bar -->
                         <div class="relative">
                             <label for="historySearchInput" class="sr-only">Search job history</label>
                             <input
@@ -1255,8 +1275,8 @@
     <footer class="bg-gunmetal text-slate-300 border-t border-brushedSteel py-7 text-xs">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-0.5">
-                <p class="text-white font-heading text-sm uppercase tracking-wide">Thompson's Repair Clinic • Charles City, IA</p>
-                <p class="text-concreteGray">Online Requests Only • By Appointment (Mon–Fri, 4:00 PM – 10:00 PM)</p>
+                <p class="text-white font-heading text-sm uppercase tracking-wide">Thompson's Repair Clinic &bull; Charles City, IA</p>
+                <p class="text-concreteGray">Email Communication Only &bull; Customer-Supplied Parts Welcome &bull; Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</p>
             </div>
             <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-flyerGold underline cursor-pointer">
                 Shop RO Board
@@ -1265,12 +1285,60 @@
     </footer>
 
     <script>
+        // Thompson's Repair Clinic interactive state, flat-rate presets, RO board, estimate builder & ledger logic
         (function () {
             const ADMIN_PASSCODE = '0189';
             const STORAGE_KEY = 'trc_shop_settings_v25';
+            const SESSION_UNLOCK_KEY = 'trc_admin_unlocked';
             const DEFAULT_NOTIFICATION_EMAIL = 'jibberjabber31@gmail.com';
             const DEFAULT_WEB3FORMS_KEY = '';
             const DEFAULT_PUSH_WEBHOOK_URL = '';
+
+            // Flat-Rate Maintenance Presets (Customer-Supplied Parts — Labor + Standard Shop Consumables Included)
+            const FLAT_RATE_PRESETS = {
+                air_cabin_filter: {
+                    key: 'air_cabin_filter',
+                    label: 'Engine or Cabin Air Filter Swap',
+                    price: 20.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus standard shop consumables (rags, cleaner, minor housing care & disposal) for customer-supplied filter.'
+                },
+                front_wipers: {
+                    key: 'front_wipers',
+                    label: 'Wiper Blade Replacement (Front Pair)',
+                    price: 20.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus standard shop consumables, washer spray test & basic fluid check for customer-supplied blades.'
+                },
+                fluid_tire_check: {
+                    key: 'fluid_tire_check',
+                    label: 'Basic Fluid Top-Off & Tire Pressure Check',
+                    price: 20.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus standard shop consumables & basic top-off for washer, coolant, brake, power steering & tire PSI.'
+                },
+                plugs_4cyl: {
+                    key: 'plugs_4cyl',
+                    label: 'Spark Plug Replacement (4-Cylinder / Easy Access)',
+                    price: 65.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus dielectric grease, standard shop consumables & plug disposal for accessible 4-cylinder plugs.'
+                },
+                plugs_v6_v8: {
+                    key: 'plugs_v6_v8',
+                    label: 'Spark Plug Replacement (V6 / V8 / Tight Access)',
+                    price: 125.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus standard shop consumables & disposal for multi-bank, transverse, or tight-access V6/V8 plugs.'
+                },
+                small_engine_tune_basic: {
+                    key: 'small_engine_tune_basic',
+                    label: 'Small-Engine Plug, Air Filter & Basic Check',
+                    price: 35.00,
+                    consumablesIncluded: true,
+                    scope: 'Includes labor plus standard shop consumables & waste handling for customer-supplied plug and air filter.'
+                }
+            };
 
             const RO_STAGES = [
                 { key: 'new', label: 'New Request', shortLabel: 'New', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
@@ -1293,6 +1361,7 @@
                 return DEFAULT_DVI_ITEMS.map((item) => ({ ...item }));
             }
 
+            // Copy helper compatible with both modern Clipboard API and fallback execCommand
             function copyToClipboard(text, onSuccess) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(text).then(() => {
@@ -1427,10 +1496,21 @@
                         : { ...def };
                 });
 
+                const presetKey = typeof item.presetKey === 'string' && FLAT_RATE_PRESETS[item.presetKey] ? item.presetKey : '';
+                const presetObj = presetKey ? FLAT_RATE_PRESETS[presetKey] : null;
+
                 return {
                     ...item,
                     roNumber: roNum,
                     stage,
+                    presetKey,
+                    presetLabel: item.presetLabel || (presetObj ? presetObj.label : 'Custom / Hourly Work'),
+                    consumablesIncluded: typeof item.consumablesIncluded === 'boolean' ? item.consumablesIncluded : Boolean(presetObj),
+                    consumablesNote: typeof item.consumablesNote === 'string'
+                        ? item.consumablesNote
+                        : (presetObj
+                            ? 'All-in flat rate: labor + standard shop consumables included'
+                            : 'Standard shop consumables included on flat-rate maintenance presets'),
                     serviceLines: lines,
                     dvi,
                     estimateNotes: typeof item.estimateNotes === 'string' ? item.estimateNotes : ''
@@ -1596,6 +1676,10 @@
                 const custVehicleInput = document.getElementById('custVehicleInput');
                 const custEngineDescInput = document.getElementById('custEngineDescInput');
                 const custEngineSpecInput = document.getElementById('custEngineSpecInput');
+                const flatRatePresetSelect = document.getElementById('flatRatePresetSelect');
+                const presetTitleText = document.getElementById('presetTitleText');
+                const presetPriceText = document.getElementById('presetPriceText');
+                const presetScopeText = document.getElementById('presetScopeText');
                 const custJobSelect = document.getElementById('custJobSelect');
                 const custAvailabilityInput = document.getElementById('custAvailabilityInput');
                 const custPartsStatusSelect = document.getElementById('custPartsStatusSelect');
@@ -1618,6 +1702,7 @@
                 const headerQueueBadge = document.getElementById('headerQueueBadge');
                 const adminSection = document.getElementById('adminSection');
                 const closeAdminSectionBtn = document.getElementById('closeAdminSectionBtn');
+                const trcLockConsoleBtn = document.getElementById('trcLockConsoleBtn');
                 const adminQuickLockBtn = document.getElementById('adminQuickLockBtn');
                 const saveAllShopDataBtn = document.getElementById('saveAllShopDataBtn');
                 const exportBackupJsonBtn = document.getElementById('exportBackupJsonBtn');
@@ -1640,7 +1725,6 @@
                 const createNewRoBtn = document.getElementById('createNewRoBtn');
                 const openEstimateFromRoBtn = document.getElementById('openEstimateFromRoBtn');
 
-                // Estimate & Email Tab elements
                 const estRoSelect = document.getElementById('estRoSelect');
                 const estSubTabBuilderBtn = document.getElementById('estSubTabBuilderBtn');
                 const estSubTabEmailBtn = document.getElementById('estSubTabEmailBtn');
@@ -1742,6 +1826,7 @@
                 const bookingLinkInput = document.getElementById('bookingLinkInput');
                 const paymentMethodSelect = document.getElementById('paymentMethodSelect');
                 const paymentHandleInput = document.getElementById('paymentHandleInput');
+                const roConsumablesNoteInput = document.getElementById('roConsumablesNoteInput');
                 const customerReplyTargetReadout = document.getElementById('customerReplyTargetReadout');
 
                 const laborBreakdownFormula = document.getElementById('laborBreakdownFormula');
@@ -1795,6 +1880,40 @@
                 }
                 if (slotCalendarDateInput && !slotCalendarDateInput.value) {
                     slotCalendarDateInput.value = new Date().toISOString().slice(0, 10);
+                }
+
+                // Update pricing/scope details and autofill note when a flat-rate preset is chosen
+                function getSelectedFlatRatePreset() {
+                    if (!flatRatePresetSelect || !flatRatePresetSelect.value) return null;
+                    return FLAT_RATE_PRESETS[flatRatePresetSelect.value] || null;
+                }
+
+                function renderFlatRatePresetInfo() {
+                    const preset = getSelectedFlatRatePreset();
+                    if (!preset) {
+                        if (presetTitleText) presetTitleText.textContent = 'Custom / Hourly Labor Quote';
+                        if (presetPriceText) presetPriceText.textContent = 'Quoted per job / labor hours';
+                        if (presetScopeText) {
+                            presetScopeText.textContent = 'Standard shop consumables (rags, cleaners, lubricants, disposal) are rolled into flat-rate maintenance presets. Extra fluid beyond basic top-off, heavy rust, seized/broken hardware, or stripped threads may add time/charges with approval.';
+                        }
+                        refreshRequestPreview();
+                        return;
+                    }
+
+                    if (presetTitleText) presetTitleText.textContent = preset.label;
+                    if (presetPriceText) presetPriceText.textContent = `$${preset.price.toFixed(2)} All-In Flat Rate (Labor + Standard Shop Consumables Included)`;
+                    if (presetScopeText) {
+                        presetScopeText.textContent = `${preset.scope} Note: Heavy rust, seized/broken hardware, stripped threads, or extra fluid volume beyond a basic top-off may require extra time or adjustment with approval.`;
+                    }
+
+                    if (custPartsNoteInput && !custPartsNoteInput.value.trim()) {
+                        custPartsNoteInput.value = `${preset.label} ($${preset.price.toFixed(2)} flat rate — labor & standard consumables included; customer-supplied parts).`;
+                    }
+                    refreshRequestPreview();
+                }
+
+                if (flatRatePresetSelect) {
+                    flatRatePresetSelect.addEventListener('change', renderFlatRatePresetInfo);
                 }
 
                 function getStageMeta(stageKey) {
@@ -1910,7 +2029,7 @@
                     repeatCustomerBanner.classList.remove('hidden');
                     repeatCustomerDetails.innerHTML = matches
                         .slice(0, 3)
-                        .map((m) => `• <strong>${m.date}</strong>: ${m.vehicle} — ${m.job} ($${Number(m.grossPaid || 0).toFixed(2)})`)
+                        .map((m) => `&bull; <strong>${m.date}</strong>: ${m.vehicle} &mdash; ${m.job} ($${Number(m.grossPaid || 0).toFixed(2)})`)
                         .join('<br>');
                 }
 
@@ -2204,6 +2323,10 @@
                             vehicle: 'Vehicle / Equipment',
                             engineDesc: 'Engine not listed',
                             engineSpec: '',
+                            presetKey: '',
+                            presetLabel: 'Custom / Hourly Work',
+                            consumablesIncluded: false,
+                            consumablesNote: 'Standard shop consumables included on flat-rate maintenance presets',
                             job: 'General Repair / Inspection',
                             partsStatus: 'Yes — Have customer-supplied parts on hand',
                             partsNote: '',
@@ -2260,6 +2383,18 @@
                 bindRoDetailField(roEditVehicleInput, 'vehicle');
                 bindRoDetailField(roEditEngineInput, 'engineDesc');
                 bindRoDetailField(roEditAvailInput, 'availabilityNote');
+
+                if (roConsumablesNoteInput) {
+                    roConsumablesNoteInput.addEventListener('input', () => {
+                        const active = getActiveItem();
+                        if (!active) return;
+                        active.consumablesNote = roConsumablesNoteInput.value;
+                        emailBodyManuallyEdited = false;
+                        recalculateQuoteAndReplies();
+                        renderEstimateTab();
+                        persistState(state);
+                    });
+                }
 
                 function applyCalendarDateAndTimeToSlot() {
                     const dStr = slotCalendarDateInput ? slotCalendarDateInput.value : '';
@@ -2334,6 +2469,11 @@
                         ? `${engineRaw.replace(/^\[|\]$/g, '')}${engineSpecRaw ? ` (${engineSpecRaw})` : ''}`
                         : (engineSpecRaw || 'Not specified');
                     const jobNeeded = (item && item.job) || 'Requested service';
+                    const presetLine = (item && item.presetLabel && item.presetKey)
+                        ? `${item.presetLabel} (Labor + Standard Shop Consumables Included)`
+                        : 'Custom / Hourly Labor Quote';
+                    const consumablesNote = (item && item.consumablesNote && item.consumablesNote.trim())
+                        || 'Standard shop consumables included on flat-rate maintenance presets; extra fluid or heavy rust/seized parts may add time/charges with approval.';
                     const partsStatus = (item && item.partsStatus) || 'Customer-supplied parts';
                     const partsNote = (item && item.partsNote) ? item.partsNote.trim() : '';
                     const availNote = (item && item.availabilityNote) ? item.availabilityNote.trim() : 'Flexible';
@@ -2348,7 +2488,7 @@
                         : `  - Labor Estimate: $0.00`;
 
                     const flatLine = calc.flatAdj !== 0
-                        ? `  - Parts / Shop Adjustment: ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}\n`
+                        ? `  - Flat-Rate / Parts / Shop Adjustment: ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}\n`
                         : '';
 
                     const notesLine = techNotes ? `\n• Shop Notes: ${techNotes}` : '';
@@ -2363,6 +2503,7 @@
                         `• Phone: ${(item && item.phone) || 'Not provided'}\n` +
                         `• Vehicle / Equipment: ${vehicleClean}\n` +
                         `• Engine / Specs: ${engineDisplay}\n` +
+                        `• Pricing Mode: ${presetLine}\n` +
                         `• Service Requested: ${jobNeeded}\n` +
                         `• Parts Status: ${partsStatus}${partsNote ? ` (${partsNote})` : ''}\n` +
                         `• Your Availability: ${availNote}\n\n` +
@@ -2370,6 +2511,7 @@
                         `${linesFormatted}\n` +
                         `${flatLine}` +
                         `• Estimated Total: $${calc.total.toFixed(2)}\n` +
+                        `• Consumables & Scope: ${consumablesNote}\n` +
                         `• Offered Bay Slot: ${slotVal} (Hours: ${state.hoursLabel})${notesLine}\n\n` +
                         `--- SHOP TERMS ---\n` +
                         `• Payment: Cash upon pickup only.\n` +
@@ -2436,6 +2578,9 @@
 
                     const vehicleClean = formatVehicleTitle(active.vehicle);
                     const engineFull = `${active.engineDesc || 'Not listed'}${active.engineSpec ? ` (${active.engineSpec})` : ''}`;
+                    const presetSummary = (active.presetKey && active.presetLabel)
+                        ? `${active.presetLabel} (Labor + Standard Consumables)`
+                        : 'Custom / Hourly Labor Quote';
 
                     if (estRequestDetailsBox) {
                         estRequestDetailsBox.innerHTML =
@@ -2444,6 +2589,7 @@
                             `<div><strong>Phone:</strong> ${active.phone || 'Not provided'}</div>` +
                             `<div><strong>Vehicle / Equip:</strong> ${vehicleClean}</div>` +
                             `<div><strong>Engine / Specs:</strong> ${engineFull}</div>` +
+                            `<div><strong>Pricing Mode:</strong> ${presetSummary}</div>` +
                             `<div><strong>Job Needed:</strong> ${active.job || '—'}</div>` +
                             `<div><strong>Parts Status:</strong> ${active.partsStatus || '—'}${active.partsNote ? ` (${active.partsNote})` : ''}</div>` +
                             `<div><strong>Availability:</strong> ${active.availabilityNote || '—'}</div>`;
@@ -2510,7 +2656,6 @@
                         });
                     }
 
-                    // Populate printable/visual estimate sheet
                     if (estSheetRoBadge) estSheetRoBadge.textContent = `ESTIMATE • RO #${active.roNumber}`;
                     if (estSheetDate) estSheetDate.textContent = `Date: ${new Date().toLocaleDateString()}`;
                     if (estSheetCustName) estSheetCustName.textContent = active.customerName || 'Customer';
@@ -2519,7 +2664,7 @@
                     if (estSheetVehicle) estSheetVehicle.textContent = vehicleClean;
                     if (estSheetEngine) estSheetEngine.textContent = `Engine: ${engineFull}`;
                     if (estSheetAvail) estSheetAvail.textContent = `Availability: ${active.availabilityNote || 'By appointment'}`;
-                    if (estSheetJobNeeded) estSheetJobNeeded.textContent = active.job || 'Requested service';
+                    if (estSheetJobNeeded) estSheetJobNeeded.textContent = `${active.job || 'Requested service'} (${presetSummary})`;
                     if (estSheetPartsInfo) estSheetPartsInfo.textContent = `${active.partsStatus || 'Customer-supplied parts'}${active.partsNote ? ` — ${active.partsNote}` : ''}`;
                     if (estSheetSlot) estSheetSlot.textContent = (estSlotInput && estSlotInput.value.trim()) || active.slot || 'To be confirmed';
 
@@ -2553,16 +2698,21 @@
                     if (estSheetGrandTotal) estSheetGrandTotal.textContent = `$${calc.total.toFixed(2)}`;
 
                     if (estSheetTechNoteDisplay) {
-                        const nText = (active.estimateNotes || '').trim();
-                        if (nText) {
-                            estSheetTechNoteDisplay.textContent = `Shop Notes: ${nText}`;
+                        const nParts = [];
+                        if (active.consumablesNote && active.consumablesNote.trim()) {
+                            nParts.push(`Consumables: ${active.consumablesNote.trim()}`);
+                        }
+                        if (active.estimateNotes && active.estimateNotes.trim()) {
+                            nParts.push(`Shop Notes: ${active.estimateNotes.trim()}`);
+                        }
+                        if (nParts.length) {
+                            estSheetTechNoteDisplay.textContent = nParts.join(' • ');
                             estSheetTechNoteDisplay.classList.remove('hidden');
                         } else {
                             estSheetTechNoteDisplay.classList.add('hidden');
                         }
                     }
 
-                    // Sync Email sub-tab fields
                     const payload = buildEstimateEmailPayload(active);
                     if (estEmailToInput && document.activeElement !== estEmailToInput) {
                         estEmailToInput.value = customerEmail;
@@ -2944,6 +3094,7 @@
                         active.slotTime = slotCalendarTimeInput ? slotCalendarTimeInput.value : active.slotTime;
                         active.slot = appointmentSlotInput ? appointmentSlotInput.value.trim() : active.slot;
                         active.bookingLink = bookingLinkInput ? bookingLinkInput.value.trim() : active.bookingLink;
+                        if (roConsumablesNoteInput) active.consumablesNote = roConsumablesNoteInput.value;
                         if (estTechNotesInput) active.estimateNotes = estTechNotesInput.value;
                     }
 
@@ -3280,11 +3431,15 @@
 
                 function buildCustomerRequestSummary() {
                     const name = (custNameInput && custNameInput.value.trim()) || 'Neighbor';
-                    const phone = (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided';
+                    const phone = (custPhoneInput && custPhoneInput.value.trim()) || 'Not provided (email communication only)';
                     const replyContact = (custReplyContactInput && custReplyContactInput.value.trim()) || 'Email not entered yet';
                     const vehicle = (custVehicleInput && custVehicleInput.value.trim()) || '[Vehicle / Equipment]';
                     const engineDesc = (custEngineDescInput && custEngineDescInput.value.trim()) || '[Engine Description]';
                     const engineSpec = (custEngineSpecInput && custEngineSpecInput.value.trim()) || '';
+                    const preset = getSelectedFlatRatePreset();
+                    const presetLine = preset
+                        ? `${preset.label} — $${preset.price.toFixed(2)} (Labor + Standard Shop Consumables Included)`
+                        : 'Custom / Hourly Labor Quote (No Flat-Rate Preset Selected)';
                     const job = (custJobSelect && custJobSelect.value) || '[Job Needed]';
                     const partsStatus = (custPartsStatusSelect && custPartsStatusSelect.value) || '[Parts Status]';
                     const availabilityNote = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
@@ -3293,16 +3448,17 @@
                     const engineLine = engineSpec ? `${engineDesc} (${engineSpec})` : engineDesc;
 
                     return (
-                        `Service Request — Thompson's Repair Clinic\n` +
+                        `Subject: Thompson's Repair Clinic — Service Request\n` +
                         `Customer: ${name}\n` +
                         `Phone: ${phone}\n` +
                         `Email for Estimate & Times: ${replyContact}\n` +
                         `Vehicle / Equipment: ${vehicle}\n` +
                         `Engine: ${engineLine}\n` +
+                        `Flat-Rate Selection: ${presetLine}\n` +
                         `Job Needed: ${job}\n` +
                         `Parts: ${partsStatus} (${partsNote})\n` +
                         `Availability: ${availabilityNote}\n` +
-                        `Follow-Up: Shop will email estimate & available times\n` +
+                        `Follow-Up: Email-only shop communication — estimate & available times sent via email\n` +
                         `Policy Acknowledged: Yes`
                     );
                 }
@@ -3337,10 +3493,11 @@
                     if (custVehicleInput) custVehicleInput.value = '';
                     if (custEngineDescInput) custEngineDescInput.value = '';
                     if (custEngineSpecInput) custEngineSpecInput.value = '';
+                    if (flatRatePresetSelect) flatRatePresetSelect.value = '';
                     if (custAvailabilityInput) custAvailabilityInput.value = '';
                     if (custPartsNoteInput) custPartsNoteInput.value = '';
                     resetDisclaimerBox();
-                    refreshRequestPreview();
+                    renderFlatRatePresetInfo();
                 }
 
                 if (clearIntakeBtn) {
@@ -3417,8 +3574,9 @@
 
                         const roNum = state.nextRoNumber++;
                         const newId = 'ro-' + Date.now();
+                        const preset = getSelectedFlatRatePreset();
                         const availText = (custAvailabilityInput && custAvailabilityInput.value.trim()) || 'Flexible — awaiting emailed bay options';
-                        const jobTitle = (custJobSelect && custJobSelect.value) || 'Repair request';
+                        const jobTitle = preset ? preset.label : ((custJobSelect && custJobSelect.value) || 'Repair request');
                         const partsStat = (custPartsStatusSelect && custPartsStatusSelect.value) || 'Customer-supplied parts';
                         const todayIso = new Date().toISOString().slice(0, 10);
                         const defaultTime = state.openTime || '16:00';
@@ -3433,22 +3591,28 @@
                             vehicle: (custVehicleInput && custVehicleInput.value.trim()) || 'Vehicle / Equipment',
                             engineDesc: (custEngineDescInput && custEngineDescInput.value.trim()) || 'Engine not listed',
                             engineSpec: (custEngineSpecInput && custEngineSpecInput.value.trim()) || '',
+                            presetKey: preset ? preset.key : '',
+                            presetLabel: preset ? preset.label : 'Custom / Hourly Work',
+                            consumablesIncluded: Boolean(preset),
+                            consumablesNote: preset
+                                ? 'All-in flat rate: labor + standard shop consumables included'
+                                : 'Standard shop consumables included on flat-rate maintenance presets',
                             job: jobTitle,
                             partsStatus: partsStat,
                             partsNote: (custPartsNoteInput && custPartsNoteInput.value.trim()) || '',
                             availabilityNote: availText,
                             disclaimerAck: true,
-                            estimateNotes: '',
+                            estimateNotes: preset ? `${preset.label} ($${preset.price.toFixed(2)} flat rate — labor + standard consumables included).` : '',
                             serviceLines: [{
                                 id: 'line-' + Date.now(),
                                 title: jobTitle,
-                                hours: 1.5,
+                                hours: preset ? 0 : 1.5,
                                 difficulty: 'easy',
                                 status: 'approved',
                                 partNote: partsStat
                             }],
                             dvi: cloneDefaultDvi(),
-                            flatAdjustment: 0,
+                            flatAdjustment: preset ? preset.price : 0,
                             slotDate: todayIso,
                             slotTime: defaultTime,
                             slot: `${formatDateShort(todayIso)} • ${formatTime12(defaultTime)}`,
@@ -3522,6 +3686,8 @@
                     const payNote = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
                     const payTag = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
                     const payLine = payTag ? `${payNote} (${payTag})` : payNote;
+                    const consumablesText = (active && active.consumablesNote && active.consumablesNote.trim())
+                        || 'Standard shop consumables included on flat-rate maintenance presets; extra fluid or heavy rust/seized parts may add time/charges with approval.';
 
                     if (laborSlotSummary) {
                         laborSlotSummary.textContent = `Offered Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''} • ${payNote}`;
@@ -3564,6 +3730,7 @@
                     }
 
                     const policyLines =
+                        `• Consumables & Scope: ${consumablesText}\n` +
                         `• Payment: ${payLine}.\n` +
                         `• Pickup & Storage: Please pick up within 24 hours of completion notice ($50/day storage fee applies after 24 hours unless arranged in advance).\n` +
                         `• Customer-Supplied Parts: Shop is not responsible for defects, misboxed items, or premature part failure; part warranties remain with the manufacturer or seller.`;
@@ -3577,7 +3744,7 @@
                             `• Vehicle / Equipment: ${vehicleClean}${engineFormatted}\n` +
                             `• Parts Status: ${partsDesc}\n` +
                             `• Itemized Services:\n${itemizedLinesText}${declinedText}\n` +
-                            `• Estimated Labor Total: $${totalStr}\n` +
+                            `• Estimated Total: $${totalStr}\n` +
                             `• ${availLine}\n` +
                             `${policyLines}${bookingLine}\n\n` +
                             `Reply to this email if this slot works for you and we'll lock it in, or let me know another time within my hours that fits better.\n\n` +
@@ -3647,11 +3814,12 @@
                     const phonePart = item.phone ? ` • Phone: ${item.phone}` : '';
                     const contactPart = item.replyContact ? ` • Email: ${item.replyContact}` : '';
                     const availPart = item.availabilityNote ? ` • Availability: ${item.availabilityNote}` : '';
+                    const presetPart = (item.presetKey && item.presetLabel) ? ` • Preset: ${item.presetLabel}` : '';
                     if (activeJobTitle) {
                         activeJobTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
                     }
                     if (activeJobSub) {
-                        activeJobSub.textContent = `${item.job}${engPart}${phonePart}${contactPart} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''}${availPart}`;
+                        activeJobSub.textContent = `${item.job}${presetPart}${engPart}${phonePart}${contactPart} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''}${availPart}`;
                     }
 
                     if (roEditNameInput) roEditNameInput.value = item.customerName || '';
@@ -3660,6 +3828,7 @@
                     if (roEditVehicleInput) roEditVehicleInput.value = item.vehicle || '';
                     if (roEditEngineInput) roEditEngineInput.value = item.engineDesc || '';
                     if (roEditAvailInput) roEditAvailInput.value = item.availabilityNote || '';
+                    if (roConsumablesNoteInput) roConsumablesNoteInput.value = item.consumablesNote || '';
 
                     if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
                     if (slotCalendarDateInput) slotCalendarDateInput.value = item.slotDate || new Date().toISOString().slice(0, 10);
@@ -4048,101 +4217,92 @@
                     });
                 }
 
-                function openAdminPanel(fromPopstate) {
+                function setUnlockedUiVisibility(unlocked) {
+                    if (adminPasscodeGate) adminPasscodeGate.classList.toggle('hidden', unlocked);
+                    if (adminWorkspaceBody) adminWorkspaceBody.classList.toggle('hidden', !unlocked);
+                    if (trcLockConsoleBtn) trcLockConsoleBtn.classList.toggle('hidden', !unlocked);
+                    if (adminQuickLockBtn) adminQuickLockBtn.classList.toggle('hidden', !unlocked);
+                }
+
+                function openAdminPanel() {
                     if (!adminSection) return;
-                    const wasHidden = adminSection.classList.contains('hidden');
                     adminSection.classList.remove('hidden');
-                    if (customerView) customerView.classList.add('hidden');
-                    if (wasHidden && !fromPopstate && window.history && window.history.pushState) {
-                        window.history.pushState({ adminOpen: true }, '', '#admin');
-                    }
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-
+                    adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     if (isAdminUnlocked) {
-                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                        setUnlockedUiVisibility(true);
+                        syncYearDropdowns();
+                        syncSplitInputsFromState();
+                        syncRateAndPricingInputsFromState();
+                        syncNotifInputsFromState();
+                        syncHoursUI();
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
+                        renderFinancials();
+                        renderJobHistory();
                         setAdminBanner('Shop RO Board unlocked.', 'success');
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
                     } else {
-                        if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                        setAdminBanner('Shop RO Board opened. Enter your shop passcode to unlock.', 'neutral');
-                        setTimeout(() => {
-                            if (adminPasscodeInput) adminPasscodeInput.focus();
-                        }, 100);
+                        setUnlockedUiVisibility(false);
+                        setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
+                        if (adminPasscodeInput) adminPasscodeInput.focus();
                     }
                 }
 
-                function closeAdminPanel(fromPopstate) {
-                    if (!adminSection) return;
-                    adminSection.classList.add('hidden');
-                    if (customerView) customerView.classList.remove('hidden');
-                    if (!fromPopstate && window.history && window.history.state && window.history.state.adminOpen) {
-                        window.history.back();
-                    }
-                }
-
-                window.addEventListener('popstate', () => {
-                    if (adminSection && !adminSection.classList.contains('hidden')) {
-                        closeAdminPanel(true);
-                    }
-                });
-
-                function unlockAdmin() {
-                    const code = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
-                    if (code === ADMIN_PASSCODE) {
-                        isAdminUnlocked = true;
-                        if (adminPasscodeInput) adminPasscodeInput.value = '';
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        setAdminBanner('Unlocked Shop RO Board.', 'success');
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
-                        switchAdminTab(activeAdminTab);
-                    } else {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
-                        setAdminBanner('Incorrect passcode. Please try again.', 'error');
-                        if (adminPasscodeInput) {
-                            adminPasscodeInput.focus();
-                            adminPasscodeInput.select();
-                        }
-                    }
-                }
-
-                function lockAdmin() {
+                function lockAdminConsole() {
                     isAdminUnlocked = false;
-                    if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
-                    if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
-                    if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
+                    try {
+                        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+                    } catch (e) {}
+                    if (adminPasscodeInput) adminPasscodeInput.value = '';
                     if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                    setAdminBanner('Shop RO Board locked.', 'neutral');
+                    setUnlockedUiVisibility(false);
+                    setAdminBanner('Admin console locked. Enter shop passcode to unlock.', 'neutral');
                 }
 
-                if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminPanel(false));
-                if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => openAdminPanel(false));
-                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', () => closeAdminPanel(false));
-                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', unlockAdmin);
-                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdmin);
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminPanel);
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminPanel);
+                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAdminConsole);
+                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdminConsole);
 
-                if (adminPasscodeInput) {
+                if (closeAdminSectionBtn) {
+                    closeAdminSectionBtn.addEventListener('click', () => {
+                        if (adminSection) adminSection.classList.add('hidden');
+                        if (customerView) customerView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                }
+
+                if (unlockAdminBtn && adminPasscodeInput) {
+                    unlockAdminBtn.addEventListener('click', () => {
+                        if (adminPasscodeInput.value.trim() === ADMIN_PASSCODE) {
+                            isAdminUnlocked = true;
+                            try {
+                                sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+                            } catch (e) {}
+                            if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                            setUnlockedUiVisibility(true);
+                            switchAdminTab('queue');
+                            syncYearDropdowns();
+                            syncSplitInputsFromState();
+                            syncRateAndPricingInputsFromState();
+                            syncNotifInputsFromState();
+                            syncHoursUI();
+                            renderWorkflowStageFilterBar();
+                            renderQuoteQueue();
+                            loadItemIntoEditor(activeQueueId);
+                            renderEstimateTab();
+                            renderFinancials();
+                            renderJobHistory();
+                            setAdminBanner('Shop RO Board unlocked.', 'success');
+                        } else if (passcodeErrorMsg) {
+                            passcodeErrorMsg.classList.remove('hidden');
+                        }
+                    });
+
                     adminPasscodeInput.addEventListener('keydown', (e) => {
                         if (e.key === 'Enter') {
                             e.preventDefault();
-                            unlockAdmin();
+                            unlockAdminBtn.click();
                         }
                     });
                 }
@@ -4150,77 +4310,68 @@
                 function syncBayDisplay() {
                     if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Open Bay Tonight (Saved)';
+                            adminBayStatusText.textContent = 'Open Bay Time Available';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
-                        if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
-                        }
-                        if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0 animate-pulse';
-                        }
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Opening Available • By Appointment';
+                            publicBayTitle.textContent = 'Open Bay Time Available • 1-Bay Hobby Shop';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay hobby shop with an opening during <span class="text-flyerGold font-semibold">${state.hoursLabel}</span>. Share your availability here—I will email your estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Open bay time available within <strong class="text-white">${state.hoursLabel}</strong> (by appointment). Submit your request and availability below&mdash;I will <strong class="text-white">email your estimate and open times</strong>.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Bay Full / Booked (Saved)';
+                            adminBayStatusText.textContent = 'Bay Currently Full / Booked Out';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
-                        if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border border-red-500/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
-                        }
-                        if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-400 shrink-0';
-                        }
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emblemRed rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-500 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1 Bay Currently Booked • Submit for Next Opening';
+                            publicBayTitle.textContent = '1-Bay Currently Full • Next Openings Emailed';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `My single bay is currently full. Operating <span class="text-flyerGold font-semibold">${state.hoursLabel}</span> by appointment—submit a request and I will email your estimate and the next opening.`;
+                            publicBayDesc.innerHTML = `The single bay is currently booked up. You can still submit a request for the next opening within <strong class="text-white">${state.hoursLabel}</strong> and I will email you an estimate and upcoming dates.`;
                         }
                     } else {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'By Appointment Only — 1 Bay (Saved)';
+                            adminBayStatusText.textContent = 'By Appointment Only (1 Bay)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-amber-700';
                         }
-                        if (publicBayCard) {
-                            publicBayCard.className = 'bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
-                        }
-                        if (publicBayIndicator) {
-                            publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0';
-                        }
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0';
                         if (publicBayTitle) {
                             publicBayTitle.textContent = 'By Appointment Only • 1-Bay Hobby Shop';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Share your availability and vehicle or small engine details here&mdash;I will email you an estimate and open bay times.`;
                         }
                     }
                     recalculateQuoteAndReplies();
                 }
 
-                function setBayMode(mode) {
-                    state.bayMode = mode;
+                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => {
+                    state.bayMode = 'appointment';
                     persistState(state);
                     syncBayDisplay();
-                    const labels = {
-                        appointment: 'By Appointment Only (1 Bay)',
-                        open: 'Open Bay Tonight',
-                        booked: 'Bay Full / Booked'
-                    };
-                    setAdminBanner(`Saved 1-Bay Status as "${labels[mode]}".`, 'success');
-                }
-
-                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => setBayMode('appointment'));
-                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => setBayMode('open'));
-                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => setBayMode('booked'));
+                    setAdminBanner('Bay status set to By Appointment Only.', 'success');
+                });
+                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => {
+                    state.bayMode = 'open';
+                    persistState(state);
+                    syncBayDisplay();
+                    setAdminBanner('Bay status set to Open Bay Time Available.', 'success');
+                });
+                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => {
+                    state.bayMode = 'booked';
+                    persistState(state);
+                    syncBayDisplay();
+                    setAdminBanner('Bay status set to Bay Currently Full / Booked Out.', 'success');
+                });
 
                 if (saveHoursBtn) {
                     saveHoursBtn.addEventListener('click', () => {
@@ -4229,48 +4380,40 @@
                             if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
                         });
                         state.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
-                        if (shopOpenTimeInput && shopOpenTimeInput.value) state.openTime = shopOpenTimeInput.value;
-                        if (shopCloseTimeInput && shopCloseTimeInput.value) state.closeTime = shopCloseTimeInput.value;
-                        if (shopHoursLabelInput && shopHoursLabelInput.value.trim()) {
-                            state.hoursLabel = shopHoursLabelInput.value.trim();
-                        } else {
-                            state.hoursLabel = `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
-                        }
+                        state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
+                        state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
+                        const customLabel = shopHoursLabelInput ? shopHoursLabelInput.value.trim() : '';
+                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
                         persistState(state);
                         syncHoursUI();
                         syncBayDisplay();
-                        setAdminBanner(`Saved Shop Hours (${state.hoursLabel}).`, 'success');
+                        setAdminBanner(`Saved shop hours: ${state.hoursLabel}`, 'success');
                     });
                 }
 
-                [
-                    baseLaborRateInput,
-                    flatAdjustmentInput,
-                    easyMultInput,
-                    moderateMultInput,
-                    hardMultInput,
-                    appointmentSlotInput,
-                    bookingLinkInput,
-                    paymentMethodSelect,
-                    paymentHandleInput
-                ].forEach((el) => {
+                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentMethodSelect, paymentHandleInput].forEach((el) => {
                     if (el) {
                         el.addEventListener('input', () => {
+                            if (el === baseLaborRateInput && estLaborRateInput) {
+                                estLaborRateInput.value = baseLaborRateInput.value;
+                            }
+                            if (el === flatAdjustmentInput && estFlatAdjInput) {
+                                estFlatAdjInput.value = flatAdjustmentInput.value;
+                            }
+                            if (el === appointmentSlotInput && estSlotInput) {
+                                estSlotInput.value = appointmentSlotInput.value;
+                            }
                             emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
-                            const active = getActiveItem();
-                            if (active) renderServiceLines(active);
+                            renderServiceLines(getActiveItem());
                             renderQuoteQueue();
-                            renderEstimateTab();
                             persistState(state);
                         });
                         el.addEventListener('change', () => {
                             emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
-                            const active = getActiveItem();
-                            if (active) renderServiceLines(active);
+                            renderServiceLines(getActiveItem());
                             renderQuoteQueue();
-                            renderEstimateTab();
                             persistState(state);
                         });
                     }
@@ -4279,11 +4422,10 @@
                 if (copyEstimateReplyBtn && estimateReplyText) {
                     copyEstimateReplyBtn.addEventListener('click', () => {
                         copyToClipboard(estimateReplyText.value, () => {
-                            if (copiedEstimateBadge) copiedEstimateBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Itemized Estimate & Open Slot reply to clipboard.', 'success');
-                            setTimeout(() => {
-                                if (copiedEstimateBadge) copiedEstimateBadge.classList.add('hidden');
-                            }, 2200);
+                            if (copiedEstimateBadge) {
+                                copiedEstimateBadge.classList.remove('hidden');
+                                setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 1800);
+                            }
                         });
                     });
                 }
@@ -4291,11 +4433,10 @@
                 if (copyCompleteReplyBtn && completeReplyText) {
                     copyCompleteReplyBtn.addEventListener('click', () => {
                         copyToClipboard(completeReplyText.value, () => {
-                            if (copiedCompleteBadge) copiedCompleteBadge.classList.remove('hidden');
-                            setAdminBanner('Copied Job Complete & Pickup reply to clipboard.', 'success');
-                            setTimeout(() => {
-                                if (copiedCompleteBadge) copiedCompleteBadge.classList.add('hidden');
-                            }, 2200);
+                            if (copiedCompleteBadge) {
+                                copiedCompleteBadge.classList.remove('hidden');
+                                setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 1800);
+                            }
                         });
                     });
                 }
@@ -4306,30 +4447,24 @@
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
+                renderFlatRatePresetInfo();
                 renderWorkflowStageFilterBar();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
                 renderEstimateTab();
                 renderFinancials();
                 renderJobHistory();
-            }
-
-            function startWithHashCheck() {
-                initApp();
-                if (window.location.hash === '#admin') {
-                    const sec = document.getElementById('adminSection');
-                    const cust = document.getElementById('customerView');
-                    if (sec) sec.classList.remove('hidden');
-                    if (cust) cust.classList.add('hidden');
-                }
+                refreshRequestPreview();
+                setUnlockedUiVisibility(false);
             }
 
             if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', startWithHashCheck);
+                document.addEventListener('DOMContentLoaded', initApp);
             } else {
-                startWithHashCheck();
+                initApp();
             }
         })();
     </script>
 </body>
 </html>
+```

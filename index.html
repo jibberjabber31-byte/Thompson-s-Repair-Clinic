@@ -1,318 +1,717 @@
-// [MOD:INIT] Thompson's Repair Clinic — Bootstrap, Admin Gate, Tabs, Save & Backup/Restore
-(function () {
-    const {
-        ADMIN_PASSCODE,
-        SESSION_UNLOCK_KEY,
-        copyToClipboard,
-        loadSavedState,
-        sanitizeState,
-        persistState
-    } = window.TRC;
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thompson's Repair Clinic | Charles City, IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Tailwind design tokens matching Thompson's Repair Clinic industrial aesthetic
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+gunmetal: '#12161D',
+steelPanel: '#1C222B',
+brushedSteel: '#262E3A',
+shopChalk: '#F8FAFC',
+flyerGold: '#F5B316',
+safetyAmber: '#D97706',
+emblemRed: '#B91C1C',
+concreteGray: '#94A3B8',
+},
+fontFamily: {
+heading: ['Oswald', 'sans-serif'],
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+/* Subtle brushed steel and gold radial glow for hero section /
+.steel-texture {
+background-color: #12161D;
+background-image:
+radial-gradient(circle at 50% 20%, rgba(245, 179, 22, 0.14) 0%, rgba(18, 22, 29, 0.92) 62%),
+repeating-linear-gradient(
+0deg,
+rgba(255, 255, 255, 0.018) 0px,
+rgba(255, 255, 255, 0.018) 1px,
+transparent 1px,
+transparent 3px
+);
+}
+/ Metallic title treatment /
+.metallic-title {
+background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 55%, #94A3B8 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+/ Clean printable estimate view */
+@media print {
+body * {
+visibility: hidden !important;
+}
+#printableEstimateSheet, #printableEstimateSheet * {
+visibility: visible !important;
+}
+#printableEstimateSheet {
+position: fixed !important;
+left: 0 !important;
+top: 0 !important;
+width: 100% !important;
+background: #FFFFFF !important;
+color: #12161D !important;
+padding: 24px !important;
+border: none !important;
+box-shadow: none !important;
+}
+}
+</style>
+</head>
+<body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
 
-    // [MOD:INIT] 01. Shared Runtime Context & Admin Console DOM References
-    const ctx = {
-        state: loadSavedState(),
-        activeQueueId: null,
-        stageFilter: 'all',
-        emailBodyManuallyEdited: false
-    };
-    if (ctx.state.queueItems.length > 0) {
-        ctx.activeQueueId = ctx.state.queueItems[0].id;
-    }
+<!-- Shared SVG Gradients for Shield & Tool Emblems -->
+<svg class="w-0 h-0 absolute" aria-hidden="true">
+<defs>
+<linearGradient id="shieldMetal" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#F1F5F9"/>
+<stop offset="50%" stop-color="#94A3B8"/>
+<stop offset="100%" stop-color="#475569"/>
+</linearGradient>
+<linearGradient id="shieldRed" x1="20" y1="14" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#DC2626"/>
+<stop offset="100%" stop-color="#7F1D1D"/>
+</linearGradient>
+<linearGradient id="toolChrome" x1="16" y1="16" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#FFFFFF"/>
+<stop offset="55%" stop-color="#CBD5E1"/>
+<stop offset="100%" stop-color="#64748B"/>
+</linearGradient>
+</defs>
+</svg>
 
-    const adminSection = document.getElementById('adminSection');
-    const customerView = document.getElementById('customerView');
-    const headerAdminBtn = document.getElementById('headerAdminBtn');
-    const footerAdminBtn = document.getElementById('footerAdminBtn');
-    const closeAdminSectionBtn = document.getElementById('closeAdminSectionBtn');
-    const trcLockConsoleBtn = document.getElementById('trcLockConsoleBtn');
-    const adminQuickLockBtn = document.getElementById('adminQuickLockBtn');
-    const saveAllShopDataBtn = document.getElementById('saveAllShopDataBtn');
-    const exportBackupJsonBtn = document.getElementById('exportBackupJsonBtn');
-    const importBackupJsonBtn = document.getElementById('importBackupJsonBtn');
-    const importBackupFileInput = document.getElementById('importBackupFileInput');
+<!-- Sticky Header -->
+<header class="sticky top-0 z-40 bg-gunmetal/95 backdrop-blur border-b border-brushedSteel">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+<a href="#" class="flex items-center gap-2.5 shrink-0">
+<svg class="w-9 h-9 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<polygon points="40,6 68,22 68,54 40,74 12,54 12,22" fill="url(#shieldMetal)" stroke="#0F172A" stroke-width="2.5"/>
+<polygon points="40,12 62,25 62,51 40,68 18,51 18,25" fill="url(#shieldRed)" stroke="#1E293B" stroke-width="1.5"/>
+<g transform="rotate(-45 40 40)">
+<rect x="35" y="13" width="10" height="54" rx="3" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+<circle cx="40" cy="14" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+<rect x="37" y="6" width="6" height="9" fill="#991B1B"/>
+<circle cx="40" cy="66" r="8.5" fill="url(#toolChrome)" stroke="#0F172A" stroke-width="2"/>
+<rect x="37" y="65" width="6" height="9" fill="#991B1B"/>
+</g>
+<g transform="rotate(45 40 40)">
+<rect x="37.5" y="8" width="5" height="7" rx="1.5" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+<rect x="34.5" y="15" width="11" height="17" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="35.5" y1="20" x2="44.5" y2="20" stroke="#DC2626" stroke-width="1.8"/>
+<line x1="35.5" y1="24" x2="44.5" y2="24" stroke="#DC2626" stroke-width="1.8"/>
+<rect x="32.5" y="32" width="15" height="13" rx="1.5" fill="#94A3B8" stroke="#0F172A" stroke-width="1.8"/>
+<rect x="35" y="45" width="10" height="14" rx="1" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="35" y1="49" x2="45" y2="49" stroke="#334155" stroke-width="1.4"/>
+<line x1="35" y1="53" x2="45" y2="53" stroke="#334155" stroke-width="1.4"/>
+<path d="M38 59 V66 H43 V63" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+</svg>
+<div>
+<span class="font-heading text-base sm:text-lg tracking-wide uppercase block leading-none text-white">Thompson's Repair Clinic</span>
+<span class="text-[11px] text-flyerGold tracking-wider uppercase font-semibold block">Charles City • 1-Bay Hobby Shop</span>
+</div>
+</a>
 
-    const adminPasscodeGate = document.getElementById('adminPasscodeGate');
-    const adminWorkspaceBody = document.getElementById('adminWorkspaceBody');
-    const adminPasscodeInput = document.getElementById('adminPasscodeInput');
-    const unlockAdminBtn = document.getElementById('unlockAdminBtn');
-    const passcodeErrorMsg = document.getElementById('passcodeErrorMsg');
-    const adminStatusBanner = document.getElementById('adminStatusBanner');
+<nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+<a href="#services" class="hover:text-flyerGold transition-colors">Services</a>
+<a href="#hours-policy" class="hover:text-flyerGold transition-colors">Hours & Policy</a>
+<a href="#intake" class="hover:text-flyerGold transition-colors">Request Service</a>
+</nav>
 
-    const tabQueueBtn = document.getElementById('tabQueueBtn');
-    const tabEstimateBtn = document.getElementById('tabEstimateBtn');
-    const tabFinancialsBtn = document.getElementById('tabFinancialsBtn');
-    const tabHistoryBtn = document.getElementById('tabHistoryBtn');
-    const adminTabQueue = document.getElementById('adminTabQueue');
-    const adminTabEstimate = document.getElementById('adminTabEstimate');
-    const adminTabFinancials = document.getElementById('adminTabFinancials');
-    const adminTabHistory = document.getElementById('adminTabHistory');
+<div class="flex items-center gap-2">
+<button id="headerAdminBtn" type="button" class="inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg transition-colors cursor-pointer">
+<span>Shop RO Board</span>
+<span id="headerQueueBadge" class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-flyerGold text-gunmetal text-[11px] font-bold">0</span>
+</button>
+<a href="#intake" class="inline-flex items-center gap-1.5 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition-colors">
+<span>Request Service</span>
+</a>
+</div>
+</div>
+</header>
 
-    // [MOD:INIT] 02. Status Banner, Console Lock & Tab Navigation
-    function setAdminBanner(message, tone) {
-        if (!adminStatusBanner) return;
-        adminStatusBanner.textContent = message;
-        if (tone === 'error') {
-            adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-200 bg-red-950/90 border border-red-700 rounded-xl px-4 py-2.5';
-        } else if (tone === 'success') {
-            adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-200 bg-emerald-950/90 border border-emerald-700 rounded-xl px-4 py-2.5';
-        } else {
-            adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5';
-        }
-    }
+<!-- Customer Facing Main Content -->
+<main id="customerView">
+<!-- Hero & 1-Bay Status Strip -->
+<section class="steel-texture text-shopChalk py-10 sm:py-12 border-b border-brushedSteel">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="text-center md:text-left space-y-2.5">
+<h1 class="font-heading text-4xl sm:text-5xl font-bold uppercase tracking-tight leading-none metallic-title">
+Thompson's Repair Clinic
+</h1>
+<p class="text-base sm:text-lg font-semibold text-white">
+<span class="text-flyerGold">Skip</span> the shop prices, keep the quality.
+</p>
+<p class="text-xs sm:text-sm text-concreteGray">
+Brakes • Suspension • Tune-Ups • Diagnostics • Small Engines • Charles City Area
+</p>
+</div>
 
-    function isConsoleUnlocked() {
-        try {
-            return sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1';
-        } catch (e) {
-            return false;
-        }
-    }
+<div class="grid grid-cols-4 gap-3 sm:gap-4 shrink-0">
+<div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+<svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+<circle cx="32" cy="32" r="23"/>
+<circle cx="32" cy="32" r="10"/>
+<circle cx="32" cy="32" r="4" fill="currentColor"/>
+</svg>
+<span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Brakes</span>
+</div>
+<div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+<svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+<rect x="10" y="20" width="44" height="30" rx="3"/>
+<rect x="16" y="14" width="8" height="6" rx="1" fill="currentColor"/>
+<rect x="40" y="14" width="8" height="6" rx="1" fill="currentColor"/>
+</svg>
+<span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Electrical</span>
+</div>
+<div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+<svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+<path d="M18 26 H40 L44 34 V48 H18 Z"/>
+<path d="M18 30 H11 V42 H18" stroke-linecap="round"/>
+</svg>
+<span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Maintenance</span>
+</div>
+<div class="flex flex-col items-center gap-1 bg-steelPanel/80 border border-brushedSteel rounded-xl px-3 py-2.5">
+<svg class="w-6 h-6 text-flyerGold" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+<rect x="19" y="10" width="26" height="44" rx="4"/>
+<rect x="24" y="16" width="16" height="15" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+</svg>
+<span class="font-heading text-[11px] uppercase tracking-wide text-slate-200">Diagnostics</span>
+</div>
+</div>
+</div>
 
-    function setConsoleUnlocked(unlocked) {
-        try {
-            if (unlocked) sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
-            else sessionStorage.removeItem(SESSION_UNLOCK_KEY);
-        } catch (e) {
-            // Ignore storage restrictions
-        }
+<!-- Compact Bay Status Bar -->
+<div id="publicBayCard" class="bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<span id="publicBayIndicator" class="mt-1.5 w-3 h-3 rounded-full bg-flyerGold shrink-0"></span>
+<div class="space-y-0.5">
+<div class="flex flex-wrap items-center gap-2">
+<span id="publicBayTitle" class="font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold">By Appointment Only • 1-Bay Hobby Shop</span>
+<span id="publicHoursPill" class="text-xs font-semibold bg-gunmetal text-slate-200 border border-slate-600 px-2.5 py-0.5 rounded-full">
+Mon – Fri: 4:00 PM – 10:00 PM
+</span>
+</div>
+<p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
+Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon–Fri, 4:00 PM – 10:00 PM</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.
+</p>
+</div>
+</div>
+<a href="#intake" class="shrink-0 w-full sm:w-auto text-center bg-flyerGold hover:bg-amber-400 text-gunmetal font-heading font-bold uppercase tracking-wide px-4 py-2.5 rounded-lg text-sm transition-colors">
+Request Service
+</a>
+</div>
+</div>
+</section>
 
-        if (adminPasscodeGate) adminPasscodeGate.classList.toggle('hidden', unlocked);
-        if (adminWorkspaceBody) adminWorkspaceBody.classList.toggle('hidden', !unlocked);
-        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.toggle('hidden', !unlocked);
-        if (adminQuickLockBtn) adminQuickLockBtn.classList.toggle('hidden', !unlocked);
-    }
+<!-- Services & Process -->
+<section id="services" class="py-10 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+<div class="space-y-1">
+<h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+Services & How It Works
+</h2>
+<p class="text-concreteGray text-sm">
+Straightforward auto maintenance, light repairs, and small engines in the Charles City area.
+</p>
+</div>
 
-    function switchAdminTab(tabName) {
-        const isQueue = tabName === 'queue';
-        const isEstimate = tabName === 'estimate';
-        const isFinancials = tabName === 'financials';
-        const isHistory = tabName === 'history';
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Auto & Light Repair</h3>
+<ul class="text-sm text-slate-200 space-y-1.5">
+<li>• Brakes (Pads, Rotors, Calipers, Bearings)</li>
+<li>• Shocks, Struts & Suspension</li>
+<li>• Alternators, Starters & Batteries</li>
+<li>• Oil Changes, Belts & Tune-Ups</li>
+<li>• Check Engine OBD-II Diagnostics</li>
+</ul>
+</div>
 
-        if (adminTabQueue) adminTabQueue.classList.toggle('hidden', !isQueue);
-        if (adminTabEstimate) adminTabEstimate.classList.toggle('hidden', !isEstimate);
-        if (adminTabFinancials) adminTabFinancials.classList.toggle('hidden', !isFinancials);
-        if (adminTabHistory) adminTabHistory.classList.toggle('hidden', !isHistory);
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Small Engines</h3>
+<ul class="text-sm text-slate-200 space-y-1.5">
+<li>• Push Mowers, Riders & Garden Tractors</li>
+<li>• Snowblowers, Tillers & Generators</li>
+<li>• Carburetor Cleaning & Fuel Lines</li>
+<li>• No-Start Troubleshooting & Tune-Ups</li>
+<li>• Blades, Belts & Seasonal Prep</li>
+</ul>
+</div>
 
-        const setTabStyle = (btn, active) => {
-            if (!btn) return;
-            btn.className = active
-                ? 'admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer'
-                : 'admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer';
-        };
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Booking Process</h3>
+<ul class="text-sm text-slate-200 space-y-1.5">
+<li>• Submit your request online (email follow-up)</li>
+<li>• Include your email & general availability</li>
+<li>• Bring your parts—no retail parts markup</li>
+<li>• Receive your labor estimate & open times via email</li>
+<li>• Pay cash upon pickup</li>
+</ul>
+</div>
+</div>
+</section>
 
-        setTabStyle(tabQueueBtn, isQueue);
-        setTabStyle(tabEstimateBtn, isEstimate);
-        setTabStyle(tabFinancialsBtn, isFinancials);
-        setTabStyle(tabHistoryBtn, isHistory);
+<!-- Hours, Policy & Compact QR -->
+<section id="hours-policy" class="py-10 sm:py-12 bg-steelPanel/50 border-y border-brushedSteel">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+<h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+Hours & Shop Policy
+</h2>
 
-        if (isEstimate && typeof ctx.renderEstimateTab === 'function') ctx.renderEstimateTab();
-        if (isFinancials && typeof ctx.renderFinancials === 'function') ctx.renderFinancials();
-        if (isHistory && typeof ctx.renderJobHistory === 'function') ctx.renderJobHistory();
-    }
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Hours</h3>
+<div id="publicHoursCardList" class="text-sm text-slate-200 space-y-1">
+<p><strong class="text-flyerGold">Monday – Friday:</strong> 4:00 PM – 10:00 PM</p>
+<p><strong class="text-slate-400">Saturday – Sunday:</strong> Closed / Special Request Only</p>
+</div>
+<p class="text-xs text-concreteGray pt-1">
+1-bay hobby shop by appointment only.
+</p>
+</div>
 
-    // [MOD:INIT] 03. Register Feature Modules on ctx
-    ctx.setAdminBanner = setAdminBanner;
-    ctx.switchAdminTab = switchAdminTab;
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Payment & Pickup</h3>
+<p class="text-sm text-slate-300 leading-relaxed">
+<strong class="text-white">Cash upon pickup only.</strong> Items not picked up within <strong class="text-white">24 hours</strong> of completion notice are subject to a <strong class="text-flyerGold">$50/day storage fee</strong> unless arranged ahead of time.
+</p>
+</div>
 
-    window.TRC.setupIntakeForm(ctx);
-    window.TRC.setupBayAndHours(ctx);
-    window.TRC.setupWorkflowRO(ctx);
-    window.TRC.setupDviAndReplies(ctx);
-    window.TRC.setupEstimateSheet(ctx);
-    window.TRC.setupFinancialsLedger(ctx);
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2">
+<h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Customer Parts</h3>
+<p class="text-sm text-slate-300 leading-relaxed">
+Customer supplies parts. The shop is <strong class="text-white">not responsible for defects, misboxed parts, or premature failure</strong>; parts warranties remain with the seller or manufacturer.
+</p>
+</div>
+</div>
 
-    // [MOD:INIT] 04. Save All Shop Data & JSON Backup/Restore
-    function saveAllCurrentShopData(customMsg) {
-        const active = typeof ctx.getActiveItem === 'function' ? ctx.getActiveItem() : null;
-        const {
-            easyMultInput,
-            moderateMultInput,
-            hardMultInput,
-            paymentMethodSelect,
-            paymentHandleInput,
-            slotCalendarDateInput,
-            slotCalendarTimeInput,
-            appointmentSlotInput,
-            bookingLinkInput,
-            roConsumablesNoteInput
-        } = ctx.domDvi || {};
-        const {
-            notifEmailToInput,
-            web3formsKeyInput,
-            pushWebhookUrlInput
-        } = ctx.domBay || {};
+<!-- Compact QR Strip -->
+<div class="bg-steelPanel rounded-xl border border-brushedSteel p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
+alt="QR code for Thompson's Repair Clinic website"
+onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/12161D?text=TRC+QR';"
+class="w-20 h-20 rounded-lg bg-white p-1 border border-flyerGold shrink-0"
+>
+<div class="space-y-0.5">
+<h3 class="font-heading text-base font-bold uppercase text-white">Mobile Site QR Code</h3>
+<p class="text-xs text-slate-300">Scan to open the request form on your phone.</p>
+<p class="text-[11px] font-mono text-concreteGray break-all">
+https://jibberjabber31-byte.github.io/Thompson-s-Repair-Clinic/
+</p>
+</div>
+</div>
+<a
+href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&format=png&data=https%3A%2F%2Fjibberjabber31-byte.github.io%2FThompson-s-Repair-Clinic%2F"
+download="Thompsons-Repair-Clinic-QR.png"
+target="_blank"
+rel="noopener noreferrer"
+class="shrink-0 text-xs font-bold bg-gunmetal hover:bg-brushedSteel text-flyerGold border border-slate-600 px-3.5 py-2 rounded-lg transition-colors"
+>
+Download PNG
+</a>
+</div>
+</div>
+</section>
 
-        if (active) {
-            if (slotCalendarDateInput) active.slotDate = slotCalendarDateInput.value;
-            if (slotCalendarTimeInput) active.slotTime = slotCalendarTimeInput.value;
-            if (appointmentSlotInput) active.slot = appointmentSlotInput.value;
-            if (bookingLinkInput) active.bookingLink = bookingLinkInput.value;
-            if (roConsumablesNoteInput) active.consumablesNote = roConsumablesNoteInput.value;
-        }
-        if (easyMultInput) ctx.state.easyMult = Math.max(0.1, parseFloat(easyMultInput.value) || 1.0);
-        if (moderateMultInput) ctx.state.moderateMult = Math.max(0.1, parseFloat(moderateMultInput.value) || 1.25);
-        if (hardMultInput) ctx.state.hardMult = Math.max(0.1, parseFloat(hardMultInput.value) || 1.5);
-        if (paymentMethodSelect) ctx.state.paymentMethod = paymentMethodSelect.value;
-        if (paymentHandleInput) ctx.state.paymentHandle = paymentHandleInput.value;
-        if (notifEmailToInput) ctx.state.notificationEmail = notifEmailToInput.value.trim();
-        if (web3formsKeyInput) ctx.state.web3formsKey = web3formsKeyInput.value.trim();
-        if (pushWebhookUrlInput) ctx.state.pushWebhookUrl = pushWebhookUrlInput.value.trim();
+<!-- Customer Service Request Form -->
+<section id="intake" class="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div class="space-y-1">
+<h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+Request Service
+</h2>
+<p class="text-concreteGray text-sm">
+Online requests only—I will <strong class="text-white">email your labor estimate and available bay times</strong> once reviewed.
+</p>
+</div>
+<button id="clearIntakeBtn" type="button" class="text-xs font-semibold bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 px-3.5 py-2 rounded-lg transition-colors cursor-pointer">
+Clear Fields
+</button>
+</div>
 
-        persistState(ctx.state);
-        if (typeof ctx.renderQuoteQueue === 'function') ctx.renderQuoteQueue();
-        if (typeof ctx.renderFinancials === 'function') ctx.renderFinancials();
-        if (typeof ctx.renderJobHistory === 'function') ctx.renderJobHistory();
-        if (typeof ctx.renderEstimateTab === 'function') ctx.renderEstimateTab();
-        setAdminBanner(customMsg || '✓ Saved all Repair Orders, estimates, hours, financials, and job history.', 'success');
-    }
+<form id="serviceRequestForm" class="bg-steelPanel rounded-2xl border border-brushedSteel p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-2 gap-6" novalidate>
+<div class="space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="custNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Your Name</label>
+<input id="custNameInput" name="customer_name" type="text" placeholder="Customer name" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
+<div>
+<label for="custPhoneInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Phone Number (Optional)</label>
+<input id="custPhoneInput" name="phone_number" type="tel" placeholder="(641) 555-0199" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
+</div>
 
-    ctx.saveAllCurrentShopData = saveAllCurrentShopData;
+<div>
+<label for="custReplyContactInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Email Address (For Estimate & Open Bay Times)</label>
+<input id="custReplyContactInput" name="reply_contact" type="email" placeholder="you@example.com" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
 
-    function openAdminSection(targetTab) {
-        if (adminSection) adminSection.classList.remove('hidden');
-        if (customerView) customerView.classList.add('hidden');
+<div>
+<label for="custVehicleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Vehicle or Equipment</label>
+<input id="custVehicleInput" name="vehicle_or_equipment" type="text" placeholder="Year, make, model, or equipment" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
 
-        if (isConsoleUnlocked()) {
-            setConsoleUnlocked(true);
-            switchAdminTab(targetTab || 'queue');
-            setAdminBanner('Shop RO Board unlocked.', 'success');
-        } else {
-            setConsoleUnlocked(false);
-            if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-            if (adminPasscodeInput) {
-                adminPasscodeInput.value = '';
-                setTimeout(() => adminPasscodeInput.focus(), 50);
-            }
-            setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
-        }
-        if (adminSection) adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="custEngineDescInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Engine / Powerplant</label>
+<input id="custEngineDescInput" name="engine_description" type="text" placeholder="e.g., 5.3L V8, 4.0L SOHC, 10HP" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
+<div>
+<label for="custEngineSpecInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Drivetrain / Model Notes</label>
+<input id="custEngineSpecInput" name="engine_specs" type="text" placeholder="4WD, trans, or model code" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
+</div>
 
-    function returnToCustomerView() {
-        if (adminSection) adminSection.classList.add('hidden');
-        if (customerView) customerView.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+<!-- Flat-Rate Maintenance Preset Selector (Customer-Supplied Parts — Labor + Standard Consumables) -->
+<div>
+<label for="flatRatePresetSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Flat-Rate Maintenance Preset (Customer-Supplied Parts — Labor + Standard Consumables)</label>
+<select id="flatRatePresetSelect" name="flat_rate_preset" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+<option value="">-- Custom / Hourly Repair or Diagnostic (No Flat-Rate Preset) --</option>
+<option value="air_cabin_filter">Engine or Cabin Air Filter Swap — $20.00 (Labor + Consumables)</option>
+<option value="front_wipers">Wiper Blade Replacement (Front Pair) — $20.00 (Labor + Consumables)</option>
+<option value="fluid_tire_check">Basic Fluid Top-Off & Tire Pressure Check — $20.00 (Labor + Consumables)</option>
+<option value="plugs_4cyl">Spark Plug Replacement (4-Cylinder / Easy Access) — $65.00 (Labor + Consumables)</option>
+<option value="plugs_v6_v8">Spark Plug Replacement (V6 / V8 / Tight Access) — $125.00 (Labor + Consumables)</option>
+<option value="small_engine_tune_basic">Small-Engine Plug, Air Filter & Basic Check — $`35.00 (Labor + Consumables)</option>
+</select>
+</div>
 
-    function lockAdminConsole() {
-        setConsoleUnlocked(false);
-        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-        if (adminPasscodeInput) adminPasscodeInput.value = '';
-        setAdminBanner('Shop RO Board locked.', 'neutral');
-    }
+<!-- Preset Pricing & Scope Box -->
+<div id="presetDetailsBox" class="bg-gunmetal border border-brushedSteel border-l-4 border-l-flyerGold rounded-xl p-3.5 space-y-1">
+<div class="text-xs text-slate-200"><strong class="text-white">Selected Pricing Mode:</strong> <span id="presetTitleText" class="text-flyerGold font-semibold">Custom / Hourly Labor Quote</span></div>
+<div id="presetPriceText" class="font-heading text-base font-bold text-flyerGold">Quoted per job / labor hours</div>
+<p id="presetScopeText" class="text-xs text-concreteGray leading-relaxed">
+Standard shop consumables (rags, cleaners, lubricants, disposal) are rolled into flat-rate maintenance presets. Extra fluid beyond basic top-off, heavy rust, seized/broken hardware, or stripped threads may add time/charges with approval.
+</p>
+</div>
 
-    function attemptUnlock() {
-        const entered = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
-        if (entered === ADMIN_PASSCODE) {
-            if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-            setConsoleUnlocked(true);
-            switchAdminTab('queue');
-            setAdminBanner('Unlocked Shop RO Board.', 'success');
-        } else {
-            if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
-            setAdminBanner('Incorrect passcode.', 'error');
-        }
-    }
+<div>
+<label for="custJobSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Repair / Service Needed</label>
+<select id="custJobSelect" name="job_needed" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+<option value="Front brake pads & rotors">Front brake pads & rotors</option>
+<option value="Rear brake pads & rotors">Rear brake pads & rotors</option>
+<option value="Alternator / starter / battery replacement">Alternator / starter / battery replacement</option>
+<option value="Tune-up / spark plugs / ignition coils">Tune-up / spark plugs / ignition coils</option>
+<option value="Suspension / wheel bearing / tie rod">Suspension / wheel bearing / tie rod</option>
+<option value="Small engine / mower / snowblower repair">Small engine / mower / snowblower repair</option>
+<option value="Diagnostics / other repair">Diagnostics / other repair</option>
+</select>
+</div>
 
-    // [MOD:INIT] 05. Wire Global Admin Buttons, Tabs & Startup State
-    if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminSection('queue'));
-    if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => openAdminSection('queue'));
-    if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', returnToCustomerView);
-    if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAdminConsole);
-    if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdminConsole);
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="custPartsStatusSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Parts Status</label>
+<select id="custPartsStatusSelect" name="parts_status" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+<option value="Yes — Have customer-supplied parts on hand">Yes — Have parts on hand</option>
+<option value="Need fitment check before ordering parts">Need fitment check before ordering</option>
+<option value="Not sure what parts are needed yet">Not sure what parts are needed</option>
+</select>
+</div>
+<div>
+<label for="custAvailabilityInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">General Availability</label>
+<input id="custAvailabilityInput" name="general_availability" type="text" placeholder="e.g., Weeknights after 5 PM, Wed/Fri" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
+</div>
 
-    if (saveAllShopDataBtn) {
-        saveAllShopDataBtn.addEventListener('click', () => saveAllCurrentShopData());
-    }
+<div>
+<label for="custPartsNoteInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Symptoms / Parts Notes</label>
+<input id="custPartsNoteInput" name="notes_and_symptoms" type="text" placeholder="Parts on hand, symptoms, or notes" class="w-full rounded-lg bg-gunmetal border border-slate-600 text-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-flyerGold">
+</div>
 
-    if (exportBackupJsonBtn) {
-        exportBackupJsonBtn.addEventListener('click', () => {
-            saveAllCurrentShopData();
-            const payload = {
-                app: "Thompson's Repair Clinic",
-                exportedAt: new Date().toISOString(),
-                data: ctx.state
-            };
-            const jsonStr = JSON.stringify(payload, null, 2);
-            copyToClipboard(jsonStr, () => {});
+<!-- Required Policy & Disclaimer Box -->
+<div id="disclaimerTickerBox" class="bg-gunmetal border border-flyerGold/50 rounded-xl p-3.5 space-y-2">
+<label for="disclaimerAckCheckbox" class="flex items-start gap-3 cursor-pointer select-none">
+<input
+id="disclaimerAckCheckbox"
+name="disclaimer_acknowledged"
+type="checkbox"
+required
+class="mt-0.5 w-4 h-4 rounded accent-flyerGold cursor-pointer shrink-0"
+>
+<span class="text-xs text-slate-200 leading-relaxed">
+<strong class="text-flyerGold">Shop Policy Agreement:</strong> Communication is via <strong class="text-white">email</strong>, flat-rate presets cover <strong class="text-white">labor + standard shop consumables</strong> for customer-supplied parts, <strong class="text-white">cash upon pickup only</strong>, <strong class="text-white">`$50/day storage fee</strong> after 24 hours of completion notice, and <strong class="text-white">no shop warranty or defect liability on customer-supplied parts</strong>.
+</span>
+</label>
+<p id="disclaimerWarningMsg" class="hidden text-xs font-semibold text-amber-300 pl-7">
+Please check the policy box above before submitting your request.
+</p>
+</div>
+</div>
 
-            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `thompsons-repair-clinic-backup-${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            setAdminBanner('✓ Downloaded JSON backup file and copied JSON to clipboard.', 'success');
-        });
-    }
+<div class="bg-gunmetal rounded-xl border border-brushedSteel p-4 sm:p-5 flex flex-col justify-between space-y-4">
+<div class="space-y-2">
+<div class="flex items-center justify-between gap-2">
+<label for="customerRequestPreview" class="text-xs font-bold uppercase tracking-wider text-flyerGold">Request Summary</label>
+<span class="text-[11px] text-concreteGray">Estimate & Times Emailed</span>
+</div>
+<p class="text-xs text-slate-300">
+Once submitted, I will review your request and <strong class="text-white">email your labor estimate and available 1-bay appointment times</strong>.
+</p>
+<textarea id="customerRequestPreview" rows="10" readonly class="w-full rounded-lg border border-slate-700 bg-steelPanel p-3 text-xs text-white font-mono leading-relaxed focus:outline-none"></textarea>
+</div>
 
-    if (importBackupJsonBtn && importBackupFileInput) {
-        importBackupJsonBtn.addEventListener('click', () => {
-            importBackupFileInput.value = '';
-            importBackupFileInput.click();
-        });
+<div class="space-y-2.5">
+<button id="submitRequestBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-4 py-3.5 rounded-xl transition-colors cursor-pointer">
+Send Request
+</button>
+<button id="copyRequestSummaryBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 bg-brushedSteel hover:bg-slate-600 text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+Copy Request Summary
+</button>
+<p id="intakeFeedbackMsg" class="hidden text-xs font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-700 rounded-lg px-3 py-2"></p>
+</div>
+</div>
+</form>
+</section>
+</main>
 
-        importBackupFileInput.addEventListener('change', () => {
-            const file = importBackupFileInput.files && importBackupFileInput.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || '{}'));
-                    const rawState = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-                    ctx.state = sanitizeState(rawState);
-                    ctx.activeQueueId = ctx.state.queueItems.length ? ctx.state.queueItems[0].id : null;
-                    ctx.stageFilter = 'all';
-                    ctx.emailBodyManuallyEdited = false;
-                    persistState(ctx.state);
+<!-- Shop Repair Order Board, Estimate & Email Tabs, DVI, Financials & History (Passcode: 0189) -->
+<section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-8 sm:py-12 border-t-4 border-flyerGold">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div>
+<span class="text-xs font-bold uppercase tracking-wider text-flyerGold">Shop Workflow & Repair Order Management</span>
+<h2 class="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+Shop RO Board & Console
+</h2>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<select aria-label="Filter ledger by year" class="ledger-year-select bg-steelPanel text-white border border-slate-600 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
+<option value="all">All Years</option>
+</select>
+<button id="saveAllShopDataBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+Save All Data
+</button>
+<button id="exportBackupJsonBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-flyerGold border border-flyerGold/50 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+Backup JSON
+</button>
+<button id="importBackupJsonBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-slate-100 border border-slate-600 font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+Restore JSON
+</button>
+<input id="importBackupFileInput" type="file" accept="application/json,.json" class="hidden">
+<button type="button" data-export-csv="true" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+Export Tax CSV
+</button>
+<!-- TRC Emblem Lock Button -->
+<button id="trcLockConsoleBtn" type="button" aria-label="Lock TRC Admin Console" class="hidden inline-flex items-center gap-1.5 bg-steelPanel hover:bg-brushedSteel text-white border border-flyerGold/70 font-bold text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+<svg class="w-4 h-4 shrink-0" viewBox="0 0 38 38" aria-hidden="true">
+<path d="M19 2 L34 8 V19 C34 28.5 27.5 34.5 19 36.5 C10.5 34.5 4 28.5 4 19 V8 Z" fill="#1f2430" stroke="#f2b705" stroke-width="2.2"/>
+<path d="M13 24 L24 13 M21 12 L26 17 M12 21 L17 26" stroke="#e03c31" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+<span>TRC Lock Admin</span>
+</button>
+<button id="adminQuickLockBtn" type="button" class="hidden bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+Lock
+</button>
+<button id="closeAdminSectionBtn" type="button" class="bg-steelPanel hover:bg-brushedSteel text-slate-200 border border-slate-600 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+Customer View
+</button>
+</div>
+</div>
 
-                    ctx.syncHoursUI();
-                    ctx.syncBayDisplay();
-                    ctx.syncNotifInputsFromState();
-                    ctx.syncRateAndPricingInputsFromState();
-                    ctx.syncFinanceInputsFromState();
-                    ctx.renderWorkflowStageFilterBar();
-                    ctx.renderQuoteQueue();
-                    ctx.loadItemIntoEditor(ctx.activeQueueId);
-                    ctx.renderFinancials();
-                    ctx.renderJobHistory();
-                    ctx.renderEstimateTab();
-                    setAdminBanner(`✓ Restored backup (${ctx.state.queueItems.length} open ROs, ${ctx.state.completedJobs.length} completed jobs).`, 'success');
-                } catch (err) {
-                    setAdminBanner('Could not read backup JSON file—check that it is a valid TRC backup.', 'error');
-                }
-            };
-            reader.readAsText(file);
-        });
-    }
+<div id="adminStatusBanner" class="text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5">
+Shop RO Board opened. Enter shop passcode to unlock.
+</div>
 
-    if (tabQueueBtn) tabQueueBtn.addEventListener('click', () => switchAdminTab('queue'));
-    if (tabEstimateBtn) tabEstimateBtn.addEventListener('click', () => switchAdminTab('estimate'));
-    if (tabFinancialsBtn) tabFinancialsBtn.addEventListener('click', () => switchAdminTab('financials'));
-    if (tabHistoryBtn) tabHistoryBtn.addEventListener('click', () => switchAdminTab('history'));
+<!-- Passcode Gate -->
+<div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
+<h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
+<p class="text-xs text-slate-300">Unlock to manage Repair Orders, customer estimates & emails, inspections, financials, and job history.</p>
+<div class="flex gap-2">
+<input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
+<button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
+Unlock
+</button>
+</div>
+<p id="passcodeErrorMsg" class="hidden text-xs font-semibold text-red-400">Incorrect passcode. Please try again.</p>
+</div>
 
-    if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', attemptUnlock);
-    if (adminPasscodeInput) {
-        adminPasscodeInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') attemptUnlock();
-        });
-    }
+<!-- Unlocked Admin Workspace -->
+<div id="adminWorkspaceBody" class="hidden space-y-5">
 
-    ctx.syncHoursUI();
-    ctx.syncBayDisplay();
-    ctx.syncNotifInputsFromState();
-    ctx.syncRateAndPricingInputsFromState();
-    ctx.syncFinanceInputsFromState();
-    ctx.renderFlatRatePresetInfo();
-    ctx.renderWorkflowStageFilterBar();
-    ctx.renderQuoteQueue();
-    ctx.loadItemIntoEditor(ctx.activeQueueId);
-    ctx.renderFinancials();
-    ctx.renderJobHistory();
-    ctx.renderEstimateTab();
-    setConsoleUnlocked(isConsoleUnlocked());
-})();
+<!-- Admin Navigation Tabs -->
+<div class="flex flex-wrap items-center justify-between gap-3 bg-steelPanel p-2 rounded-xl border border-brushedSteel">
+<div class="flex flex-wrap gap-2">
+<button id="tabQueueBtn" type="button" data-admin-tab="queue" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-flyerGold text-gunmetal cursor-pointer">
+Workflow & ROs (<span id="tabQueueCount">0</span>)
+</button>
+<button id="tabEstimateBtn" type="button" data-admin-tab="estimate" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+Estimate & Email
+</button>
+<button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+Financials (<span id="tabFinancialsCount">0</span>)
+</button>
+<button id="tabHistoryBtn" type="button" data-admin-tab="history" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
+Job History (<span id="tabHistoryCount">0</span>)
+</button>
+</div>
+<button id="createNewRoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
++ New Walk-In RO
+</button>
+</div>
+
+<!-- TAB 1: Workflow Board & Itemized RO Builder -->
+<div id="adminTabQueue" class="space-y-5">
+<div class="bg-white text-gunmetal rounded-2xl p-4 sm:p-5 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div>
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">1-Bay Status</span>
+<p id="adminBayStatusText" class="text-sm sm:text-base font-bold text-amber-700">By Appointment Only (1 Bay)</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button id="setBayApptBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+By Appointment
+</button>
+<button id="setBayOpenBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+Open Bay Tonight
+</button>
+<button id="setBayBookedBtn" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
+Bay Full / Booked
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+<summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+Shop Hours & Quick Slot Calendar
+</summary>
+<div class="space-y-3 pt-3">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex flex-wrap gap-1.5 text-xs font-bold">
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="1" checked> Mon
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="2" checked> Tue
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="3" checked> Wed
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="4" checked> Thu
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="5" checked> Fri
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="6"> Sat
+</label>
+<label class="inline-flex items-center gap-1 bg-white border border-slate-300 px-2 py-1 rounded cursor-pointer">
+<input type="checkbox" class="shop-day-cb accent-amber-600" value="0"> Sun
+</label>
+</div>
+<button id="saveHoursBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+Save Hours
+</button>
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<div>
+<label for="shopOpenTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Opens</label>
+<input id="shopOpenTimeInput" type="time" value="16:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+</div>
+<div>
+<label for="shopCloseTimeInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Closes</label>
+<input id="shopCloseTimeInput" type="time" value="22:00" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+</div>
+<div class="col-span-2">
+<label for="shopHoursLabelInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Display Label</label>
+<input id="shopHoursLabelInput" type="text" value="Mon – Fri: 4:00 PM – 10:00 PM" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white">
+</div>
+</div>
+
+<div id="availabilityCalendarGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+</div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+<summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
+Email & Push Notification Endpoints
+</summary>
+<div class="space-y-3 pt-3">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+<div>
+<label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Email</label>
+<input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+</div>
+<div>
+<label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Key</label>
+<input id="web3formsKeyInput" type="text" placeholder="Optional key" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+</div>
+<div>
+<label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook</label>
+<input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/topic" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+</div>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="text-[11px] text-slate-500">Requests always save locally in your RO Board.</span>
+<button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
+Save Alerts
+</button>
+</div>
+</div>
+</details>
+</div>
+</div>
+
+<!-- Visual Workflow Stage Filter Strip -->
+<div class="bg-steelPanel border border-brushedSteel rounded-2xl p-3 sm:p-4 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase tracking-wider text-flyerGold">Workflow Pipeline Lanes</span>
+<span class="text-[11px] text-concreteGray">Filter or track every Repair Order stage</span>
+</div>
+<div id="workflowStageFilterBar" class="flex flex-wrap gap-2"></div>
+</div>
+
+<!-- RO Queue List + Itemized RO Editor -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+<div class="lg:col-span-4 bg-steelPanel border border-brushedSteel rounded-2xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-heading text-base font-bold uppercase text-white">Repair Orders</h3>
+<span id="queueCountLabel" class="text-xs font-bold bg-flyerGold text-gunmetal px-2.5 py-0.5 rounded-full">0</span>
+</div>
+<div id="quoteQueueList" class="space-y-2.5"></div>
+</div>
+
+<div class="lg:col-span-8 bg-white text-gunmetal rounded-2xl p-4 sm:p-6 space-y-5">
+<div class="border-b border-slate-200 pb-4 space-y-3">
+<div class="flex flex-wrap items-start justify-between gap-3">
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-2">
+<span id="activeRoBadge" class="bg-gunmetal text-flyerGold font-heading text-xs font-bold uppercase px-2.5 py-0.5 rounded">RO #101</span>
+<select id="roStageSelect" aria-label="Repair Order Stage" class="rounded-lg border border-slate-300 bg-slate-100 text-gunmetal font-bold text-xs px-2.5 py-1 cursor-pointer focus:outline-none focus:border-amber-600">
+<option value="new">1. New Request</option>
+<option value="quoted">2. Estimate Sent</option>
+<option value="scheduled">3. Scheduled / Parts Ready</option>
+<option value="in_bay">4. In Bay (Wrenching)</option>
+<option value="ready">5. Ready for Pickup</option>
+</select>
+<button id="advanceStageBtn" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-[11px] px-2.5 py-1 rounded-lg cursor-pointer">
+Next Stage →
+</button>
+</div>
+<h3 id="activeJobTitle" class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">No Active Repair Orders</h3>
+<p id="activeJobSub" class="text-xs text-slate-600">Customer requests submitted on the main page appear here automatically.</p>
+</div>
+
+<div class="flex flex-wrap items-center gap-2 shrink-0">
+<button id="openEstimateFromRoBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3 py-2 rounded-lg cursor-po

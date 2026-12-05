@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+<!-- === BLOCK 1: HEAD, TAILWIND & STYLES [START] === -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,8 +74,10 @@
         }
     </style>
 </head>
+<!-- === BLOCK 1: HEAD, TAILWIND & STYLES [END] === -->
 <body class="bg-gunmetal text-shopChalk font-sans antialiased selection:bg-flyerGold selection:text-gunmetal">
 
+    <!-- === BLOCK 2: SHARED SVG GRADIENTS & HEADER [START] === -->
     <!-- Shared SVG Gradients for Shield & Tool Emblems -->
     <svg class="w-0 h-0 absolute" aria-hidden="true">
         <defs>
@@ -144,9 +147,11 @@
             </div>
         </div>
     </header>
+    <!-- === BLOCK 2: SHARED SVG GRADIENTS & HEADER [END] === -->
 
     <!-- Customer Facing Main Content -->
     <main id="customerView">
+        <!-- === BLOCK 3: HERO & 1-BAY STATUS BAR [START] === -->
         <!-- Hero & 1-Bay Status Strip -->
         <section class="steel-texture text-shopChalk py-10 sm:py-12 border-b border-brushedSteel">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
@@ -219,7 +224,9 @@
                 </div>
             </div>
         </section>
+        <!-- === BLOCK 3: HERO & 1-BAY STATUS BAR [END] === -->
 
+        <!-- === BLOCK 4: SERVICES & PROCESS [START] === -->
         <!-- Services & Process -->
         <section id="services" class="py-10 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
             <div class="space-y-1">
@@ -266,7 +273,9 @@
                 </div>
             </div>
         </section>
+        <!-- === BLOCK 4: SERVICES & PROCESS [END] === -->
 
+        <!-- === BLOCK 5: HOURS, POLICY & QR CODE [START] === -->
         <!-- Hours, Policy & Compact QR -->
         <section id="hours-policy" class="py-10 sm:py-12 bg-steelPanel/50 border-y border-brushedSteel">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
@@ -330,7 +339,9 @@
                 </div>
             </div>
         </section>
+        <!-- === BLOCK 5: HOURS, POLICY & QR CODE [END] === -->
 
+        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM [START] === -->
         <!-- Customer Service Request Form -->
         <section id="intake" class="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
             <div class="flex flex-wrap items-end justify-between gap-4">
@@ -481,8 +492,10 @@
                 </div>
             </form>
         </section>
+        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM [END] === -->
     </main>
 
+    <!-- === BLOCK 7: SHOP RO BOARD & ADMIN CONSOLE [START] === -->
     <!-- Shop Repair Order Board, Estimate & Email Tabs, DVI, Financials & History (Passcode: 0189) -->
     <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-8 sm:py-12 border-t-4 border-flyerGold">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
@@ -568,6 +581,7 @@
                     </button>
                 </div>
 
+                <!-- === BLOCK 7A: ADMIN TAB 1 - WORKFLOW & ROS [START] === -->
                 <!-- TAB 1: Workflow Board & Itemized RO Builder -->
                 <div id="adminTabQueue" class="space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-4 sm:p-5 space-y-4">
@@ -918,7 +932,9 @@
                         </div>
                     </div>
                 </div>
+                <!-- === BLOCK 7A: ADMIN TAB 1 - WORKFLOW & ROS [END] === -->
 
+                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & EMAIL [START] === -->
                 <!-- TAB 2: Dedicated Estimate Generator & Email Sub-Tab -->
                 <div id="adminTabEstimate" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5">
@@ -1120,7 +1136,9 @@
                         </div>
                     </div>
                 </div>
+                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & EMAIL [END] === -->
 
+                <!-- === BLOCK 7C: ADMIN TAB 3 - FINANCIALS [START] === -->
                 <!-- TAB 3: Financials & Completed Jobs Ledger -->
                 <div id="adminTabFinancials" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
@@ -1233,7 +1251,9 @@
                         </div>
                     </div>
                 </div>
+                <!-- === BLOCK 7C: ADMIN TAB 3 - FINANCIALS [END] === -->
 
+                <!-- === BLOCK 7D: ADMIN TAB 4 - JOB HISTORY [START] === -->
                 <!-- TAB 4: Job History (Saved Completed Jobs Reference + Search) -->
                 <div id="adminTabHistory" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 space-y-5">
@@ -1265,11 +1285,14 @@
                         <div id="jobHistoryList" class="space-y-2.5"></div>
                     </div>
                 </div>
+                <!-- === BLOCK 7D: ADMIN TAB 4 - JOB HISTORY [END] === -->
 
             </div>
         </div>
     </section>
+    <!-- === BLOCK 7: SHOP RO BOARD & ADMIN CONSOLE [END] === -->
 
+    <!-- === BLOCK 8: FOOTER [START] === -->
     <!-- Footer -->
     <footer class="bg-gunmetal text-slate-300 border-t border-brushedSteel py-7 text-xs">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
@@ -1282,7 +1305,9 @@
             </button>
         </div>
     </footer>
+    <!-- === BLOCK 8: FOOTER [END] === -->
 
+    <!-- === BLOCK 9: APP JAVASCRIPT [START] === -->
     <script>
         // Thompson's Repair Clinic interactive state, flat-rate presets, RO board, estimate builder & ledger logic
         (function () {
@@ -4191,7 +4216,6 @@
                         state.fedBracket = parseFloat(fedBracketSelect.value) || 0.12;
                         persistState(state);
                         renderFinancials();
-                        renderJobHistory();
                     });
                 }
 
@@ -4200,140 +4224,48 @@
                         const t = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
                         const s = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
                         const h = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
-                        const fb = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
                         if (t + s + h !== 100) {
-                            setAdminBanner(`Split percentages currently add up to ${t + s + h}%. Adjust so Tax + Shop + Take-Home equals 100%.`, 'error');
+                            setAdminBanner(`Percentages must add up to 100% (currently ${t + s + h}%).`, 'error');
                             return;
                         }
                         state.taxPercent = t;
                         state.shopFeePercent = s;
                         state.takeHomePercent = h;
-                        state.fedBracket = fb;
+                        state.fedBracket = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
                         persistState(state);
                         renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner(`Saved split (${t}% Tax / ${s}% Shop / ${h}% Take-Home) and ${Math.round(fb * 100)}% federal tax bracket.`, 'success');
-                    });
-                }
-
-                function setUnlockedUiVisibility(unlocked) {
-                    if (adminPasscodeGate) adminPasscodeGate.classList.toggle('hidden', unlocked);
-                    if (adminWorkspaceBody) adminWorkspaceBody.classList.toggle('hidden', !unlocked);
-                    if (trcLockConsoleBtn) trcLockConsoleBtn.classList.toggle('hidden', !unlocked);
-                    if (adminQuickLockBtn) adminQuickLockBtn.classList.toggle('hidden', !unlocked);
-                }
-
-                function openAdminPanel() {
-                    if (!adminSection) return;
-                    adminSection.classList.remove('hidden');
-                    adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    if (isAdminUnlocked) {
-                        setUnlockedUiVisibility(true);
-                        syncYearDropdowns();
-                        syncSplitInputsFromState();
-                        syncRateAndPricingInputsFromState();
-                        syncNotifInputsFromState();
-                        syncHoursUI();
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner('Shop RO Board unlocked.', 'success');
-                    } else {
-                        setUnlockedUiVisibility(false);
-                        setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
-                        if (adminPasscodeInput) adminPasscodeInput.focus();
-                    }
-                }
-
-                function lockAdminConsole() {
-                    isAdminUnlocked = false;
-                    try {
-                        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
-                    } catch (e) {}
-                    if (adminPasscodeInput) adminPasscodeInput.value = '';
-                    if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                    setUnlockedUiVisibility(false);
-                    setAdminBanner('Admin console locked. Enter shop passcode to unlock.', 'neutral');
-                }
-
-                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminPanel);
-                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminPanel);
-                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAdminConsole);
-                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdminConsole);
-
-                if (closeAdminSectionBtn) {
-                    closeAdminSectionBtn.addEventListener('click', () => {
-                        if (adminSection) adminSection.classList.add('hidden');
-                        if (customerView) customerView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    });
-                }
-
-                if (unlockAdminBtn && adminPasscodeInput) {
-                    unlockAdminBtn.addEventListener('click', () => {
-                        if (adminPasscodeInput.value.trim() === ADMIN_PASSCODE) {
-                            isAdminUnlocked = true;
-                            try {
-                                sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
-                            } catch (e) {}
-                            if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                            setUnlockedUiVisibility(true);
-                            switchAdminTab('queue');
-                            syncYearDropdowns();
-                            syncSplitInputsFromState();
-                            syncRateAndPricingInputsFromState();
-                            syncNotifInputsFromState();
-                            syncHoursUI();
-                            renderWorkflowStageFilterBar();
-                            renderQuoteQueue();
-                            loadItemIntoEditor(activeQueueId);
-                            renderEstimateTab();
-                            renderFinancials();
-                            renderJobHistory();
-                            setAdminBanner('Shop RO Board unlocked.', 'success');
-                        } else if (passcodeErrorMsg) {
-                            passcodeErrorMsg.classList.remove('hidden');
-                        }
-                    });
-
-                    adminPasscodeInput.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            unlockAdminBtn.click();
-                        }
+                        setAdminBanner(`Saved allocation split (${t}% Taxes / ${s}% Shop / ${h}% Take-Home) and ${Math.round(state.fedBracket * 100)}% Federal bracket.`, 'success');
                     });
                 }
 
                 function syncBayDisplay() {
                     if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Open Bay Time Available';
+                            adminBayStatusText.textContent = `Open Bay Tonight (${state.hoursLabel})`;
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/80 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = 'Open Bay Time Available • 1-Bay Hobby Shop';
+                            publicBayTitle.textContent = 'Open Bay Tonight • 1-Bay Hobby Shop';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Open bay time available within <strong class="text-white">${state.hoursLabel}</strong> (by appointment). Submit your request and availability below&mdash;I will <strong class="text-white">email your estimate and open times</strong>.`;
+                            publicBayDesc.innerHTML = `I have <strong class="text-white">open 1-bay space tonight</strong> (<span class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Submit your request below&mdash;I will email your labor estimate and open times right away.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = 'Bay Currently Full / Booked Out';
+                            adminBayStatusText.textContent = 'Bay Full / Booked — Taking Next-Opening Requests';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emblemRed rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-500 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Currently Full • Next Openings Emailed';
+                            publicBayTitle.textContent = 'Bay Booked Tonight • Taking Next-Slot Requests';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `The single bay is currently booked up. You can still submit a request for the next opening within <strong class="text-white">${state.hoursLabel}</strong> and I will email you an estimate and upcoming dates.`;
+                            publicBayDesc.innerHTML = `My single bay is currently full, but I am <strong class="text-white">scheduling the next open slots</strong> (<span class="text-flyerGold font-semibold">${state.hoursLabel}</span>). Send your request below&mdash;I will email your estimate and next open bay times.`;
                         }
                     } else {
                         if (adminBayStatusText) {
@@ -4353,66 +4285,160 @@
                     recalculateQuoteAndReplies();
                 }
 
-                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => {
-                    state.bayMode = 'appointment';
-                    persistState(state);
-                    syncBayDisplay();
-                    setAdminBanner('Bay status set to By Appointment Only.', 'success');
-                });
-                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => {
-                    state.bayMode = 'open';
-                    persistState(state);
-                    syncBayDisplay();
-                    setAdminBanner('Bay status set to Open Bay Time Available.', 'success');
-                });
-                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => {
-                    state.bayMode = 'booked';
-                    persistState(state);
-                    syncBayDisplay();
-                    setAdminBanner('Bay status set to Bay Currently Full / Booked Out.', 'success');
-                });
+                function openAdminDrawer() {
+                    if (customerView) customerView.classList.add('hidden');
+                    if (adminSection) {
+                        adminSection.classList.remove('hidden');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                    if (!isAdminUnlocked && adminPasscodeInput) {
+                        setTimeout(() => adminPasscodeInput.focus(), 120);
+                    }
+                }
 
-                if (saveHoursBtn) {
-                    saveHoursBtn.addEventListener('click', () => {
-                        const checkedDays = [];
-                        dayCheckboxes.forEach((cb) => {
-                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
-                        });
-                        state.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
-                        state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
-                        state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
-                        const customLabel = shopHoursLabelInput ? shopHoursLabelInput.value.trim() : '';
-                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
-                        persistState(state);
-                        syncHoursUI();
-                        syncBayDisplay();
-                        setAdminBanner(`Saved shop hours: ${state.hoursLabel}`, 'success');
+                function closeAdminToCustomerView() {
+                    if (adminSection) adminSection.classList.add('hidden');
+                    if (customerView) {
+                        customerView.classList.remove('hidden');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+
+                function setAdminUnlockedState(unlocked) {
+                    isAdminUnlocked = unlocked;
+                    if (unlocked) {
+                        sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
+                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.remove('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                        setAdminBanner('Shop RO Board unlocked. Select any Repair Order to build estimates, email customers, or complete jobs.', 'success');
+                        switchAdminTab(activeAdminTab);
+                    } else {
+                        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+                        if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
+                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.add('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
+                        if (adminPasscodeInput) adminPasscodeInput.value = '';
+                        setAdminBanner('Shop RO Board locked. Enter shop passcode to unlock.', 'neutral');
+                    }
+                }
+
+                function tryUnlockAdmin() {
+                    const entered = (adminPasscodeInput && adminPasscodeInput.value.trim()) || '';
+                    if (entered === ADMIN_PASSCODE) {
+                        setAdminUnlockedState(true);
+                    } else {
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
+                        setAdminBanner('Incorrect passcode entered.', 'error');
+                        if (adminPasscodeInput) {
+                            adminPasscodeInput.value = '';
+                            adminPasscodeInput.focus();
+                        }
+                    }
+                }
+
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminDrawer);
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminDrawer);
+                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', closeAdminToCustomerView);
+                if (trcLockConsoleBtn) {
+                    trcLockConsoleBtn.addEventListener('click', () => {
+                        setAdminUnlockedState(false);
+                        closeAdminToCustomerView();
+                    });
+                }
+                if (adminQuickLockBtn) {
+                    adminQuickLockBtn.addEventListener('click', () => setAdminUnlockedState(false));
+                }
+                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', tryUnlockAdmin);
+                if (adminPasscodeInput) {
+                    adminPasscodeInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            tryUnlockAdmin();
+                        }
                     });
                 }
 
-                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentMethodSelect, paymentHandleInput].forEach((el) => {
+                if (setBayApptBtn) {
+                    setBayApptBtn.addEventListener('click', () => {
+                        state.bayMode = 'appointment';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Updated 1-bay status to: By Appointment Only.', 'success');
+                    });
+                }
+
+                if (setBayOpenBtn) {
+                    setBayOpenBtn.addEventListener('click', () => {
+                        state.bayMode = 'open';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Updated 1-bay status to: Open Bay Tonight.', 'success');
+                    });
+                }
+
+                if (setBayBookedBtn) {
+                    setBayBookedBtn.addEventListener('click', () => {
+                        state.bayMode = 'booked';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Updated 1-bay status to: Bay Full / Booked.', 'success');
+                    });
+                }
+
+                if (saveHoursBtn) {
+                    saveHoursBtn.addEventListener('click', () => {
+                        const selectedDays = [];
+                        dayCheckboxes.forEach((cb) => {
+                            if (cb.checked) selectedDays.push(parseInt(cb.value, 10));
+                        });
+                        if (selectedDays.length === 0) {
+                            setAdminBanner('Select at least one open day for your shop schedule.', 'error');
+                            return;
+                        }
+                        state.activeDays = selectedDays;
+                        state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
+                        state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
+                        const customLabel = shopHoursLabelInput && shopHoursLabelInput.value.trim();
+                        if (customLabel) {
+                            state.hoursLabel = customLabel;
+                        } else {
+                            state.hoursLabel = `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
+                        }
+                        persistState(state);
+                        syncHoursUI();
+                        syncBayDisplay();
+                        setAdminBanner(`Saved shop hours (${state.hoursLabel}) and refreshed quick slot buttons.`, 'success');
+                    });
+                }
+
+                [
+                    baseLaborRateInput,
+                    flatAdjustmentInput,
+                    easyMultInput,
+                    moderateMultInput,
+                    hardMultInput,
+                    appointmentSlotInput,
+                    bookingLinkInput,
+                    paymentMethodSelect,
+                    paymentHandleInput
+                ].forEach((el) => {
                     if (el) {
                         el.addEventListener('input', () => {
-                            if (el === baseLaborRateInput && estLaborRateInput) {
-                                estLaborRateInput.value = baseLaborRateInput.value;
-                            }
-                            if (el === flatAdjustmentInput && estFlatAdjInput) {
-                                estFlatAdjInput.value = flatAdjustmentInput.value;
-                            }
-                            if (el === appointmentSlotInput && estSlotInput) {
-                                estSlotInput.value = appointmentSlotInput.value;
-                            }
-                            emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
                             renderServiceLines(getActiveItem());
                             renderQuoteQueue();
+                            renderEstimateTab();
                             persistState(state);
                         });
                         el.addEventListener('change', () => {
-                            emailBodyManuallyEdited = false;
                             recalculateQuoteAndReplies();
                             renderServiceLines(getActiveItem());
                             renderQuoteQueue();
+                            renderEstimateTab();
                             persistState(state);
                         });
                     }
@@ -4423,8 +4449,9 @@
                         copyToClipboard(estimateReplyText.value, () => {
                             if (copiedEstimateBadge) {
                                 copiedEstimateBadge.classList.remove('hidden');
-                                setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 1800);
+                                setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 2500);
                             }
+                            setAdminBanner('Copied itemized estimate & open bay slot reply to clipboard.', 'success');
                         });
                     });
                 }
@@ -4434,27 +4461,31 @@
                         copyToClipboard(completeReplyText.value, () => {
                             if (copiedCompleteBadge) {
                                 copiedCompleteBadge.classList.remove('hidden');
-                                setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 1800);
+                                setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 2500);
                             }
+                            setAdminBanner('Copied job completion, DVI & pickup message to clipboard.', 'success');
                         });
                     });
                 }
 
+                // Initial render across all customer & admin surfaces
                 syncYearDropdowns();
                 syncSplitInputsFromState();
                 syncRateAndPricingInputsFromState();
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
-                renderFlatRatePresetInfo();
                 renderWorkflowStageFilterBar();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
                 renderEstimateTab();
                 renderFinancials();
                 renderJobHistory();
-                refreshRequestPreview();
-                setUnlockedUiVisibility(false);
+                renderFlatRatePresetInfo();
+
+                if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') {
+                    setAdminUnlockedState(true);
+                }
             }
 
             if (document.readyState === 'loading') {
@@ -4464,6 +4495,6 @@
             }
         })();
     </script>
+    <!-- === BLOCK 9: APP JAVASCRIPT [END] === -->
 </body>
-</html>
-```
+    </html>

@@ -134,6 +134,7 @@
                 <a href="#services" class="hover:text-flyerGold transition-colors">Services</a>
                 <a href="#hours-policy" class="hover:text-flyerGold transition-colors">Hours &amp; Policy</a>
                 <a href="#request-service" class="hover:text-flyerGold transition-colors">Request Service</a>
+                <a href="#ro-status-lookup" class="hover:text-flyerGold transition-colors">Check RO / Reply</a>
             </nav>
 
             <div class="flex items-center gap-2">
@@ -214,7 +215,7 @@
                                 </span>
                             </div>
                             <p id="publicBayDesc" class="text-xs sm:text-sm text-slate-300">
-                                Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</span>). Share your availability and vehicle or small engine details here&mdash;I will email you an estimate and open bay times.
+                                Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</span>). Submit your request right here on the page and check back with your RO # to read estimates and reply.
                             </p>
                         </div>
                     </div>
@@ -264,10 +265,10 @@
                 <div class="bg-steelPanel rounded-xl border border-brushedSteel p-5 space-y-2.5">
                     <h3 class="font-heading text-lg font-bold uppercase text-flyerGold">Booking Process</h3>
                     <ul class="text-sm text-slate-200 space-y-1.5">
-                        <li>&bull; Submit your request online (email follow-up)</li>
-                        <li>&bull; Include your email &amp; general availability</li>
+                        <li>&bull; Submit your request right here on the page</li>
+                        <li>&bull; Save your RO # &amp; email/phone to check status</li>
                         <li>&bull; Bring your parts&mdash;no retail parts markup</li>
-                        <li>&bull; Receive your labor estimate &amp; open times via email</li>
+                        <li>&bull; Read your estimate &amp; reply right on the page</li>
                         <li>&bull; Pay cash upon pickup</li>
                     </ul>
                 </div>
@@ -341,8 +342,8 @@
         </section>
         <!-- === BLOCK 5: HOURS, POLICY & QR CODE [END] === -->
 
-        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM [START] === -->
-        <section id="request-service" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM & ON-PAGE STATUS THREAD [START] === -->
+        <section id="request-service" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
             <div class="bg-steelPanel border border-slate-700 rounded-2xl p-5 sm:p-7 space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-4">
                     <div>
@@ -350,7 +351,7 @@
                             Request Service / Repair Estimate
                         </h2>
                         <p class="text-xs sm:text-sm text-concreteGray mt-1">
-                            Enter your contact info, decode a 17-character VIN via NHTSA vPIC, or pick your year, make, model, and engine.
+                            Enter your contact info, decode a 17-character VIN via NHTSA vPIC, or pick your year, make, model, and engine. All updates land right on this page.
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -508,12 +509,89 @@
                     </div>
                 </form>
             </div>
+
+            <!-- On-Page Customer Status & Message Thread -->
+            <div id="ro-status-lookup" class="bg-steelPanel border border-slate-700 rounded-2xl p-5 sm:p-7 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-4">
+                    <div>
+                        <h3 class="font-heading text-xl font-bold uppercase tracking-wide text-flyerGold">
+                            Check RO Status &amp; Message Thread (On Page)
+                        </h3>
+                        <p class="text-xs sm:text-sm text-concreteGray mt-1">
+                            Look up your RO # and email or phone number to read estimates, bay slots, and post replies directly here on the site.
+                        </p>
+                    </div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider bg-gunmetal text-emerald-300 border border-emerald-700/60 px-3 py-1 rounded-full shrink-0">
+                        On-Page Thread
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="lookupRoNumberInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                            RO Number
+                        </label>
+                        <input id="lookupRoNumberInput" type="text" placeholder="e.g. 101 or #101"
+                            class="w-full rounded-xl border border-slate-600 bg-gunmetal px-3.5 py-2.5 text-sm font-mono text-white placeholder-slate-400 focus:border-flyerGold focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="lookupContactInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                            Email or Phone Used on Request
+                        </label>
+                        <input id="lookupContactInput" type="text" placeholder="you@example.com or (555) 555-5555"
+                            class="w-full rounded-xl border border-slate-600 bg-gunmetal px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-flyerGold focus:outline-none">
+                    </div>
+                    <div class="flex items-end">
+                        <button id="lookupRoThreadBtn" type="button"
+                            class="w-full px-5 py-2.5 rounded-xl bg-flyerGold hover:bg-amber-400 text-gunmetal font-heading text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer">
+                            Open Thread
+                        </button>
+                    </div>
+                </div>
+
+                <p id="customerThreadStatusMsg" class="text-xs text-concreteGray">
+                    Enter your RO number and email or phone number above to view your messages.
+                </p>
+
+                <div id="customerThreadPanel" class="hidden bg-gunmetal/90 border border-slate-700 rounded-xl p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="custThreadRoBadge" class="bg-flyerGold text-gunmetal font-heading text-xs font-bold uppercase px-2.5 py-0.5 rounded">RO #101</span>
+                                <span id="custThreadStageBadge" class="text-xs font-semibold text-emerald-300">New Request</span>
+                            </div>
+                            <h4 id="custThreadVehicleTitle" class="font-heading text-lg font-bold uppercase text-white mt-1"></h4>
+                            <p id="custThreadSummarySub" class="text-xs text-slate-300"></p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Current Labor Est.</span>
+                            <span id="custThreadEstTotal" class="font-heading text-xl font-bold text-flyerGold">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div id="customerThreadMessagesList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+
+                    <div class="space-y-2 border-t border-slate-700 pt-3">
+                        <label for="customerThreadReplyInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Reply to Shop on This Page
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input id="customerThreadReplyInput" type="text" placeholder="Confirm bay time, ask a question, or share parts details..."
+                                class="flex-1 rounded-xl border border-slate-600 bg-steelPanel px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-flyerGold focus:outline-none">
+                            <button id="customerThreadSendBtn" type="button"
+                                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading text-sm font-bold uppercase tracking-wide transition-colors cursor-pointer shrink-0">
+                                Post Reply
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM [END] === -->
+        <!-- === BLOCK 6: CUSTOMER SERVICE REQUEST FORM & ON-PAGE STATUS THREAD [END] === -->
     </main>
 
     <!-- === BLOCK 7: SHOP RO BOARD & ADMIN CONSOLE [START] === -->
-    <!-- Shop Repair Order Board, Estimate & Email Tabs, DVI, Financials & History (Passcode: 0189) -->
+    <!-- Shop Repair Order Board, Estimate & On-Page Thread Tabs, DVI, Financials & History (Passcode: 0189) -->
     <section id="adminSection" class="hidden bg-gunmetal text-shopChalk py-8 sm:py-12 border-t-4 border-flyerGold">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -564,7 +642,7 @@
             <!-- Passcode Gate -->
             <div id="adminPasscodeGate" class="bg-steelPanel border border-brushedSteel rounded-2xl p-6 max-w-md space-y-4">
                 <h3 class="font-heading text-lg font-bold uppercase text-white">Enter Shop Passcode</h3>
-                <p class="text-xs text-slate-300">Unlock to manage Repair Orders, customer estimates &amp; emails, inspections, financials, and job history.</p>
+                <p class="text-xs text-slate-300">Unlock to manage Repair Orders, on-page estimates &amp; message threads, inspections, financials, and job history.</p>
                 <div class="flex gap-2">
                     <input id="adminPasscodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full rounded-lg bg-gunmetal border border-slate-600 px-3.5 py-2.5 text-white text-base tracking-widest focus:outline-none focus:border-flyerGold">
                     <button id="unlockAdminBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-sm px-5 py-2.5 rounded-lg shrink-0 cursor-pointer">
@@ -584,7 +662,7 @@
                             Workflow &amp; ROs (<span id="tabQueueCount">0</span>)
                         </button>
                         <button id="tabEstimateBtn" type="button" data-admin-tab="estimate" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
-                            Estimate &amp; Email
+                            Estimate &amp; Thread
                         </button>
                         <button id="tabFinancialsBtn" type="button" data-admin-tab="financials" class="admin-tab-btn px-4 py-2 rounded-lg font-heading text-sm uppercase tracking-wide font-bold bg-gunmetal text-slate-200 hover:bg-brushedSteel cursor-pointer">
                             Financials (<span id="tabFinancialsCount">0</span>)
@@ -676,27 +754,27 @@
 
                             <details class="bg-slate-50 border border-slate-200 rounded-xl p-3">
                                 <summary class="text-xs font-bold uppercase tracking-wider text-gunmetal cursor-pointer select-none">
-                                    Email &amp; Push Notification Endpoints
+                                    On-Page Sync &amp; Alert Endpoints
                                 </summary>
                                 <div class="space-y-3 pt-3">
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                         <div>
-                                            <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Shop Email</label>
+                                            <label for="notifEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Alert Ref Email</label>
                                             <input id="notifEmailToInput" type="email" value="jibberjabber31@gmail.com" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
                                         </div>
                                         <div>
-                                            <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Web3Forms Key</label>
-                                            <input id="web3formsKeyInput" type="text" placeholder="Optional key" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
+                                            <label for="web3formsKeyInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Apps Script Web App URL</label>
+                                            <input id="web3formsKeyInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
                                         </div>
                                         <div>
-                                            <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook</label>
+                                            <label for="pushWebhookUrlInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Push Webhook (ntfy)</label>
                                             <input id="pushWebhookUrlInput" type="url" placeholder="https://ntfy.sh/topic" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono bg-white">
                                         </div>
                                     </div>
                                     <div class="flex items-center justify-between gap-2">
-                                        <span class="text-[11px] text-slate-500">Requests always save locally in your RO Board.</span>
+                                        <span class="text-[11px] text-slate-500">All communication stays on the page; optional Apps Script URL syncs ROs &amp; threads.</span>
                                         <button id="saveNotifSettingsBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">
-                                            Save Alerts
+                                            Save Sync &amp; Alerts
                                         </button>
                                     </div>
                                 </div>
@@ -746,7 +824,7 @@
 
                                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                                         <button id="openEstimateFromRoBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
-                                            Open Estimate Tab
+                                            Open Estimate &amp; Thread
                                         </button>
                                         <button id="copyResearchPromptBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-flyerGold font-bold text-xs px-3 py-2 rounded-lg cursor-pointer">
                                             Copy for Research
@@ -859,7 +937,7 @@
                                     <span id="dviSummaryBadge" class="text-[11px] font-bold text-slate-500">All Good</span>
                                 </summary>
                                 <div class="pt-3 space-y-2.5">
-                                    <p class="text-[11px] text-slate-500">Flagged Yellow (Monitor) or Red (Needs Attention) items automatically populate a "Recommended Next Time" section in your completion email.</p>
+                                    <p class="text-[11px] text-slate-500">Flagged Yellow (Monitor) or Red (Needs Attention) items automatically populate a "Recommended Next Time" section in your on-page completion update.</p>
                                     <div id="dviChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
                                 </div>
                             </details>
@@ -908,7 +986,7 @@
 
                             <div class="space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs">
-                                    <span class="font-bold uppercase text-slate-600">Customer Reply Target:</span>
+                                    <span class="font-bold uppercase text-slate-600">On-Page RO Thread Target:</span>
                                     <span id="customerReplyTargetReadout" class="font-semibold text-gunmetal">No customer selected</span>
                                 </div>
 
@@ -921,10 +999,10 @@
                                         <textarea id="estimateReplyText" rows="10" class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                         <div class="grid grid-cols-2 gap-2">
                                             <button id="replyEstimateDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
-                                                Email Customer
+                                                Post to RO Thread
                                             </button>
                                             <button id="copyEstimateReplyBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
-                                                Copy Reply
+                                                Copy Text
                                             </button>
                                         </div>
                                     </div>
@@ -937,10 +1015,10 @@
                                         <textarea id="completeReplyText" rows="10" class="w-full rounded-lg border border-emerald-300 bg-emerald-50/40 p-2.5 text-xs font-mono leading-relaxed"></textarea>
                                         <div class="grid grid-cols-2 gap-2">
                                             <button id="replyCompleteDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer truncate">
-                                                Email Customer
+                                                Post to RO Thread
                                             </button>
                                             <button id="copyCompleteReplyBtn" type="button" class="bg-gunmetal hover:bg-slate-800 text-white font-bold text-xs py-2 px-2.5 rounded-lg cursor-pointer">
-                                                Copy Reply
+                                                Copy Text
                                             </button>
                                         </div>
                                     </div>
@@ -951,15 +1029,15 @@
                 </div>
                 <!-- === BLOCK 7A: ADMIN TAB 1 - WORKFLOW & ROS [END] === -->
 
-                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & EMAIL [START] === -->
-                <!-- TAB 2: Dedicated Estimate Generator & Email Sub-Tab -->
+                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & ON-PAGE THREAD [START] === -->
+                <!-- TAB 2: Dedicated Estimate Generator & On-Page Thread Sub-Tab -->
                 <div id="adminTabEstimate" class="hidden space-y-5">
                     <div class="bg-white text-gunmetal rounded-2xl p-5 sm:p-6 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Request-Driven Quote &amp; Direct Delivery</span>
-                                <h3 class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">Customer Estimate Builder</h3>
-                                <p class="text-xs text-slate-500">Uses all request form details and your labor rate to build a clean estimate and email it directly to the customer.</p>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Request-Driven Quote &amp; On-Page Thread</span>
+                                <h3 class="font-heading text-xl sm:text-2xl font-bold uppercase text-gunmetal">Customer Estimate &amp; Thread</h3>
+                                <p class="text-xs text-slate-500">Builds estimates from request details and your labor rate, and posts updates directly to the RO's on-page message thread.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <label for="estRoSelect" class="text-xs font-bold uppercase text-slate-600">Repair Order:</label>
@@ -974,7 +1052,7 @@
                                 Estimate Sheet
                             </button>
                             <button id="estSubTabEmailBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wide bg-transparent text-slate-700 hover:bg-white cursor-pointer">
-                                Email Tab (<span id="estEmailRecipientBadge">No email</span>)
+                                RO Message Thread (<span id="estEmailRecipientBadge">0 msgs</span>)
                             </button>
                         </div>
 
@@ -1093,7 +1171,7 @@
 
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     <button id="estGoToEmailTabBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
-                                        Send via Email Tab &rarr;
+                                        Open RO Thread &rarr;
                                     </button>
                                     <button id="estCopyEstimateBtn" type="button" class="bg-flyerGold hover:bg-amber-400 text-gunmetal font-bold text-xs py-2.5 px-3 rounded-xl cursor-pointer">
                                         Copy Estimate Text
@@ -1109,43 +1187,45 @@
                             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                        <h4 class="font-heading text-base font-bold uppercase text-gunmetal">Send Estimate Straight to Customer Email</h4>
-                                        <p class="text-xs text-slate-600">Pre-filled from the request form's supplied email address, request details, and your labor rate.</p>
+                                        <h4 class="font-heading text-base font-bold uppercase text-gunmetal">On-Page RO Message Thread</h4>
+                                        <p class="text-xs text-slate-600">Messages stay right on the web page—no Gmail or external mail client is opened.</p>
                                     </div>
                                     <span id="estEmailDeliveryStatus" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Ready</span>
                                 </div>
 
+                                <div id="adminRoThreadHistoryList" class="space-y-2.5 max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-xl p-3"></div>
+
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label for="estEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Email (To)</label>
-                                        <input id="estEmailToInput" type="email" placeholder="customer@example.com" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-semibold text-gunmetal">
+                                        <label for="estEmailToInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Customer Lookup Contact (Email / Phone)</label>
+                                        <input id="estEmailToInput" type="text" placeholder="customer@example.com or phone" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-semibold text-gunmetal">
                                     </div>
                                     <div>
-                                        <label for="estEmailSubjectInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Email Subject</label>
+                                        <label for="estEmailSubjectInput" class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Update Tag / Subject</label>
                                         <input id="estEmailSubjectInput" type="text" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-gunmetal">
                                     </div>
                                 </div>
 
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
-                                        <label for="estEmailBodyTextarea" class="block text-[11px] font-bold uppercase text-slate-600">Estimate Email Body</label>
+                                        <label for="estEmailBodyTextarea" class="block text-[11px] font-bold uppercase text-slate-600">Message to Post on RO Thread</label>
                                         <button id="estRegenerateEmailBtn" type="button" class="text-[11px] font-bold text-amber-800 hover:underline cursor-pointer">
-                                            Refresh from Current Labor Rate &amp; Request
+                                            Refresh Estimate from Current Rate &amp; Request
                                         </button>
                                     </div>
-                                    <textarea id="estEmailBodyTextarea" rows="13" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-xs font-mono leading-relaxed text-gunmetal"></textarea>
+                                    <textarea id="estEmailBodyTextarea" rows="10" class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-xs font-mono leading-relaxed text-gunmetal"></textarea>
                                 </div>
 
                                 <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
                                     <p class="text-[11px] text-slate-500">
-                                        If a Web3Forms key is saved in Email &amp; Push Endpoints, it sends automatically in the background; otherwise it opens your email client pre-addressed to the customer and copies the estimate.
+                                        Posts directly to this RO's on-page thread (and syncs to your Apps Script Web App URL if configured).
                                     </p>
                                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                                         <button id="estCopyEmailBodyBtn" type="button" class="bg-slate-200 hover:bg-slate-300 text-gunmetal font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer">
-                                            Copy Email
+                                            Copy Message
                                         </button>
                                         <button id="estSendEmailDirectBtn" type="button" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer">
-                                            &#9993; Send Estimate Email
+                                            Post Estimate to Thread
                                         </button>
                                     </div>
                                 </div>
@@ -1153,7 +1233,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & EMAIL [END] === -->
+                <!-- === BLOCK 7B: ADMIN TAB 2 - ESTIMATE & ON-PAGE THREAD [END] === -->
 
                 <!-- === BLOCK 7C: ADMIN TAB 3 - FINANCIALS [START] === -->
                 <!-- TAB 3: Financials & Completed Jobs Ledger -->
@@ -1315,7 +1395,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-0.5">
                 <p class="text-white font-heading text-sm uppercase tracking-wide">Thompson's Repair Clinic &bull; Charles City, IA</p>
-                <p class="text-concreteGray">Email Communication Only &bull; Customer-Supplied Parts Welcome &bull; Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</p>
+                <p class="text-concreteGray">On-Page RO Thread &bull; Customer-Supplied Parts Welcome &bull; Mon&ndash;Fri, 4:00 PM &ndash; 10:00 PM</p>
             </div>
             <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-flyerGold underline cursor-pointer">
                 Shop RO Board
@@ -1326,7 +1406,7 @@
 
     <!-- === BLOCK 9: APP JAVASCRIPT [START] === -->
     <script>
-        // Thompson's Repair Clinic interactive state, NHTSA vPIC intake, RO board, estimate builder & ledger logic
+        // Thompson's Repair Clinic interactive state, NHTSA vPIC intake, RO board, on-page thread & ledger logic
         (function () {
             const ADMIN_PASSCODE = '0189';
             const STORAGE_KEY = 'trc_shop_settings_v25';
@@ -1499,6 +1579,16 @@
                         : { ...def };
                 });
 
+                const messages = Array.isArray(item.messages)
+                    ? item.messages.map((m, idx) => ({
+                        id: m.id || `msg-${Date.now()}-${idx}`,
+                        sender: m.sender === 'shop' ? 'shop' : 'customer',
+                        author: String(m.author || (m.sender === 'shop' ? "Thompson's Repair Clinic" : (item.customerName || 'Customer'))),
+                        text: String(m.text || ''),
+                        createdAt: String(m.createdAt || new Date().toLocaleString())
+                    })).filter((m) => m.text.trim())
+                    : [];
+
                 return {
                     ...item,
                     roNumber: roNum,
@@ -1511,6 +1601,7 @@
                         : 'Standard shop consumables included on flat-rate maintenance presets',
                     serviceLines: lines,
                     dvi,
+                    messages,
                     estimateNotes: typeof item.estimateNotes === 'string' ? item.estimateNotes : ''
                 };
             }
@@ -1664,10 +1755,27 @@
                 let activeAdminTab = 'queue';
                 let activeEstimateSubTab = 'builder';
                 let emailBodyManuallyEdited = false;
+                let lookedUpRoId = null;
 
                 const customerView = document.getElementById('customerView');
                 const copyRequestSummaryBtn = document.getElementById('copyRequestSummaryBtn');
                 const customerRequestPreview = document.getElementById('customerRequestPreview');
+
+                // On-page customer RO lookup & thread elements
+                const lookupRoNumberInput = document.getElementById('lookupRoNumberInput');
+                const lookupContactInput = document.getElementById('lookupContactInput');
+                const lookupRoThreadBtn = document.getElementById('lookupRoThreadBtn');
+                const customerThreadStatusMsg = document.getElementById('customerThreadStatusMsg');
+                const customerThreadPanel = document.getElementById('customerThreadPanel');
+                const custThreadRoBadge = document.getElementById('custThreadRoBadge');
+                const custThreadStageBadge = document.getElementById('custThreadStageBadge');
+                const custThreadVehicleTitle = document.getElementById('custThreadVehicleTitle');
+                const custThreadSummarySub = document.getElementById('custThreadSummarySub');
+                const custThreadEstTotal = document.getElementById('custThreadEstTotal');
+                const customerThreadMessagesList = document.getElementById('customerThreadMessagesList');
+                const customerThreadReplyInput = document.getElementById('customerThreadReplyInput');
+                const customerThreadSendBtn = document.getElementById('customerThreadSendBtn');
+                const adminRoThreadHistoryList = document.getElementById('adminRoThreadHistoryList');
 
                 const notifEmailToInput = document.getElementById('notifEmailToInput');
                 const web3formsKeyInput = document.getElementById('web3formsKeyInput');
@@ -1858,6 +1966,212 @@
                 if (slotCalendarDateInput && !slotCalendarDateInput.value) {
                     slotCalendarDateInput.value = new Date().toISOString().slice(0, 10);
                 }
+
+                function appendThreadMessage(item, sender, author, text) {
+                    if (!item || !String(text || '').trim()) return;
+                    if (!Array.isArray(item.messages)) item.messages = [];
+                    item.messages.push({
+                        id: 'msg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        sender: sender === 'shop' ? 'shop' : 'customer',
+                        author: String(author || (sender === 'shop' ? "Thompson's Repair Clinic" : (item.customerName || 'Customer'))),
+                        text: String(text).trim(),
+                        createdAt: new Date().toLocaleString()
+                    });
+                }
+
+                async function syncToAppsScript(payload) {
+                    const url = (state.web3formsKey || '').trim();
+                    if (!url || !/^https?:\/\//i.test(url)) return null;
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) return null;
+                        return await res.json();
+                    } catch {
+                        return null;
+                    }
+                }
+
+                async function triggerNewRequestAlert(roEntry) {
+                    const pushUrl = (state.pushWebhookUrl || '').trim();
+                    if (!pushUrl || !/^https?:\/\//i.test(pushUrl)) return;
+                    const alertBody =
+                        `New Request — RO #${roEntry.roNumber}\n` +
+                        `Customer: ${roEntry.customerName}\n` +
+                        `Phone: ${roEntry.phone} | Email: ${roEntry.replyContact || 'N/A'}\n` +
+                        `Vehicle/Equip: ${roEntry.vehicle} (${roEntry.engineDesc})\n` +
+                        `Service: ${roEntry.job}`;
+                    try {
+                        await fetch(pushUrl, {
+                            method: 'POST',
+                            body: alertBody,
+                            headers: { 'Title': `TRC New Request: RO #${roEntry.roNumber}` }
+                        });
+                    } catch {
+                        // Ignore push webhook errors so local save always succeeds
+                    }
+                }
+
+                function renderMessagesList(container, item, emptyMsg) {
+                    if (!container) return;
+                    container.innerHTML = '';
+                    const msgs = (item && Array.isArray(item.messages)) ? item.messages : [];
+                    if (!msgs.length) {
+                        container.innerHTML = `<p class="text-xs text-slate-400">${escapeAttr(emptyMsg)}</p>`;
+                        return;
+                    }
+                    msgs.forEach((m) => {
+                        const isShop = m.sender === 'shop';
+                        const bubble = document.createElement('div');
+                        bubble.className = isShop
+                            ? 'bg-amber-950/50 border border-flyerGold/40 rounded-lg p-3 space-y-1'
+                            : 'bg-slate-800/90 border border-slate-600 rounded-lg p-3 space-y-1';
+                        bubble.innerHTML =
+                            `<div class="flex items-center justify-between gap-2 text-[11px]">` +
+                            `<span class="font-bold uppercase ${isShop ? 'text-flyerGold' : 'text-emerald-300'}">${escapeAttr(isShop ? `Shop (${m.author})` : `Customer (${m.author})`)}</span>` +
+                            `<span class="text-slate-400 font-mono text-[10px]">${escapeAttr(m.createdAt)}</span>` +
+                            `</div>` +
+                            `<p class="text-xs text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeAttr(m.text)}</p>`;
+                        container.appendChild(bubble);
+                    });
+                }
+
+                function renderCustomerLookedUpThread() {
+                    const item = state.queueItems.find((q) => q.id === lookedUpRoId);
+                    if (!item || !customerThreadPanel) return;
+                    const calc = computeItemTotals(item);
+                    const stageMeta = getStageMeta(item.stage || 'new');
+                    customerThreadPanel.classList.remove('hidden');
+                    if (custThreadRoBadge) custThreadRoBadge.textContent = `RO #${item.roNumber}`;
+                    if (custThreadStageBadge) custThreadStageBadge.textContent = `Stage: ${stageMeta.label}`;
+                    if (custThreadVehicleTitle) custThreadVehicleTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
+                    if (custThreadSummarySub) {
+                        custThreadSummarySub.textContent = `Engine: ${item.engineDesc || 'Not listed'} • Service: ${item.job || 'General Service'} • Slot: ${item.slot || 'TBD'}`;
+                    }
+                    if (custThreadEstTotal) custThreadEstTotal.textContent = `$${calc.total.toFixed(2)}`;
+                    renderMessagesList(customerThreadMessagesList, item, 'No messages posted yet.');
+                }
+
+                async function handleCustomerRoLookup() {
+                    const rawRo = (lookupRoNumberInput?.value || '').replace(/^#/, '').trim();
+                    const contact = (lookupContactInput?.value || '').trim().toLowerCase();
+                    const qDigits = contact.replace(/\D/g, '');
+
+                    if (!rawRo || !contact) {
+                        if (customerThreadStatusMsg) {
+                            customerThreadStatusMsg.textContent = 'Enter both your RO number and the email or phone number from your request.';
+                            customerThreadStatusMsg.className = 'text-xs font-semibold text-red-300';
+                        }
+                        return;
+                    }
+
+                    // Try remote Apps Script GET first if configured
+                    const scriptUrl = (state.web3formsKey || '').trim();
+                    if (scriptUrl && /^https?:\/\//i.test(scriptUrl)) {
+                        try {
+                            const sep = scriptUrl.includes('?') ? '&' : '?';
+                            const res = await fetch(`${scriptUrl}${sep}ro=${encodeURIComponent(rawRo)}&contact=${encodeURIComponent(contact)}`);
+                            if (res.ok) {
+                                const remote = await res.json();
+                                if (remote && remote.ok && remote.ro) {
+                                    let existing = state.queueItems.find((q) => String(q.roNumber) === String(remote.ro.roNumber));
+                                    if (!existing) {
+                                        existing = migrateQueueItem({
+                                            id: 'ro-remote-' + remote.ro.roNumber,
+                                            roNumber: Number(remote.ro.roNumber),
+                                            stage: remote.ro.stage || 'new',
+                                            customerName: remote.ro.customerName || 'Customer',
+                                            phone: qDigits.length >= 7 ? contact : 'Not provided',
+                                            replyContact: contact.includes('@') ? contact : '',
+                                            vehicle: remote.ro.vehicle || 'Vehicle / Equipment',
+                                            engineDesc: remote.ro.engine || 'Not listed',
+                                            job: remote.ro.jobNeeded || 'General Service',
+                                            slot: remote.ro.offeredSlot || 'TBD',
+                                            messages: remote.messages || []
+                                        }, 0);
+                                        state.queueItems.unshift(existing);
+                                    } else if (Array.isArray(remote.messages)) {
+                                        existing.messages = remote.messages;
+                                        if (remote.ro.stage) existing.stage = remote.ro.stage;
+                                    }
+                                    persistState(state);
+                                    lookedUpRoId = existing.id;
+                                    renderCustomerLookedUpThread();
+                                    if (customerThreadStatusMsg) {
+                                        customerThreadStatusMsg.textContent = `Loaded RO #${existing.roNumber} thread on page.`;
+                                        customerThreadStatusMsg.className = 'text-xs font-semibold text-emerald-300';
+                                    }
+                                    return;
+                                }
+                            }
+                        } catch {
+                            // Fall back to local state check
+                        }
+                    }
+
+                    const found = state.queueItems.find((q) => {
+                        if (String(q.roNumber) !== rawRo) return false;
+                        const qEmail = String(q.replyContact || '').trim().toLowerCase();
+                        const qPhoneDigits = String(q.phone || '').replace(/\D/g, '');
+                        const emailMatch = qEmail && contact === qEmail;
+                        const phoneMatch = qDigits.length >= 7 && qPhoneDigits.includes(qDigits);
+                        return emailMatch || phoneMatch;
+                    });
+
+                    if (!found) {
+                        if (customerThreadPanel) customerThreadPanel.classList.add('hidden');
+                        if (customerThreadStatusMsg) {
+                            customerThreadStatusMsg.textContent = `No matching open RO #${rawRo} found for that email/phone in this browser.`;
+                            customerThreadStatusMsg.className = 'text-xs font-semibold text-red-300';
+                        }
+                        return;
+                    }
+
+                    lookedUpRoId = found.id;
+                    renderCustomerLookedUpThread();
+                    if (customerThreadStatusMsg) {
+                        customerThreadStatusMsg.textContent = `Showing on-page thread for RO #${found.roNumber}.`;
+                        customerThreadStatusMsg.className = 'text-xs font-semibold text-emerald-300';
+                    }
+                }
+
+                lookupRoThreadBtn?.addEventListener('click', handleCustomerRoLookup);
+
+                customerThreadSendBtn?.addEventListener('click', async () => {
+                    const item = state.queueItems.find((q) => q.id === lookedUpRoId);
+                    const replyTxt = (customerThreadReplyInput?.value || '').trim();
+                    if (!item) return;
+                    if (!replyTxt) {
+                        if (customerThreadStatusMsg) {
+                            customerThreadStatusMsg.textContent = 'Type a reply message before posting.';
+                            customerThreadStatusMsg.className = 'text-xs font-semibold text-red-300';
+                        }
+                        return;
+                    }
+
+                    appendThreadMessage(item, 'customer', item.customerName || 'Customer', replyTxt);
+                    if (customerThreadReplyInput) customerThreadReplyInput.value = '';
+                    persistState(state);
+                    renderCustomerLookedUpThread();
+                    renderQuoteQueue();
+                    if (getActiveItem() && getActiveItem().id === item.id) {
+                        renderMessagesList(adminRoThreadHistoryList, item, 'No messages on this RO yet.');
+                    }
+                    await syncToAppsScript({
+                        action: 'post_message',
+                        roNumber: item.roNumber,
+                        sender: 'customer',
+                        author: item.customerName || 'Customer',
+                        text: replyTxt
+                    });
+                    if (customerThreadStatusMsg) {
+                        customerThreadStatusMsg.textContent = `✓ Posted your reply to RO #${item.roNumber} right on this page.`;
+                        customerThreadStatusMsg.className = 'text-xs font-semibold text-emerald-300';
+                    }
+                });
 
                 function getStageMeta(stageKey) {
                     return RO_STAGES.find((s) => s.key === stageKey) || RO_STAGES[0];
@@ -2285,6 +2599,7 @@
                                 partNote: ''
                             }],
                             dvi: cloneDefaultDvi(),
+                            messages: [],
                             flatAdjustment: 0,
                             slotDate: todayIso,
                             slotTime: defaultTime,
@@ -2381,21 +2696,13 @@
                 }
 
                 function syncReplyButtonsForActiveJob(item) {
-                    const email = extractCustomerEmail(item);
-                    const tel = extractCustomerPhoneTel(item);
-
-                    let targetText = 'No customer selected';
-                    if (item) {
-                        if (email && tel) targetText = `Email: ${email} • Call: ${item.phone}`;
-                        else if (email) targetText = `Email: ${email}`;
-                        else if (tel) targetText = `Voice Call: ${item.phone} (No SMS)`;
-                        else targetText = `${item.customerName} (${item.replyContact || 'No email/phone listed'})`;
-                    }
+                    const contact = extractCustomerEmail(item) || (item && item.phone && item.phone !== 'Not provided' ? item.phone : '');
+                    const targetText = item
+                        ? `RO #${item.roNumber} • ${item.customerName}${contact ? ` (${contact})` : ''}`
+                        : 'No customer selected';
                     if (customerReplyTargetReadout) customerReplyTargetReadout.textContent = targetText;
 
-                    const btnLabel = item
-                        ? (email ? `Email ${item.customerName}` : (tel ? `Call ${item.customerName}` : 'Copy & Reply'))
-                        : 'Email Customer';
+                    const btnLabel = item ? `Post to RO #${item.roNumber} Thread` : 'Post to RO Thread';
                     [replyEstimateDirectBtn, replyCompleteDirectBtn].forEach((btn) => {
                         if (btn) btn.textContent = btnLabel;
                     });
@@ -2436,7 +2743,7 @@
                     const subject = `Estimate (RO #${roNum}) — Thompson's Repair Clinic • ${vehicleClean}`;
                     const body =
                         `Hello ${custName},\n\n` +
-                        `Here is your detailed estimate from Thompson's Repair Clinic based on your service request:\n\n` +
+                        `Here is your on-page estimate from Thompson's Repair Clinic based on your service request:\n\n` +
                         `--- REQUEST DETAILS ---\n` +
                         `• RO Number: #${roNum}\n` +
                         `• Customer: ${custName}\n` +
@@ -2456,7 +2763,7 @@
                         `• Payment: Cash upon pickup only.\n` +
                         `• Pickup & Storage: Please pick up within 24 hours of completion notice ($50/day storage fee after 24 hours unless arranged ahead).\n` +
                         `• Customer Parts: Shop is not responsible for defects, misboxed parts, or premature failure.\n\n` +
-                        `Reply to this email to confirm this bay time or suggest another time that works for you.\n\n` +
+                        `Reply right in your RO thread on the website with RO #${roNum} to confirm this bay slot or suggest another time.\n\n` +
                         `Thank you,\n` +
                         `Tim Thompson\n` +
                         `Thompson's Repair Clinic • Charles City, IA`;
@@ -2485,10 +2792,14 @@
                         }
                     }
 
-                    const customerEmail = extractCustomerEmail(active);
+                    const msgCount = (active && Array.isArray(active.messages)) ? active.messages.length : 0;
                     if (estEmailRecipientBadge) {
-                        estEmailRecipientBadge.textContent = customerEmail || 'No email';
+                        estEmailRecipientBadge.textContent = `${msgCount} msg${msgCount === 1 ? '' : 's'}`;
                     }
+
+                    renderMessagesList(adminRoThreadHistoryList, active, 'No messages on this RO thread yet.');
+
+                    const customerContact = extractCustomerEmail(active) || (active && active.phone && active.phone !== 'Not provided' ? active.phone : '');
 
                     if (!active) {
                         if (estRequestDetailsBox) estRequestDetailsBox.textContent = 'No active Repair Order selected. Submit a request on the main page or create a new RO.';
@@ -2521,7 +2832,7 @@
                     if (estRequestDetailsBox) {
                         estRequestDetailsBox.innerHTML =
                             `<div><strong>Customer:</strong> ${escapeAttr(active.customerName || '—')}</div>` +
-                            `<div><strong>Email:</strong> ${escapeAttr(customerEmail || 'Not provided')}</div>` +
+                            `<div><strong>Email:</strong> ${escapeAttr(extractCustomerEmail(active) || 'Not provided')}</div>` +
                             `<div><strong>Phone:</strong> ${escapeAttr(active.phone || 'Not provided')}</div>` +
                             `<div><strong>Vehicle / Equip:</strong> ${escapeAttr(vehicleClean)}</div>` +
                             `<div><strong>Engine / Specs:</strong> ${escapeAttr(engineFull)}</div>` +
@@ -2595,7 +2906,7 @@
                     if (estSheetRoBadge) estSheetRoBadge.textContent = `ESTIMATE • RO #${active.roNumber}`;
                     if (estSheetDate) estSheetDate.textContent = `Date: ${new Date().toLocaleDateString()}`;
                     if (estSheetCustName) estSheetCustName.textContent = active.customerName || 'Customer';
-                    if (estSheetCustEmail) estSheetCustEmail.textContent = customerEmail || 'No email provided';
+                    if (estSheetCustEmail) estSheetCustEmail.textContent = extractCustomerEmail(active) || 'No email provided';
                     if (estSheetCustPhone) estSheetCustPhone.textContent = active.phone ? `Phone: ${active.phone}` : '';
                     if (estSheetVehicle) estSheetVehicle.textContent = vehicleClean;
                     if (estSheetEngine) estSheetEngine.textContent = `Engine: ${engineFull}`;
@@ -2651,7 +2962,7 @@
 
                     const payload = buildEstimateEmailPayload(active);
                     if (estEmailToInput && document.activeElement !== estEmailToInput) {
-                        estEmailToInput.value = customerEmail;
+                        estEmailToInput.value = customerContact;
                     }
                     if (estEmailSubjectInput && document.activeElement !== estEmailSubjectInput) {
                         estEmailSubjectInput.value = payload.subject;
@@ -2802,7 +3113,7 @@
                 if (estCopyEmailBodyBtn && estEmailBodyTextarea) {
                     estCopyEmailBodyBtn.addEventListener('click', () => {
                         copyToClipboard(estEmailBodyTextarea.value, () => {
-                            setAdminBanner('Copied estimate email text to clipboard.', 'success');
+                            setAdminBanner('Copied thread message text to clipboard.', 'success');
                         });
                     });
                 }
@@ -2810,118 +3121,83 @@
                 if (estSendEmailDirectBtn) {
                     estSendEmailDirectBtn.addEventListener('click', async () => {
                         const active = getActiveItem();
-                        const toEmail = (estEmailToInput && estEmailToInput.value.trim()) || extractCustomerEmail(active);
-                        const subj = (estEmailSubjectInput && estEmailSubjectInput.value.trim()) || "Repair Estimate — Thompson's Repair Clinic";
                         const bodyText = (estEmailBodyTextarea && estEmailBodyTextarea.value.trim()) || '';
 
-                        if (!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
-                            if (estEmailDeliveryStatus) {
-                                estEmailDeliveryStatus.textContent = 'Valid Email Required';
-                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-800';
-                            }
-                            setAdminBanner('Enter a valid customer email address in the Email tab before sending.', 'error');
-                            if (estEmailToInput) estEmailToInput.focus();
+                        if (!active) {
+                            setAdminBanner('Select or create a Repair Order first.', 'error');
                             return;
                         }
-
                         if (!bodyText) {
-                            setAdminBanner('Estimate email body cannot be empty.', 'error');
+                            setAdminBanner('Message body cannot be empty.', 'error');
                             return;
                         }
 
-                        if (active) {
-                            active.replyContact = toEmail;
-                            if (roEditEmailInput) roEditEmailInput.value = toEmail;
-                            active.stage = 'quoted';
-                            if (roStageSelect) roStageSelect.value = 'quoted';
-                            persistState(state);
-                            renderWorkflowStageFilterBar();
-                            renderQuoteQueue();
+                        if (estEmailToInput && estEmailToInput.value.trim()) {
+                            const typedContact = estEmailToInput.value.trim();
+                            if (typedContact.includes('@')) active.replyContact = typedContact;
+                            else active.phone = typedContact;
                         }
 
-                        copyToClipboard(bodyText, () => {});
+                        active.stage = 'quoted';
+                        if (roStageSelect) roStageSelect.value = 'quoted';
+                        appendThreadMessage(active, 'shop', "Tim Thompson (Thompson's Repair Clinic)", bodyText);
+                        persistState(state);
 
-                        const key = (state.web3formsKey || '').trim();
-                        let directSent = false;
+                        await syncToAppsScript({
+                            action: 'post_message',
+                            roNumber: active.roNumber,
+                            sender: 'shop',
+                            author: "Tim Thompson (Thompson's Repair Clinic)",
+                            text: bodyText,
+                            nextStage: 'quoted'
+                        });
 
-                        if (key) {
-                            estSendEmailDirectBtn.disabled = true;
-                            estSendEmailDirectBtn.textContent = 'Sending...';
-                            try {
-                                const res = await fetch('https://api.web3forms.com/submit', {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                                    body: JSON.stringify({
-                                        access_key: key,
-                                        to_email: toEmail,
-                                        replyto: state.notificationEmail || DEFAULT_NOTIFICATION_EMAIL,
-                                        subject: subj,
-                                        from_name: "Thompson's Repair Clinic",
-                                        message: bodyText
-                                    })
-                                });
-                                directSent = res.ok;
-                            } catch (err) {
-                                directSent = false;
-                            }
-                            estSendEmailDirectBtn.disabled = false;
-                            estSendEmailDirectBtn.textContent = '✉ Send Estimate Email';
+                        if (estEmailDeliveryStatus) {
+                            estEmailDeliveryStatus.textContent = `Posted to RO #${active.roNumber}`;
+                            estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
                         }
-
-                        if (directSent) {
-                            if (estEmailDeliveryStatus) {
-                                estEmailDeliveryStatus.textContent = `Sent to ${toEmail}`;
-                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
-                            }
-                            setAdminBanner(`Sent estimate email directly to ${toEmail} and marked RO #${active ? active.roNumber : ''} as Estimate Sent.`, 'success');
-                        } else {
-                            if (estEmailDeliveryStatus) {
-                                estEmailDeliveryStatus.textContent = `Opened Mail for ${toEmail}`;
-                                estEmailDeliveryStatus.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-900';
-                            }
-                            window.location.href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`;
-                            setAdminBanner(`Opened email to ${toEmail} with estimate ready to send (also copied to clipboard).`, 'success');
-                        }
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        renderEstimateTab();
+                        if (lookedUpRoId === active.id) renderCustomerLookedUpThread();
+                        setAdminBanner(`Posted estimate directly to RO #${active.roNumber}'s on-page thread (stage: Estimate Sent).`, 'success');
                     });
                 }
 
-                function sendReplyDirectToCustomer(messageText, replyKind, autoStage) {
+                async function sendReplyDirectToCustomer(messageText, replyKind, autoStage) {
                     const active = getActiveItem();
                     const body = (messageText || '').trim();
                     if (!active) {
-                        setAdminBanner('Select a Repair Order first before replying.', 'error');
+                        setAdminBanner('Select a Repair Order first before posting.', 'error');
                         return;
                     }
                     if (!body) {
-                        setAdminBanner('Reply message is empty.', 'error');
+                        setAdminBanner('Message text is empty.', 'error');
                         return;
                     }
 
                     if (autoStage && active.stage === 'new') {
                         active.stage = autoStage;
                         if (roStageSelect) roStageSelect.value = autoStage;
-                        persistState(state);
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
                     }
 
-                    const email = extractCustomerEmail(active);
-                    const tel = extractCustomerPhoneTel(active);
-                    const vehClean = formatVehicleTitle(active.vehicle);
-                    const subject = encodeURIComponent(`RO #${active.roNumber} ${replyKind} — Thompson's Repair Clinic (${vehClean})`);
-                    const encodedBody = encodeURIComponent(body);
+                    appendThreadMessage(active, 'shop', "Tim Thompson (Thompson's Repair Clinic)", body);
+                    persistState(state);
 
-                    copyToClipboard(body, () => {});
+                    await syncToAppsScript({
+                        action: 'post_message',
+                        roNumber: active.roNumber,
+                        sender: 'shop',
+                        author: "Tim Thompson (Thompson's Repair Clinic)",
+                        text: body,
+                        nextStage: active.stage
+                    });
 
-                    if (email) {
-                        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${encodedBody}`;
-                        setAdminBanner(`Opened email reply to ${active.customerName} (${email}) and copied ${replyKind} text.`, 'success');
-                    } else if (tel) {
-                        window.location.href = `tel:${tel}`;
-                        setAdminBanner(`Copied ${replyKind} message and initiated voice call to ${active.customerName} (${active.phone}).`, 'success');
-                    } else {
-                        setAdminBanner(`No email or phone number on RO #${active.roNumber}—copied ${replyKind} text to clipboard.`, 'neutral');
-                    }
+                    renderWorkflowStageFilterBar();
+                    renderQuoteQueue();
+                    renderEstimateTab();
+                    if (lookedUpRoId === active.id) renderCustomerLookedUpThread();
+                    setAdminBanner(`Posted ${replyKind} directly to RO #${active.roNumber}'s on-page thread.`, 'success');
                 }
 
                 if (replyEstimateDirectBtn && estimateReplyText) {
@@ -2967,7 +3243,7 @@
                         state.pushWebhookUrl = pushWebhookUrlInput ? pushWebhookUrlInput.value.trim() : '';
                         persistState(state);
                         syncNotifInputsFromState();
-                        setAdminBanner(`Saved notification email (${state.notificationEmail}), Web3Forms key, and push webhook URL.`, 'success');
+                        setAdminBanner('Saved on-page sync & alert settings.', 'success');
                     });
                 }
 
@@ -3404,7 +3680,7 @@
                     'toyota': ['1.8L', '2.0L', '2.5L', '3.5L', '4.0L', '5.7L'],
                     'honda': ['1.5L', '1.8L', '2.0L', '2.4L', '3.5L'],
                     'nissan': ['1.6L', '2.0L', '2.5L', '3.5L', '5.6L'],
-                    'hyundai': ['1.6L', '2.0L', '2.4L', '2.5L'],
+                    'hyundai': ['1.6L', '1.8L', '2.0L', '2.4L', '2.5L'],
                     'kia': ['1.6L', '2.0L', '2.4L', '2.5L', '3.3L'],
                     'subaru': ['2.0L', '2.4L', '2.5L', '3.6L'],
                     'volkswagen': ['1.4L', '1.8L', '2.0L', '2.5L']
@@ -3901,9 +4177,31 @@
                         return;
                     }
 
-                    const roNum = Number.isFinite(Number(state.nextRoNumber))
-                        ? state.nextRoNumber++
+                    let roNum = Number.isFinite(Number(state.nextRoNumber))
+                        ? state.nextRoNumber
                         : (101 + state.queueItems.length);
+
+                    const remoteCreated = await syncToAppsScript({
+                        action: 'create_ro',
+                        customerName: custName,
+                        phone: custPhone,
+                        email: custEmail,
+                        category: catLabel,
+                        vin: vinVal,
+                        vehicle: vehicleLabel,
+                        engine: eng,
+                        jobNeeded: jobTitle,
+                        partsStatus: 'Customer-supplied parts',
+                        availability: 'Awaiting estimate & open bay slot reply on page',
+                        initialMessage: `Service requested: ${jobTitle} for ${vehicleLabel} (${eng}).`
+                    });
+
+                    if (remoteCreated && remoteCreated.ok && Number.isFinite(Number(remoteCreated.roNumber))) {
+                        roNum = Number(remoteCreated.roNumber);
+                        state.nextRoNumber = Math.max(state.nextRoNumber, roNum + 1);
+                    } else {
+                        state.nextRoNumber = roNum + 1;
+                    }
 
                     const newId = 'ro-' + Date.now();
                     const todayIso = new Date().toISOString().slice(0, 10);
@@ -3926,7 +4224,7 @@
                         job: jobTitle,
                         partsStatus: 'Customer-supplied parts',
                         partsNote: vinVal ? `VIN ${vinVal}` : '',
-                        availabilityNote: 'Awaiting estimate & open bay slot reply',
+                        availabilityNote: 'Awaiting estimate & open bay slot reply on page',
                         disclaimerAck: true,
                         estimateNotes: vinVal ? `VIN: ${vinVal}` : '',
                         serviceLines: [{
@@ -3938,6 +4236,13 @@
                             partNote: vinVal ? `VIN ${vinVal}` : ''
                         }],
                         dvi: cloneDefaultDvi(),
+                        messages: [{
+                            id: 'msg-' + Date.now(),
+                            sender: 'customer',
+                            author: custName,
+                            text: `Service requested: ${jobTitle} (${vehicleLabel} • ${eng}).`,
+                            createdAt: new Date().toLocaleString()
+                        }],
                         flatAdjustment: 0,
                         slotDate: todayIso,
                         slotTime: defaultTime,
@@ -3947,6 +4252,12 @@
 
                     state.queueItems.unshift(newRo);
                     persistState(state);
+                    await triggerNewRequestAlert(newRo);
+
+                    if (lookupRoNumberInput) lookupRoNumberInput.value = String(roNum);
+                    if (lookupContactInput) lookupContactInput.value = custEmail || (custPhone !== 'Not provided' ? custPhone : '');
+                    lookedUpRoId = newId;
+                    renderCustomerLookedUpThread();
 
                     renderWorkflowStageFilterBar();
                     renderQuoteQueue();
@@ -3965,7 +4276,7 @@
                     await resetBlock6FormFields(true);
 
                     showFeedback(
-                        `✓ Request submitted as RO #${roNum} for ${custName} (${vehicleLabel} — ${eng}). It is now in the Shop RO Board queue.`,
+                        `✓ Request submitted as RO #${roNum} for ${custName} (${vehicleLabel} — ${eng}). Track replies below under "Check RO Status & Message Thread".`,
                         false
                     );
                 });
@@ -4000,26 +4311,26 @@
 
                     if (laborBreakdownFormula) {
                         laborBreakdownFormula.textContent =
-                            `${calc.computedLines.filter((l) => l.status !== 'declined').length} active service line(s) (${calc.approvedHours.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr) ${adjStr} = $${totalStr}`;
+                            `${calc.computedLines.filter((l) => l.status === 'approved').length} approved line(s) • ${calc.approvedHours.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr` +
+                            (calc.flatAdj !== 0 ? ` (${adjStr} adj)` : '');
                     }
 
-                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || 'To be confirmed';
-                    const linkVal = (bookingLinkInput && bookingLinkInput.value.trim()) || '';
-                    const payNote = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
-                    const payTag = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
-                    const payLine = payTag ? `${payNote} (${payTag})` : payNote;
-                    const consumablesText = (active && active.consumablesNote && active.consumablesNote.trim())
-                        || 'Standard shop consumables included on flat-rate maintenance presets; extra fluid or heavy rust/seized parts may add time/charges with approval.';
+                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || 'No slot selected yet';
+                    const payMethod = (paymentMethodSelect && paymentMethodSelect.value) || state.paymentMethod;
+                    const payHandle = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
 
                     if (laborSlotSummary) {
-                        laborSlotSummary.textContent = `Offered Slot: ${slotVal}${linkVal ? ` • Link: ${linkVal}` : ''} • ${payNote}`;
+                        laborSlotSummary.textContent = `Bay Slot: ${slotVal} • Hours: ${state.hoursLabel} • ${payMethod}${payHandle ? ` (${payHandle})` : ''}`;
                     }
+
                     if (calculatedLaborTotal) {
                         calculatedLaborTotal.textContent = `$${totalStr}`;
                     }
+
                     if (declinedLaborNote) {
-                        if (calc.declinedSubtotal > 0) {
-                            declinedLaborNote.textContent = `Declined items excluded: $${calc.declinedSubtotal.toFixed(2)}`;
+                        const skippedAmt = calc.pendingSubtotal + calc.declinedSubtotal;
+                        if (skippedAmt > 0) {
+                            declinedLaborNote.textContent = `$${skippedAmt.toFixed(2)} in pending/declined lines excluded from total`;
                             declinedLaborNote.classList.remove('hidden');
                         } else {
                             declinedLaborNote.classList.add('hidden');
@@ -4029,319 +4340,265 @@
                     const custName = (active && active.customerName) || 'there';
                     const roNum = (active && active.roNumber) || '101';
                     const vehicleClean = formatVehicleTitle(active && active.vehicle);
-                    const engineRaw = (active && active.engineDesc && active.engineDesc !== 'Engine not listed') ? active.engineDesc.trim() : '';
-                    const engineFormatted = engineRaw ? ` (${engineRaw.replace(/^\[|\]$/g, '')})` : '';
-                    const partsDesc = (active && active.partsStatus) || 'Customer-supplied parts';
+                    const jobDesc = (active && active.job) || 'requested service';
+                    const consumablesNote = (active && active.consumablesNote && active.consumablesNote.trim())
+                        || 'Standard shop consumables included on flat-rate maintenance presets; extra fluid or heavy rust/seized parts may add time/charges with approval.';
 
-                    const activeLines = calc.computedLines.filter((l) => l.status !== 'declined');
-                    const declinedLines = calc.computedLines.filter((l) => l.status === 'declined');
+                    const lineBreakdownText = calc.computedLines
+                        .filter((l) => l.status !== 'declined')
+                        .map((l) => `  - ${l.title} (${l.hrs.toFixed(2)}h, ${l.diff.label}): $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Pending]' : ''}`)
+                        .join('\n') || `  - ${jobDesc}: $${totalStr}`;
 
-                    const itemizedLinesText = activeLines.length
-                        ? activeLines.map((l) => `  - ${l.title} (${l.hrs.toFixed(2)} hrs • ${l.diff.label}): $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Optional / Pending]' : ''}`).join('\n')
-                        : '  - Standard Service: $0.00';
-
-                    const declinedText = declinedLines.length
-                        ? `\n• Declined / Deferred Items:\n` + declinedLines.map((l) => `  - ${l.title} ($${l.lineTotal.toFixed(2)})`).join('\n')
+                    const paymentLine = `${payMethod}${payHandle ? ` (${payHandle})` : ''}`;
+                    const linkLine = (bookingLinkInput && bookingLinkInput.value.trim())
+                        ? `\nReference / Info Link: ${bookingLinkInput.value.trim()}`
                         : '';
-
-                    let availLine = `Open Bay Slot Offered: ${slotVal} (1-bay hobby shop by appointment; hours ${state.hoursLabel}).`;
-                    if (state.bayMode === 'open') {
-                        availLine = `Open Bay Slot Offered: ${slotVal} (Open bay time available within ${state.hoursLabel}).`;
-                    } else if (state.bayMode === 'booked') {
-                        availLine = `Open Bay Slot Offered: ${slotVal} (Current bay is full; this is the next opening within ${state.hoursLabel}).`;
-                    }
-
-                    const policyLines =
-                        `• Consumables & Scope: ${consumablesText}\n` +
-                        `• Payment: ${payLine}.\n` +
-                        `• Pickup & Storage: Please pick up within 24 hours of completion notice ($50/day storage fee after 24 hours unless arranged in advance).\n` +
-                        `• Customer-Supplied Parts: Shop is not responsible for defects, misboxed items, or premature part failure; part warranties remain with the manufacturer or seller.`;
-
-                    const bookingLine = linkVal ? `\n• Scheduling Link: ${linkVal}` : '';
 
                     if (estimateReplyText) {
                         estimateReplyText.value =
-                            `Hello ${custName},\n\n` +
-                            `Here is your itemized labor estimate (RO #${roNum}) and open 1-bay time from Thompson's Repair Clinic:\n\n` +
-                            `• Vehicle / Equipment: ${vehicleClean}${engineFormatted}\n` +
-                            `• Parts Status: ${partsDesc}\n` +
-                            `• Itemized Services:\n${itemizedLinesText}${declinedText}\n` +
-                            `• Estimated Total: $${totalStr}\n` +
-                            `• ${availLine}\n` +
-                            `${policyLines}${bookingLine}\n\n` +
-                            `Reply to this email if this slot works for you and we'll lock it in, or let me know another time within my hours that fits better.\n\n` +
-                            `Thank you,\n` +
-                            `Tim Thompson\n` +
-                            `Thompson's Repair Clinic • Charles City, IA`;
+                            `Hi ${custName}, here is your estimate for RO #${roNum} on your ${vehicleClean}:\n\n` +
+                            `Estimated Total: $${totalStr}\n` +
+                            `${lineBreakdownText}\n` +
+                            (calc.flatAdj !== 0 ? `  - Adjustment: ${adjStr}\n` : '') +
+                            `Consumables & Scope: ${consumablesNote}\n` +
+                            `Open Bay Slot: ${slotVal} (Shop Hours: ${state.hoursLabel})\n` +
+                            `Payment: ${paymentLine}\n` +
+                            `Terms: Cash upon pickup; please pick up within 24 hours of completion notice ($50/day storage fee after 24 hours). Customer-supplied parts carry no shop defect/warranty liability.${linkLine}\n\n` +
+                            `Reply right here in your on-page RO thread with RO #${roNum} if this slot works for you.`;
                     }
 
-                    const dviFlagged = (active && Array.isArray(active.dvi))
-                        ? active.dvi.filter((d) => d.status === 'yellow' || d.status === 'red')
-                        : [];
-                    const dviSectionText = dviFlagged.length
-                        ? `\n• Quick Inspection Notes (Recommended Next Time):\n` +
-                          dviFlagged.map((d) => `  - [${d.status === 'red' ? 'NEEDS ATTENTION' : 'MONITOR'}] ${d.label}${d.note ? `: ${d.note}` : ''}`).join('\n') + `\n`
+                    const dviList = (active && Array.isArray(active.dvi)) ? active.dvi : [];
+                    const flaggedItems = dviList.filter((d) => d.status === 'yellow' || d.status === 'red');
+                    const dviSectionText = flaggedItems.length
+                        ? `\nRecommended Next Time (Inspection Notes):\n` +
+                          flaggedItems.map((d) => {
+                              const tag = d.status === 'red' ? '[Needs Attention]' : '[Monitor]';
+                              return `  - ${d.label} ${tag}${d.note ? `: ${d.note}` : ''}`;
+                          }).join('\n') + '\n'
                         : '';
-
-                    const completedSummary = activeLines.map((l) => l.title).join(', ') || (active && active.job) || 'requested service';
 
                     if (completeReplyText) {
                         completeReplyText.value =
-                            `Hello ${custName},\n\n` +
-                            `Your ${vehicleClean}${engineFormatted} (RO #${roNum}: ${completedSummary}) is finished and ready for pickup at Thompson's Repair Clinic.\n\n` +
-                            `• Total Due at Pickup: $${totalStr} (${payLine})\n` +
-                            `• Shop Hours: ${state.hoursLabel} (by appointment)\n` +
-                            `• Pickup Window: Please pick up within 24 hours of this notice ($50/day storage fee after 24 hours unless arranged ahead of time).\n` +
+                            `Hi ${custName}, your ${vehicleClean} (RO #${roNum}) is all set and ready for pickup!\n\n` +
+                            `Completed Work: ${jobDesc}\n` +
+                            `Total Due: $${totalStr} (${paymentLine})\n` +
                             `${dviSectionText}\n` +
-                            `Reply to let me know when you plan to swing by.\n\n` +
-                            `Thank you,\n` +
-                            `Tim Thompson\n` +
-                            `Thompson's Repair Clinic • Charles City, IA`;
+                            `Please pick up within 24 hours of this notice ($50/day storage fee applies after 24 hours unless arranged ahead). Customer-supplied parts carry no shop defect/warranty liability.\n\n` +
+                            `Reply in your on-page RO thread with RO #${roNum} when you're heading over.`;
                     }
-                }
 
-                function updateBadges() {
-                    const qLen = state.queueItems.length;
-                    const cLen = getYearFilteredJobs().length;
-                    if (headerQueueBadge) headerQueueBadge.textContent = String(qLen);
-                    if (queueCountLabel) queueCountLabel.textContent = String(qLen);
-                    if (tabQueueCount) tabQueueCount.textContent = String(qLen);
-                    if (tabFinancialsCount) tabFinancialsCount.textContent = String(cLen);
-                    if (tabHistoryCount) tabHistoryCount.textContent = String(cLen);
+                    if (!emailBodyManuallyEdited && activeAdminTab === 'estimate' && activeEstimateSubTab === 'email') {
+                        renderEstimateTab();
+                    }
                 }
 
                 function loadItemIntoEditor(id) {
-                    activeQueueId = id;
-                    const item = getActiveItem();
-                    syncReplyButtonsForActiveJob(item);
-                    checkRepeatCustomerHistory(item);
+                    const item = state.queueItems.find((q) => q.id === id) || null;
+                    activeQueueId = item ? item.id : null;
+                    emailBodyManuallyEdited = false;
 
                     if (!item) {
-                        if (activeRoBadge) activeRoBadge.textContent = 'NO RO';
+                        if (activeRoBadge) activeRoBadge.textContent = 'RO #—';
+                        if (roStageSelect) roStageSelect.value = 'new';
                         if (activeJobTitle) activeJobTitle.textContent = 'No Active Repair Orders';
                         if (activeJobSub) activeJobSub.textContent = 'Customer requests submitted on the main page appear here automatically.';
+                        if (repeatCustomerBanner) repeatCustomerBanner.classList.add('hidden');
                         if (markJobCompleteBtn) markJobCompleteBtn.classList.add('hidden');
+                        if (roEditNameInput) roEditNameInput.value = '';
+                        if (roEditEmailInput) roEditEmailInput.value = '';
+                        if (roEditPhoneInput) roEditPhoneInput.value = '';
+                        if (roEditVehicleInput) roEditVehicleInput.value = '';
+                        if (roEditEngineInput) roEditEngineInput.value = '';
+                        if (roEditAvailInput) roEditAvailInput.value = '';
+                        if (roConsumablesNoteInput) roConsumablesNoteInput.value = '';
                         renderServiceLines(null);
                         renderDviChecklist(null);
+                        renderMessagesList(adminRoThreadHistoryList, null, 'No messages on this RO thread yet.');
+                        syncReplyButtonsForActiveJob(null);
                         recalculateQuoteAndReplies();
-                        renderEstimateTab();
                         return;
                     }
 
-                    if (markJobCompleteBtn) markJobCompleteBtn.classList.remove('hidden');
-                    if (activeRoBadge) activeRoBadge.textContent = `RO #${item.roNumber || 101}`;
+                    if (activeRoBadge) activeRoBadge.textContent = `RO #${item.roNumber}`;
                     if (roStageSelect) roStageSelect.value = item.stage || 'new';
-
-                    const engPart = item.engineDesc ? ` • Engine: ${item.engineDesc}${item.engineSpec ? ` (${item.engineSpec})` : ''}` : '';
-                    const phonePart = item.phone ? ` • Phone: ${item.phone}` : '';
-                    const contactPart = item.replyContact ? ` • Email: ${item.replyContact}` : '';
-                    const availPart = item.availabilityNote ? ` • Availability: ${item.availabilityNote}` : '';
-                    if (activeJobTitle) {
-                        activeJobTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
-                    }
+                    if (activeJobTitle) activeJobTitle.textContent = `${item.customerName} — ${formatVehicleTitle(item.vehicle)}`;
                     if (activeJobSub) {
-                        activeJobSub.textContent = `${item.job}${engPart}${phonePart}${contactPart} • ${item.partsStatus}${item.partsNote ? ` (${item.partsNote})` : ''}${availPart}`;
+                        activeJobSub.textContent =
+                            `Phone: ${item.phone} • Email: ${extractCustomerEmail(item) || 'None'} • Engine: ${item.engineDesc}${item.engineSpec ? ` (${item.engineSpec})` : ''} • Job: ${item.job}`;
                     }
 
                     if (roEditNameInput) roEditNameInput.value = item.customerName || '';
-                    if (roEditEmailInput) roEditEmailInput.value = item.replyContact || '';
+                    if (roEditEmailInput) roEditEmailInput.value = extractCustomerEmail(item) || item.replyContact || '';
                     if (roEditPhoneInput) roEditPhoneInput.value = item.phone || '';
                     if (roEditVehicleInput) roEditVehicleInput.value = item.vehicle || '';
                     if (roEditEngineInput) roEditEngineInput.value = item.engineDesc || '';
                     if (roEditAvailInput) roEditAvailInput.value = item.availabilityNote || '';
                     if (roConsumablesNoteInput) roConsumablesNoteInput.value = item.consumablesNote || '';
 
-                    if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
-                    if (slotCalendarDateInput) slotCalendarDateInput.value = item.slotDate || new Date().toISOString().slice(0, 10);
-                    if (slotCalendarTimeInput) slotCalendarTimeInput.value = item.slotTime || state.openTime || '16:00';
+                    checkRepeatCustomerHistory(item);
+                    if (markJobCompleteBtn) markJobCompleteBtn.classList.remove('hidden');
+
+                    if (flatAdjustmentInput) flatAdjustmentInput.value = Number(item.flatAdjustment) || 0;
+                    if (slotCalendarDateInput) {
+                        slotCalendarDateInput.value = item.slotDate || new Date().toISOString().slice(0, 10);
+                    }
+                    if (slotCalendarTimeInput) {
+                        slotCalendarTimeInput.value = item.slotTime || state.openTime || '16:00';
+                    }
                     if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
                     if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
 
                     renderServiceLines(item);
                     renderDviChecklist(item);
-                    renderQuoteQueue();
+                    renderMessagesList(adminRoThreadHistoryList, item, 'No messages on this RO thread yet.');
+                    syncReplyButtonsForActiveJob(item);
                     recalculateQuoteAndReplies();
-                    renderEstimateTab();
+                    if (activeAdminTab === 'estimate') renderEstimateTab();
+                }
+
+                function updateQueueBadges() {
+                    const count = state.queueItems.length;
+                    const completedCount = state.completedJobs.length;
+                    if (headerQueueBadge) headerQueueBadge.textContent = String(count);
+                    if (queueCountLabel) queueCountLabel.textContent = String(count);
+                    if (tabQueueCount) tabQueueCount.textContent = String(count);
+                    if (tabFinancialsCount) tabFinancialsCount.textContent = String(completedCount);
+                    if (tabHistoryCount) tabHistoryCount.textContent = String(completedCount);
                 }
 
                 function renderQuoteQueue() {
-                    updateBadges();
+                    updateQueueBadges();
+                    renderWorkflowStageFilterBar();
                     if (!quoteQueueList) return;
                     quoteQueueList.innerHTML = '';
 
-                    const visibleItems = stageFilter === 'all'
+                    const filtered = stageFilter === 'all'
                         ? state.queueItems
                         : state.queueItems.filter((q) => (q.stage || 'new') === stageFilter);
 
-                    if (visibleItems.length === 0) {
-                        quoteQueueList.innerHTML = '<p class="text-xs text-slate-400 p-3">No Repair Orders in this lane.</p>';
+                    if (filtered.length === 0) {
+                        quoteQueueList.innerHTML =
+                            '<p class="text-xs text-slate-400 bg-gunmetal/70 rounded-xl p-4 border border-slate-700">' +
+                            (state.queueItems.length === 0
+                                ? 'No open Repair Orders yet. Requests submitted on the main page appear here.'
+                                : 'No Repair Orders in this stage filter.') +
+                            '</p>';
                         return;
                     }
 
-                    visibleItems.forEach((item) => {
+                    filtered.forEach((item) => {
                         const isSelected = item.id === activeQueueId;
                         const stageMeta = getStageMeta(item.stage || 'new');
                         const calc = computeItemTotals(item);
-                        const primaryService = (item.serviceLines && item.serviceLines[0]) ? item.serviceLines[0].title : item.job;
-                        const extraLineCount = (item.serviceLines && item.serviceLines.length > 1) ? ` (+${item.serviceLines.length - 1} more)` : '';
+                        const msgCount = Array.isArray(item.messages) ? item.messages.length : 0;
+                        const card = document.createElement('div');
+                        card.className = isSelected
+                            ? 'bg-gunmetal border-2 border-flyerGold rounded-xl p-3.5 space-y-2 cursor-pointer transition-colors'
+                            : 'bg-gunmetal/75 hover:bg-gunmetal border border-slate-700 rounded-xl p-3.5 space-y-2 cursor-pointer transition-colors';
 
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.className = isSelected
-                            ? 'w-full text-left p-3.5 rounded-xl bg-gunmetal text-shopChalk border-2 border-flyerGold transition-colors cursor-pointer space-y-1.5'
-                            : 'w-full text-left p-3.5 rounded-xl bg-white hover:bg-slate-50 text-gunmetal border border-slate-200 transition-colors cursor-pointer space-y-1.5';
-
-                        const engLine = item.engineDesc ? `Engine: ${item.engineDesc}` : 'Engine: Not specified';
-                        const availLine = item.availabilityNote ? `Avail: ${item.availabilityNote}` : 'Avail: Flexible';
-
-                        btn.innerHTML =
-                            `<div class="flex items-center justify-between gap-2">` +
-                            `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${stageMeta.badgeClass}">RO #${item.roNumber || 101} • ${stageMeta.shortLabel}</span>` +
-                            `<span class="font-heading text-xs font-bold ${isSelected ? 'text-flyerGold' : 'text-gunmetal'}">$${calc.total.toFixed(2)}</span>` +
+                        card.innerHTML =
+                            `<div class="flex items-start justify-between gap-2">` +
+                            `<div>` +
+                            `<div class="flex flex-wrap items-center gap-1.5 mb-0.5">` +
+                            `<span class="text-[10px] font-mono font-bold bg-slate-800 text-flyerGold px-1.5 py-0.5 rounded">RO #${item.roNumber}</span>` +
+                            `<span class="text-[10px] font-bold px-2 py-0.5 rounded border ${stageMeta.badgeClass}">${escapeAttr(stageMeta.shortLabel)}</span>` +
+                            `<span class="text-[10px] font-semibold text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded">${msgCount} msg${msgCount === 1 ? '' : 's'}</span>` +
                             `</div>` +
-                            `<div class="font-heading text-sm font-bold uppercase ${isSelected ? 'text-white' : 'text-gunmetal'}">${escapeAttr(item.customerName)} • ${escapeAttr(formatVehicleTitle(item.vehicle))}</div>` +
-                            `<p class="text-xs font-medium ${isSelected ? 'text-slate-200' : 'text-slate-700'}">${escapeAttr(primaryService)}${escapeAttr(extraLineCount)}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-flyerGold' : 'text-amber-700'} font-semibold">${escapeAttr(engLine)}</p>` +
-                            `<p class="text-[11px] ${isSelected ? 'text-emerald-300' : 'text-emerald-700'} font-medium truncate">${escapeAttr(availLine)}</p>`;
+                            `<div class="text-sm font-bold text-white">${escapeAttr(item.customerName)}</div>` +
+                            `<div class="text-xs text-flyerGold font-semibold">${escapeAttr(formatVehicleTitle(item.vehicle))}</div>` +
+                            `</div>` +
+                            `<div class="text-right shrink-0">` +
+                            `<span class="text-xs font-heading font-bold text-white block">$${calc.total.toFixed(2)}</span>` +
+                            `<button type="button" data-delete-id="${escapeAttr(item.id)}" class="text-[11px] text-slate-400 hover:text-red-400 underline cursor-pointer mt-0.5">Remove</button>` +
+                            `</div>` +
+                            `</div>` +
+                            `<div class="text-xs text-slate-300">${escapeAttr(item.job)}</div>` +
+                            `<div class="text-[11px] text-slate-400 flex items-center justify-between gap-2">` +
+                            `<span>${escapeAttr(item.phone)}</span>` +
+                            `<span class="text-emerald-300 font-semibold">${escapeAttr(item.slot || 'Slot TBD')}</span>` +
+                            `</div>`;
 
-                        btn.addEventListener('click', () => {
-                            emailBodyManuallyEdited = false;
+                        card.addEventListener('click', (ev) => {
+                            if (ev.target && ev.target.hasAttribute('data-delete-id')) return;
                             loadItemIntoEditor(item.id);
-                            setAdminBanner(`Loaded RO #${item.roNumber} (${item.customerName} — ${formatVehicleTitle(item.vehicle)}).`, 'success');
+                            renderQuoteQueue();
                         });
 
-                        quoteQueueList.appendChild(btn);
+                        const delBtn = card.querySelector('[data-delete-id]');
+                        if (delBtn) {
+                            delBtn.addEventListener('click', (ev) => {
+                                ev.stopPropagation();
+                                const targetId = delBtn.getAttribute('data-delete-id');
+                                state.queueItems = state.queueItems.filter((q) => q.id !== targetId);
+                                if (activeQueueId === targetId) {
+                                    activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                                }
+                                persistState(state);
+                                renderQuoteQueue();
+                                loadItemIntoEditor(activeQueueId);
+                                setAdminBanner('Removed Repair Order from open board.', 'neutral');
+                            });
+                        }
+
+                        quoteQueueList.appendChild(card);
                     });
                 }
 
                 if (markJobCompleteBtn) {
                     markJobCompleteBtn.addEventListener('click', () => {
                         const active = getActiveItem();
-                        if (!active) return;
+                        if (!active) {
+                            setAdminBanner('No active Repair Order selected to complete.', 'error');
+                            return;
+                        }
                         const calc = computeItemTotals(active);
-                        const todayStr = new Date().toISOString().slice(0, 10);
-                        const activeServices = (active.serviceLines || [])
-                            .filter((l) => l.status !== 'declined')
+                        const linesSummary = calc.computedLines
+                            .filter((l) => l.status === 'approved')
                             .map((l) => l.title)
-                            .join('; ') || active.job;
+                            .join(', ') || active.job;
 
-                        state.completedJobs.unshift({
-                            id: 'done-' + Date.now(),
-                            roNumber: active.roNumber || 101,
-                            date: todayStr,
+                        const completedEntry = {
+                            id: 'job-' + Date.now(),
+                            roNumber: active.roNumber,
+                            date: new Date().toISOString().slice(0, 10),
                             customerName: active.customerName,
                             customerEmail: extractCustomerEmail(active),
-                            customerPhone: active.phone || '',
+                            customerPhone: active.phone,
                             vehicle: formatVehicleTitle(active.vehicle),
-                            engineDesc: active.engineDesc || 'Not listed',
-                            job: activeServices,
-                            grossPaid: Number(calc.total.toFixed(2)),
+                            engineDesc: `${active.engineDesc || 'Engine not listed'}${active.engineSpec ? ` (${active.engineSpec})` : ''}`,
+                            job: linesSummary,
+                            grossPaid: calc.total,
                             partsCost: 0,
                             transferred: false
-                        });
+                        };
 
-                        const idx = state.queueItems.findIndex((q) => q.id === active.id);
-                        if (idx !== -1) state.queueItems.splice(idx, 1);
+                        state.completedJobs.unshift(completedEntry);
+                        state.queueItems = state.queueItems.filter((q) => q.id !== active.id);
                         activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
-                        emailBodyManuallyEdited = false;
 
                         persistState(state);
                         syncYearDropdowns();
-                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
                         renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`Completed RO #${active.roNumber} for ${active.customerName} ($${calc.total.toFixed(2)})—added to Financials and saved in Job History.`, 'success');
+
+                        setAdminBanner(
+                            `Completed RO #${completedEntry.roNumber} ($${calc.total.toFixed(2)}) — logged to Financials & Job History.`,
+                            'success'
+                        );
                     });
-                }
-
-                function deleteCompletedJob(jobId) {
-                    const idx = state.completedJobs.findIndex((j) => j.id === jobId);
-                    if (idx === -1) return;
-                    const removed = state.completedJobs[idx];
-                    state.completedJobs.splice(idx, 1);
-                    persistState(state);
-                    syncYearDropdowns();
-                    renderFinancials();
-                    renderJobHistory();
-                    setAdminBanner(`Removed "${removed.customerName} — ${removed.vehicle}" from completed records.`, 'success');
-                }
-
-                function renderJobHistory() {
-                    updateBadges();
-                    if (!jobHistoryList) return;
-                    const q = (historySearchInput && historySearchInput.value.trim().toLowerCase()) || '';
-                    const yearJobs = getYearFilteredJobs();
-
-                    const filtered = yearJobs.filter((job) => {
-                        if (!q) return true;
-                        const hay = `ro #${job.roNumber || ''} ${job.customerName} ${job.vehicle} ${job.engineDesc} ${job.job} ${job.date}`.toLowerCase();
-                        return hay.includes(q);
-                    });
-
-                    if (filtered.length === 0) {
-                        const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
-                        const msg = q
-                            ? `No matching jobs found for "${historySearchInput.value.trim()}"${yrText}.`
-                            : `No completed jobs saved in Job History${yrText}.`;
-                        jobHistoryList.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">${escapeAttr(msg)}</p>`;
-                        return;
-                    }
-
-                    jobHistoryList.innerHTML = '';
-                    filtered.forEach((job) => {
-                        const c = calculateJobTaxAndSplit(job, state);
-                        const yrTag = extractJobYear(job.date) || 'N/A';
-                        const roTag = job.roNumber ? `<span class="text-[11px] font-bold bg-slate-200 text-gunmetal px-2 py-0.5 rounded">RO #${job.roNumber}</span>` : '';
-
-                        const row = document.createElement('div');
-                        row.className = 'bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-                        row.innerHTML =
-                            `<div class="space-y-1">` +
-                            `<div class="flex flex-wrap items-center gap-2">` +
-                            roTag +
-                            `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${escapeAttr(job.customerName)} — ${escapeAttr(job.vehicle)}</span>` +
-                            `<span class="text-xs text-slate-500">(${escapeAttr(job.date)})</span>` +
-                            `<span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">${escapeAttr(yrTag)}</span>` +
-                            (job.transferred
-                                ? '<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">✓ Moved</span>'
-                                : '<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Pending Move</span>') +
-                            `</div>` +
-                            `<p class="text-xs font-medium text-slate-700">${escapeAttr(job.job)}</p>` +
-                            `<p class="text-[11px] text-slate-500">Engine: ${escapeAttr(job.engineDesc || 'Not listed')} • Collected: $${c.gross.toFixed(2)} • Shop Parts: $${c.parts.toFixed(2)} • Net: $${c.net.toFixed(2)}</p>` +
-                            `</div>` +
-                            `<div class="flex items-center gap-3 shrink-0">` +
-                            `<div class="text-right">` +
-                            `<div class="font-heading text-base font-bold text-gunmetal">$${c.gross.toFixed(2)}</div>` +
-                            `<div class="text-[11px] font-semibold text-emerald-700">Take-Home: $${c.homeAmt.toFixed(2)}</div>` +
-                            `</div>` +
-                            `<button type="button" data-del-job="${escapeAttr(job.id)}" class="bg-red-100 hover:bg-red-200 text-red-800 font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer" title="Delete record">✕</button>` +
-                            `</div>`;
-
-                        jobHistoryList.appendChild(row);
-                    });
-
-                    jobHistoryList.querySelectorAll('[data-del-job]').forEach((btn) => {
-                        btn.addEventListener('click', () => {
-                            deleteCompletedJob(btn.getAttribute('data-del-job'));
-                        });
-                    });
-                }
-
-                if (historySearchInput) {
-                    historySearchInput.addEventListener('input', renderJobHistory);
                 }
 
                 function syncSplitInputsFromState() {
                     if (taxPercentInput) taxPercentInput.value = state.taxPercent;
                     if (shopFeePercentInput) shopFeePercentInput.value = state.shopFeePercent;
                     if (takeHomePercentInput) takeHomePercentInput.value = state.takeHomePercent;
-                    if (fedBracketSelect) fedBracketSelect.value = String(state.fedBracket ?? 0.12);
+                    if (fedBracketSelect) fedBracketSelect.value = String(state.fedBracket);
                 }
 
-                function updateSplitTotalBadge() {
+                function updateSplitIndicator() {
                     const t = parseFloat(taxPercentInput && taxPercentInput.value) || 0;
                     const s = parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0;
                     const h = parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0;
@@ -4350,138 +4607,142 @@
                         splitTotalIndicator.textContent = `Total: ${sum}%`;
                         splitTotalIndicator.className = sum === 100
                             ? 'text-xs font-bold text-emerald-700'
-                            : 'text-xs font-bold text-red-700';
+                            : 'text-xs font-bold text-red-600';
                     }
                 }
 
                 function renderFinancials() {
-                    updateBadges();
-                    updateSplitTotalBadge();
+                    updateSplitIndicator();
+                    const visibleJobs = getYearFilteredJobs();
 
-                    const yearJobs = getYearFilteredJobs();
-                    let totalGross = 0;
-                    let totalParts = 0;
-                    let totalNet = 0;
-                    let totalTax = 0;
-                    let totalShop = 0;
-                    let totalHome = 0;
-                    let totalEstSe = 0;
-                    let totalEstFed = 0;
+                    let grossSum = 0;
+                    let partsSum = 0;
+                    let netSum = 0;
+                    let taxSum = 0;
+                    let shopSum = 0;
+                    let homeSum = 0;
+                    let estSeSum = 0;
+                    let estFedSum = 0;
+                    let movedCount = 0;
+                    let movedAmt = 0;
+                    let remainingAmt = 0;
 
-                    let movedJobsCount = 0;
-                    let movedAllocatedSum = 0;
-                    let remainingToMoveSum = 0;
-
-                    yearJobs.forEach((job) => {
+                    visibleJobs.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
-                        totalGross += c.gross;
-                        totalParts += c.parts;
-                        totalNet += c.net;
-                        totalTax += c.reserveTaxAmt;
-                        totalShop += c.shopAmt;
-                        totalHome += c.homeAmt;
-                        totalEstSe += c.estSeTax;
-                        totalEstFed += c.estFedTax;
+                        grossSum += c.gross;
+                        partsSum += c.parts;
+                        netSum += c.net;
+                        taxSum += c.reserveTaxAmt;
+                        shopSum += c.shopAmt;
+                        homeSum += c.homeAmt;
+                        estSeSum += c.estSeTax;
+                        estFedSum += c.estFedTax;
 
-                        const jobAllocated = c.reserveTaxAmt + c.shopAmt + c.homeAmt;
+                        const jobAlloc = c.reserveTaxAmt + c.shopAmt + c.homeAmt;
                         if (job.transferred) {
-                            movedJobsCount++;
-                            movedAllocatedSum += jobAllocated;
+                            movedCount += 1;
+                            movedAmt += jobAlloc;
                         } else {
-                            remainingToMoveSum += jobAllocated;
+                            remainingAmt += jobAlloc;
                         }
                     });
 
-                    if (finGrossTotal) finGrossTotal.textContent = `$${totalGross.toFixed(2)}`;
+                    if (finGrossTotal) finGrossTotal.textContent = `$${grossSum.toFixed(2)}`;
                     if (finPartsReimbTotal) {
-                        finPartsReimbTotal.textContent = `Parts Reimb: $${totalParts.toFixed(2)} • Net: $${totalNet.toFixed(2)}`;
+                        finPartsReimbTotal.textContent = `Parts Reimb: $${partsSum.toFixed(2)} • Net: $${netSum.toFixed(2)}`;
                     }
                     if (finTaxLabel) finTaxLabel.textContent = `Tax Reserve (${state.taxPercent}%)`;
-                    if (finTaxTotal) finTaxTotal.textContent = `$${totalTax.toFixed(2)}`;
+                    if (finTaxTotal) finTaxTotal.textContent = `$${taxSum.toFixed(2)}`;
                     if (finEstTaxBreakdown) {
-                        const fedPct = Math.round((Number(state.fedBracket) || 0.12) * 100);
-                        finEstTaxBreakdown.textContent = `Est. SE: $${totalEstSe.toFixed(2)} • Fed (${fedPct}%): $${totalEstFed.toFixed(2)}`;
+                        finEstTaxBreakdown.textContent = `Est. SE: $${estSeSum.toFixed(2)} • Fed (${Math.round((Number(state.fedBracket) || 0.12) * 100)}%): $${estFedSum.toFixed(2)}`;
                     }
                     if (finShopLabel) finShopLabel.textContent = `Shop Fees (${state.shopFeePercent}%)`;
-                    if (finShopTotal) finShopTotal.textContent = `$${totalShop.toFixed(2)}`;
+                    if (finShopTotal) finShopTotal.textContent = `$${shopSum.toFixed(2)}`;
                     if (finTakeHomeLabel) finTakeHomeLabel.textContent = `Take-Home (${state.takeHomePercent}%)`;
-                    if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${totalHome.toFixed(2)}`;
+                    if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${homeSum.toFixed(2)}`;
 
                     if (finAllocationSummary) {
-                        finAllocationSummary.textContent = `${movedJobsCount} of ${yearJobs.length} jobs marked Moved • Allocated: $${(movedAllocatedSum + remainingToMoveSum).toFixed(2)} • Remaining to Move: $${remainingToMoveSum.toFixed(2)}`;
+                        finAllocationSummary.textContent =
+                            `${movedCount} of ${visibleJobs.length} jobs marked Moved • Allocated: $${(movedAmt + remainingAmt).toFixed(2)} • Remaining to Move: $${remainingAmt.toFixed(2)}`;
                     }
-                    if (finMovedAmountBadge) {
-                        finMovedAmountBadge.textContent = `Moved: $${movedAllocatedSum.toFixed(2)}`;
-                    }
-                    if (finRemainingAmountBadge) {
-                        finRemainingAmountBadge.textContent = `Still to Move: $${remainingToMoveSum.toFixed(2)}`;
-                    }
+                    if (finMovedAmountBadge) finMovedAmountBadge.textContent = `Moved: $${movedAmt.toFixed(2)}`;
+                    if (finRemainingAmountBadge) finRemainingAmountBadge.textContent = `Still to Move: $${remainingAmt.toFixed(2)}`;
 
                     if (!financialJobBreakdownList) return;
                     financialJobBreakdownList.innerHTML = '';
 
-                    if (yearJobs.length === 0) {
-                        const yrText = state.selectedYear === 'all' ? '' : ` for Tax Year ${state.selectedYear}`;
-                        financialJobBreakdownList.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">No completed jobs${yrText} yet. Complete a job from the queue or log one above.</p>`;
+                    if (visibleJobs.length === 0) {
+                        const yrText = state.selectedYear === 'all' ? 'yet' : `in ${state.selectedYear}`;
+                        financialJobBreakdownList.innerHTML = `<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-4 border border-slate-200">No completed jobs logged ${yrText}.</p>`;
                         return;
                     }
 
-                    yearJobs.forEach((job) => {
+                    visibleJobs.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
                         const isMoved = Boolean(job.transferred);
                         const safeId = escapeAttr(job.id);
+                        const row = document.createElement('div');
+                        row.className = isMoved
+                            ? 'bg-emerald-50/60 border border-emerald-300 rounded-xl p-3.5 space-y-2'
+                            : 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2';
 
-                        const card = document.createElement('div');
-                        card.className = isMoved
-                            ? 'bg-emerald-50/70 border border-emerald-300 rounded-xl p-4 space-y-3'
-                            : 'bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3';
-
-                        card.innerHTML =
+                        row.innerHTML =
                             `<div class="flex flex-wrap items-center justify-between gap-2">` +
                             `<div>` +
-                            `<span class="font-heading text-sm font-bold uppercase text-gunmetal">${escapeAttr(job.customerName)} — ${escapeAttr(job.vehicle)}</span>` +
-                            `<span class="text-xs text-slate-500 ml-2">(${escapeAttr(job.date)})</span>` +
-                            `<p class="text-xs text-slate-700 mt-0.5">${escapeAttr(job.job)}</p>` +
+                            `<span class="text-xs font-bold text-gunmetal">${escapeAttr(job.date)}</span>` +
+                            (job.roNumber ? ` <span class="text-[10px] font-mono font-bold bg-slate-200 text-gunmetal px-1.5 py-0.5 rounded">RO #${escapeAttr(job.roNumber)}</span>` : '') +
+                            ` <span class="text-xs font-bold text-slate-800">&bull; ${escapeAttr(job.customerName)}</span>` +
+                            ` <span class="text-xs font-semibold text-amber-800">&bull; ${escapeAttr(job.vehicle)}</span>` +
+                            (job.engineDesc ? ` <span class="text-[11px] text-slate-500">(${escapeAttr(job.engineDesc)})</span>` : '') +
+                            `<div class="text-xs text-slate-600">${escapeAttr(job.job)}</div>` +
                             `</div>` +
-                            `<div class="flex items-center gap-2">` +
-                            `<button type="button" data-toggle-moved="${safeId}" class="${isMoved ? 'bg-emerald-600 text-white' : 'bg-white hover:bg-slate-100 text-gunmetal border border-slate-300'} font-bold text-xs px-3 py-1.5 rounded-lg cursor-pointer">${isMoved ? '✓ Funds Moved' : 'Mark Funds Moved'}</button>` +
-                            `<button type="button" data-del-fin="${safeId}" class="bg-red-100 hover:bg-red-200 text-red-800 font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer" title="Delete job">✕</button>` +
+                            `<div class="flex items-center gap-3">` +
+                            `<label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none ${isMoved ? 'text-emerald-800' : 'text-slate-700'}">` +
+                            `<input type="checkbox" data-transfer-id="${safeId}" class="w-4 h-4 accent-emerald-600 cursor-pointer" ${isMoved ? 'checked' : ''}>` +
+                            `<span>${isMoved ? '✓ Funds Moved' : 'Mark Funds Moved'}</span>` +
+                            `</label>` +
+                            `<div class="text-right font-mono text-xs">` +
+                            `<div>Collected: <strong>$${c.gross.toFixed(2)}</strong></div>` +
+                            `<div class="text-slate-500">Parts: $${c.parts.toFixed(2)} &bull; Net: <strong>$${c.net.toFixed(2)}</strong></div>` +
                             `</div>` +
                             `</div>` +
-                            `<div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">` +
-                            `<div class="bg-white border border-slate-200 rounded-lg p-2"><span class="text-[10px] uppercase text-slate-500 block">Collected</span><span class="font-bold text-gunmetal">$${c.gross.toFixed(2)}</span></div>` +
-                            `<div class="bg-white border border-slate-200 rounded-lg p-2"><span class="text-[10px] uppercase text-slate-500 block">Parts / Net</span><span class="font-bold text-slate-800">$${c.parts.toFixed(2)} / $${c.net.toFixed(2)}</span></div>` +
-                            `<div class="bg-red-50 border border-red-200 rounded-lg p-2"><span class="text-[10px] uppercase text-red-700 block">Tax (${state.taxPercent}%)</span><span class="font-bold text-red-800">$${c.reserveTaxAmt.toFixed(2)}</span></div>` +
-                            `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2"><span class="text-[10px] uppercase text-amber-700 block">Shop (${state.shopFeePercent}%)</span><span class="font-bold text-amber-900">$${c.shopAmt.toFixed(2)}</span></div>` +
-                            `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2"><span class="text-[10px] uppercase text-emerald-700 block">Take-Home (${state.takeHomePercent}%)</span><span class="font-bold text-emerald-800">$${c.homeAmt.toFixed(2)}</span></div>` +
-                            `<div class="bg-slate-100 border border-slate-300 rounded-lg p-2"><span class="text-[10px] uppercase text-slate-600 block">Est. SE+Fed Tax</span><span class="font-bold text-slate-800">$${c.estCombinedTax.toFixed(2)}</span></div>` +
+                            `</div>` +
+                            `<div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 text-[11px] font-mono">` +
+                            `<div class="bg-red-50 text-red-900 rounded-lg px-2.5 py-1.5">Tax (${state.taxPercent}%): <strong>$${c.reserveTaxAmt.toFixed(2)}</strong></div>` +
+                            `<div class="bg-amber-50 text-amber-900 rounded-lg px-2.5 py-1.5">Shop (${state.shopFeePercent}%): <strong>$${c.shopAmt.toFixed(2)}</strong></div>` +
+                            `<div class="bg-emerald-50 text-emerald-900 rounded-lg px-2.5 py-1.5">Take-Home (${state.takeHomePercent}%): <strong>$${c.homeAmt.toFixed(2)}</strong></div>` +
                             `</div>`;
 
-                        financialJobBreakdownList.appendChild(card);
+                        financialJobBreakdownList.appendChild(row);
                     });
 
-                    financialJobBreakdownList.querySelectorAll('[data-toggle-moved]').forEach((btn) => {
-                        btn.addEventListener('click', () => {
-                            const id = btn.getAttribute('data-toggle-moved');
+                    financialJobBreakdownList.querySelectorAll('[data-transfer-id]').forEach((cb) => {
+                        cb.addEventListener('change', () => {
+                            const id = cb.getAttribute('data-transfer-id');
                             const target = state.completedJobs.find((j) => j.id === id);
                             if (target) {
-                                target.transferred = !target.transferred;
+                                target.transferred = cb.checked;
                                 persistState(state);
                                 renderFinancials();
-                                renderJobHistory();
+                                setAdminBanner(
+                                    cb.checked
+                                        ? `Marked funds moved for ${target.customerName} (${target.vehicle}).`
+                                        : `Unmarked funds moved for ${target.customerName} (${target.vehicle}).`,
+                                    'success'
+                                );
                             }
-                        });
-                    });
-
-                    financialJobBreakdownList.querySelectorAll('[data-del-fin]').forEach((btn) => {
-                        btn.addEventListener('click', () => {
-                            deleteCompletedJob(btn.getAttribute('data-del-fin'));
                         });
                     });
                 }
 
                 [taxPercentInput, shopFeePercentInput, takeHomePercentInput].forEach((inp) => {
-                    if (inp) inp.addEventListener('input', updateSplitTotalBadge);
+                    if (!inp) return;
+                    inp.addEventListener('input', () => {
+                        state.taxPercent = Math.max(0, parseFloat(taxPercentInput.value) || 0);
+                        state.shopFeePercent = Math.max(0, parseFloat(shopFeePercentInput.value) || 0);
+                        state.takeHomePercent = Math.max(0, parseFloat(takeHomePercentInput.value) || 0);
+                        renderFinancials();
+                    });
                 });
 
                 if (fedBracketSelect) {
@@ -4489,7 +4750,6 @@
                         state.fedBracket = parseFloat(fedBracketSelect.value) || 0.12;
                         persistState(state);
                         renderFinancials();
-                        renderJobHistory();
                     });
                 }
 
@@ -4498,56 +4758,129 @@
                         const t = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
                         const s = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
                         const h = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
-                        const b = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
-
+                        const sum = Math.round((t + s + h) * 100) / 100;
+                        if (sum !== 100) {
+                            setAdminBanner(`Split percentages currently add up to ${sum}%. Please set them to total 100%.`, 'error');
+                            return;
+                        }
                         state.taxPercent = t;
                         state.shopFeePercent = s;
                         state.takeHomePercent = h;
-                        state.fedBracket = b;
+                        state.fedBracket = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
                         persistState(state);
                         renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner(`Saved allocation split (${t}% Tax / ${s}% Shop / ${h}% Take-Home) and ${Math.round(b * 100)}% federal bracket.`, 'success');
+                        setAdminBanner(`Saved revenue split: ${t}% Taxes / ${s}% Shop Fees / ${h}% Take-Home.`, 'success');
                     });
+                }
+
+                function renderJobHistory() {
+                    if (!jobHistoryList) return;
+                    const query = (historySearchInput && historySearchInput.value || '').trim().toLowerCase();
+                    const yearJobs = getYearFilteredJobs();
+
+                    const filtered = yearJobs.filter((job) => {
+                        if (!query) return true;
+                        const haystack = [
+                            job.roNumber ? `ro #${job.roNumber}` : '',
+                            job.date,
+                            job.customerName,
+                            job.vehicle,
+                            job.engineDesc,
+                            job.job,
+                            String(job.grossPaid || '')
+                        ].join(' ').toLowerCase();
+                        return haystack.includes(query);
+                    });
+
+                    jobHistoryList.innerHTML = '';
+                    if (filtered.length === 0) {
+                        jobHistoryList.innerHTML =
+                            '<p class="text-xs text-slate-500 bg-slate-50 rounded-xl p-4 border border-slate-200">No matching completed jobs found in Job History.</p>';
+                        return;
+                    }
+
+                    filtered.forEach((job) => {
+                        const c = calculateJobTaxAndSplit(job, state);
+                        const safeId = escapeAttr(job.id);
+                        const card = document.createElement('div');
+                        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3';
+                        card.innerHTML =
+                            `<div class="space-y-0.5">` +
+                            `<div class="flex flex-wrap items-center gap-2">` +
+                            `<span class="text-xs font-bold text-gunmetal">${escapeAttr(job.date)}</span>` +
+                            (job.roNumber ? `<span class="text-[10px] font-mono font-bold bg-slate-200 text-gunmetal px-1.5 py-0.5 rounded">RO #${escapeAttr(job.roNumber)}</span>` : '') +
+                            `<span class="text-xs font-bold text-amber-800">${escapeAttr(job.vehicle)}</span>` +
+                            (job.engineDesc ? `<span class="text-[11px] text-slate-500">(${escapeAttr(job.engineDesc)})</span>` : '') +
+                            `<span class="text-xs text-slate-600">&bull; ${escapeAttr(job.customerName)}</span>` +
+                            `</div>` +
+                            `<div class="text-xs text-slate-700 font-medium">${escapeAttr(job.job)}</div>` +
+                            `</div>` +
+                            `<div class="flex items-center gap-3">` +
+                            `<div class="text-right font-mono text-xs">` +
+                            `<div class="font-bold text-gunmetal">$${c.gross.toFixed(2)}</div>` +
+                            `<div class="text-[11px] text-slate-500">Net: $${c.net.toFixed(2)}</div>` +
+                            `</div>` +
+                            `<button type="button" data-delete-history-id="${safeId}" class="text-xs text-slate-400 hover:text-red-600 underline cursor-pointer">Delete</button>` +
+                            `</div>`;
+
+                        jobHistoryList.appendChild(card);
+                    });
+
+                    jobHistoryList.querySelectorAll('[data-delete-history-id]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-delete-history-id');
+                            state.completedJobs = state.completedJobs.filter((j) => j.id !== id);
+                            persistState(state);
+                            syncYearDropdowns();
+                            updateQueueBadges();
+                            renderFinancials();
+                            renderJobHistory();
+                            setAdminBanner('Deleted entry from Financials & Job History.', 'neutral');
+                        });
+                    });
+                }
+
+                if (historySearchInput) {
+                    historySearchInput.addEventListener('input', renderJobHistory);
                 }
 
                 if (addCompletedJobBtn) {
                     addCompletedJobBtn.addEventListener('click', () => {
-                        const dt = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
-                        const cust = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
-                        const vehRaw = (compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment';
-                        const veh = formatVehicleTitle(vehRaw);
-                        const eng = (compEngineInput && compEngineInput.value.trim()) || 'Not listed';
-                        const jobDesc = (compJobInput && compJobInput.value.trim()) || 'Completed Repair';
-                        const gross = parseFloat(compGrossInput && compGrossInput.value) || 0;
-                        const parts = parseFloat(compPartsCostInput && compPartsCostInput.value) || 0;
+                        const dateVal = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
+                        const custVal = (compCustomerInput && compCustomerInput.value.trim()) || 'Walk-In Customer';
+                        const vehVal = formatVehicleTitle((compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment');
+                        const engVal = (compEngineInput && compEngineInput.value.trim()) || 'Engine not listed';
+                        const jobVal = (compJobInput && compJobInput.value.trim()) || 'Repair / Service';
+                        const grossVal = parseFloat(compGrossInput && compGrossInput.value);
+                        const partsVal = parseFloat(compPartsCostInput && compPartsCostInput.value) || 0;
 
-                        if (gross <= 0) {
-                            setAdminBanner('Enter a collected amount greater than $0.00.', 'error');
+                        if (!Number.isFinite(grossVal) || grossVal <= 0) {
+                            setAdminBanner('Enter a valid Collected ($) amount greater than 0.', 'error');
                             return;
                         }
 
-                        const jobYear = extractJobYear(dt);
-                        if (jobYear && state.selectedYear !== 'all' && state.selectedYear !== jobYear) {
-                            state.selectedYear = jobYear;
-                        }
-
-                        state.completedJobs.unshift({
-                            id: 'done-' + Date.now(),
+                        const newJob = {
+                            id: 'job-' + Date.now(),
                             roNumber: null,
-                            date: dt,
-                            customerName: cust,
+                            date: dateVal,
+                            customerName: custVal,
                             customerEmail: '',
                             customerPhone: '',
-                            vehicle: veh,
-                            engineDesc: eng,
-                            job: jobDesc,
-                            grossPaid: gross,
-                            partsCost: parts,
+                            vehicle: vehVal,
+                            engineDesc: engVal,
+                            job: jobVal,
+                            grossPaid: grossVal,
+                            partsCost: Math.max(0, partsVal),
                             transferred: false
-                        });
+                        };
 
+                        state.completedJobs.unshift(newJob);
+                        const jobYr = extractJobYear(dateVal);
+                        if (jobYr && state.selectedYear !== 'all') {
+                            state.selectedYear = jobYr;
+                        }
                         persistState(state);
+
                         if (compCustomerInput) compCustomerInput.value = '';
                         if (compVehicleInput) compVehicleInput.value = '';
                         if (compEngineInput) compEngineInput.value = '';
@@ -4556,44 +4889,45 @@
                         if (compPartsCostInput) compPartsCostInput.value = '';
 
                         syncYearDropdowns();
+                        updateQueueBadges();
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`Logged completed job for ${cust} (${veh} — $${gross.toFixed(2)}) in Financials and Job History.`, 'success');
+                        setAdminBanner(`Saved completed job for ${custVal} (${vehVal}) — $${grossVal.toFixed(2)}.`, 'success');
                     });
                 }
 
                 function syncBayDisplay() {
                     if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `Open Bay Time Available (${state.hoursLabel})`;
+                            adminBayStatusText.textContent = '1 Bay Open Tonight (By Appointment)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = 'Open Bay Time Available • 1-Bay Hobby Shop';
-                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-400';
+                            publicBayTitle.textContent = '1 Bay Open Tonight • By Appointment';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-300';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Open 1-bay hobby shop time is currently available (<strong id="publicHoursInline" class="text-emerald-300 font-semibold">${escapeAttr(state.hoursLabel)}</strong>, by appointment). Share your availability and vehicle or small engine details here to lock in a slot.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop has an <strong class="text-white">open appointment slot</strong> during shop hours (<span class="text-flyerGold font-semibold">${escapeAttr(state.hoursLabel)}</span>). Submit your request on the page and check back with your RO # to read estimates and reply.`;
                         }
                     } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `Bay Currently Full / Booked (Next slots: ${state.hoursLabel})`;
+                            adminBayStatusText.textContent = '1 Bay Full / Booked (Join Waitlist)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Currently Full • Join Waitlist / Future Slot';
-                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-400';
+                            publicBayTitle.textContent = '1 Bay Currently Booked • Requests Still Open';
+                            publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-300';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Our single hobby bay is currently booked up. You can still submit a request for upcoming openings (<strong id="publicHoursInline" class="text-flyerGold font-semibold">${escapeAttr(state.hoursLabel)}</strong>).`;
+                            publicBayDesc.innerHTML = `The single bay is currently booked during <strong class="text-white">${escapeAttr(state.hoursLabel)}</strong>. Submit your request on the page and check back with your RO # for the next open slot and on-page replies.`;
                         }
                     } else {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `By Appointment Only (${state.hoursLabel})`;
+                            adminBayStatusText.textContent = 'By Appointment Only (1 Bay)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-amber-700';
                         }
                         if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
@@ -4603,33 +4937,57 @@
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-flyerGold';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span id="publicHoursInline" class="text-flyerGold font-semibold">${escapeAttr(state.hoursLabel)}</span>). Share your availability and vehicle or small engine details here—I will email you an estimate and open bay times.`;
+                            publicBayDesc.innerHTML = `Single-bay hobby shop operating <strong class="text-white">by appointment only</strong> (<span class="text-flyerGold font-semibold">${escapeAttr(state.hoursLabel)}</span>). Submit your request right here on the page and check back with your RO # to read estimates and reply.`;
                         }
                     }
-                    recalculateQuoteAndReplies();
                 }
 
-                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => { state.bayMode = 'appointment'; persistState(state); syncBayDisplay(); setAdminBanner('1-bay status set to By Appointment Only.', 'success'); });
-                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => { state.bayMode = 'open'; persistState(state); syncBayDisplay(); setAdminBanner('1-bay status set to Open Bay Time Available.', 'success'); });
-                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => { state.bayMode = 'booked'; persistState(state); syncBayDisplay(); setAdminBanner('1-bay status set to Bay Currently Full.', 'success'); });
+                if (setBayApptBtn) {
+                    setBayApptBtn.addEventListener('click', () => {
+                        state.bayMode = 'appointment';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Bay status updated to By Appointment Only.', 'success');
+                    });
+                }
+                if (setBayOpenBtn) {
+                    setBayOpenBtn.addEventListener('click', () => {
+                        state.bayMode = 'open';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Bay status updated to 1 Bay Open Tonight.', 'success');
+                    });
+                }
+                if (setBayBookedBtn) {
+                    setBayBookedBtn.addEventListener('click', () => {
+                        state.bayMode = 'booked';
+                        persistState(state);
+                        syncBayDisplay();
+                        setAdminBanner('Bay status updated to 1 Bay Full / Booked.', 'success');
+                    });
+                }
 
                 if (saveHoursBtn) {
                     saveHoursBtn.addEventListener('click', () => {
                         const checkedDays = [];
-                        dayCheckboxes.forEach((cb) => { if (cb.checked) checkedDays.push(parseInt(cb.value, 10)); });
+                        dayCheckboxes.forEach((cb) => {
+                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
+                        });
                         state.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
                         state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
                         state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
-                        const customLbl = shopHoursLabelInput && shopHoursLabelInput.value.trim();
-                        state.hoursLabel = customLbl || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
+                        const customLabel = shopHoursLabelInput && shopHoursLabelInput.value.trim();
+                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
+
                         persistState(state);
                         syncHoursUI();
                         syncBayDisplay();
-                        setAdminBanner(`Updated shop hours & quick slots: ${state.hoursLabel}.`, 'success');
+                        recalculateQuoteAndReplies();
+                        setAdminBanner(`Saved shop hours: ${state.hoursLabel}.`, 'success');
                     });
                 }
 
-                function setUnlockedState(unlocked) {
+                function applyAdminUnlockUI(unlocked) {
                     isAdminUnlocked = unlocked;
                     try {
                         if (unlocked) sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
@@ -4642,100 +5000,83 @@
                     if (adminQuickLockBtn) adminQuickLockBtn.classList.toggle('hidden', !unlocked);
 
                     if (unlocked) {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
                         syncYearDropdowns();
                         syncSplitInputsFromState();
                         syncRateAndPricingInputsFromState();
                         syncNotifInputsFromState();
                         syncHoursUI();
                         syncBayDisplay();
-                        renderWorkflowStageFilterBar();
                         renderQuoteQueue();
-                        loadItemIntoEditor(activeQueueId || (state.queueItems[0] && state.queueItems[0].id) || null);
+                        loadItemIntoEditor(activeQueueId);
+                        renderFinancials();
+                        renderJobHistory();
                         switchAdminTab(activeAdminTab);
                         setAdminBanner('Shop RO Board unlocked.', 'success');
                     } else {
-                        if (adminPasscodeInput) adminPasscodeInput.value = '';
                         setAdminBanner('Shop RO Board locked.', 'neutral');
                     }
                 }
 
-                function lockAndReturnToCustomerView() {
-                    setUnlockedState(false);
-                    if (adminSection) adminSection.classList.add('hidden');
-                    if (customerView) customerView.classList.remove('hidden');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-
-                function openAdminSection(scrollToSec) {
+                function openAdminSection(targetTab) {
+                    if (targetTab) activeAdminTab = targetTab;
                     if (customerView) customerView.classList.add('hidden');
                     if (adminSection) {
                         adminSection.classList.remove('hidden');
-                        if (scrollToSec) adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                     let alreadyUnlocked = isAdminUnlocked;
-                    try { if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') alreadyUnlocked = true; } catch (e) {}
+                    try {
+                        if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') alreadyUnlocked = true;
+                    } catch (e) {}
+
                     if (alreadyUnlocked) {
-                        setUnlockedState(true);
+                        applyAdminUnlockUI(true);
                     } else {
-                        setUnlockedState(false);
-                        setTimeout(() => { if (adminPasscodeInput) adminPasscodeInput.focus(); }, 120);
+                        applyAdminUnlockUI(false);
+                        if (adminPasscodeInput) {
+                            adminPasscodeInput.value = '';
+                            setTimeout(() => adminPasscodeInput.focus(), 120);
+                        }
                     }
                 }
 
-                function attemptUnlock() {
-                    const entered = (adminPasscodeInput && adminPasscodeInput.value.trim()) || '';
-                    if (entered === ADMIN_PASSCODE) {
-                        setUnlockedState(true);
-                    } else {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
-                        if (adminPasscodeInput) { adminPasscodeInput.value = ''; adminPasscodeInput.focus(); }
-                        setAdminBanner('Incorrect passcode.', 'error');
-                    }
-                }
-
-                if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminSection(true));
-                if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => openAdminSection(true));
-                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', () => {
+                function closeAdminSectionToCustomerView() {
                     if (adminSection) adminSection.classList.add('hidden');
                     if (customerView) customerView.classList.remove('hidden');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAndReturnToCustomerView);
-                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAndReturnToCustomerView);
-                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', attemptUnlock);
-                if (adminPasscodeInput) {
-                    adminPasscodeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); attemptUnlock(); } });
                 }
 
-                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentMethodSelect, paymentHandleInput].forEach((el) => {
-                    if (!el) return;
-                    el.addEventListener('input', () => {
-                        if (el === baseLaborRateInput && estLaborRateInput) estLaborRateInput.value = el.value;
-                        if (el === flatAdjustmentInput && estFlatAdjInput) estFlatAdjInput.value = el.value;
-                        if (el === appointmentSlotInput && estSlotInput) estSlotInput.value = el.value;
-                        emailBodyManuallyEdited = false;
-                        recalculateQuoteAndReplies();
-                        renderServiceLines(getActiveItem());
-                        renderQuoteQueue();
-                        renderEstimateTab();
-                        persistState(state);
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', () => openAdminSection('queue'));
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', () => openAdminSection('queue'));
+                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', closeAdminSectionToCustomerView);
+
+                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', () => applyAdminUnlockUI(false));
+                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', () => applyAdminUnlockUI(false));
+
+                if (unlockAdminBtn && adminPasscodeInput) {
+                    const attemptUnlock = () => {
+                        const entered = adminPasscodeInput.value.trim();
+                        if (entered === ADMIN_PASSCODE) {
+                            if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                            applyAdminUnlockUI(true);
+                        } else {
+                            if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
+                            setAdminBanner('Incorrect passcode.', 'error');
+                        }
+                    };
+                    unlockAdminBtn.addEventListener('click', attemptUnlock);
+                    adminPasscodeInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') attemptUnlock();
                     });
-                    el.addEventListener('change', () => {
-                        emailBodyManuallyEdited = false;
-                        recalculateQuoteAndReplies();
-                        renderServiceLines(getActiveItem());
-                        renderQuoteQueue();
-                        renderEstimateTab();
-                        persistState(state);
-                    });
-                });
+                }
 
                 if (copyEstimateReplyBtn && estimateReplyText) {
                     copyEstimateReplyBtn.addEventListener('click', () => {
                         copyToClipboard(estimateReplyText.value, () => {
-                            if (copiedEstimateBadge) { copiedEstimateBadge.classList.remove('hidden'); setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 1800); }
-                            setAdminBanner('Copied itemized estimate & bay slot reply to clipboard.', 'success');
+                            if (copiedEstimateBadge) {
+                                copiedEstimateBadge.classList.remove('hidden');
+                                setTimeout(() => copiedEstimateBadge.classList.add('hidden'), 1800);
+                            }
                         });
                     });
                 }
@@ -4743,22 +5084,55 @@
                 if (copyCompleteReplyBtn && completeReplyText) {
                     copyCompleteReplyBtn.addEventListener('click', () => {
                         copyToClipboard(completeReplyText.value, () => {
-                            if (copiedCompleteBadge) { copiedCompleteBadge.classList.remove('hidden'); setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 1800); }
-                            setAdminBanner('Copied job complete, inspection & pickup reply to clipboard.', 'success');
+                            if (copiedCompleteBadge) {
+                                copiedCompleteBadge.classList.remove('hidden');
+                                setTimeout(() => copiedCompleteBadge.classList.add('hidden'), 1800);
+                            }
                         });
                     });
                 }
 
+                [
+                    baseLaborRateInput,
+                    flatAdjustmentInput,
+                    easyMultInput,
+                    moderateMultInput,
+                    hardMultInput,
+                    appointmentSlotInput,
+                    bookingLinkInput,
+                    paymentMethodSelect,
+                    paymentHandleInput
+                ].forEach((el) => {
+                    if (!el) return;
+                    el.addEventListener('input', () => {
+                        recalculateQuoteAndReplies();
+                        if (el === baseLaborRateInput || el === easyMultInput || el === moderateMultInput || el === hardMultInput) {
+                            renderServiceLines(getActiveItem());
+                            renderQuoteQueue();
+                        }
+                    });
+                    el.addEventListener('change', () => {
+                        recalculateQuoteAndReplies();
+                        persistState(state);
+                    });
+                });
+
+                // Initial Boot
                 syncYearDropdowns();
                 syncSplitInputsFromState();
                 syncRateAndPricingInputsFromState();
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
-                renderWorkflowStageFilterBar();
-                renderQuoteQueue();
-                loadItemIntoEditor(activeQueueId);
+                updateQueueBadges();
+                recalculateQuoteAndReplies();
                 applyCategory('automotive');
+
+                try {
+                    if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') {
+                        isAdminUnlocked = true;
+                    }
+                } catch (e) {}
             }
 
             if (document.readyState === 'loading') {

@@ -411,7 +411,7 @@
                     </div>
 
                     <!-- Cascading Vehicle / Equipment Selectors -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="space-y-2">
                             <label for="cascadeYearSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
                                 Year
@@ -459,23 +459,61 @@
                             <input id="cascadeEngineOtherInput" type="text" placeholder="Enter engine (e.g. 6.0L)"
                                 class="hidden w-full rounded-xl border border-slate-600 bg-brushedSteel px-3 py-2 text-xs text-white placeholder-slate-300 focus:border-flyerGold focus:outline-none">
                         </div>
+                    </div>
 
-                        <div class="space-y-2">
-                            <label for="cascadeOtherSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
-                                Service Needed
+                    <!-- Multiple-Choice Services Requested + Other Explanation -->
+                    <div class="bg-gunmetal/80 border border-slate-700 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="block text-xs font-bold uppercase tracking-wider text-flyerGold">
+                                Services Requested (Select All That Apply)
+                            </span>
+                            <span class="text-[11px] text-concreteGray">Check one or more items</span>
+                        </div>
+                        <div id="servicesCheckboxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Check Engine Code Scan & Basic Check" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Check Engine / OBD-II Scan</span>
                             </label>
-                            <select id="cascadeOtherSelect" name="serviceNeeded"
-                                class="w-full rounded-xl border border-slate-600 bg-gunmetal px-3 py-2.5 text-sm text-white focus:border-flyerGold focus:outline-none">
-                                <option value="">Select Service</option>
-                                <option value="Brakes & Rotors">Brakes &amp; Rotors</option>
-                                <option value="Suspension, Steering & Wheel Bearings">Suspension, Steering &amp; Wheel Bearings</option>
-                                <option value="Fluid Service / Oil & Filter">Fluid Service / Oil &amp; Filter</option>
-                                <option value="Diagnostic / Check Engine or No-Start">Diagnostic / Check Engine or No-Start</option>
-                                <option value="Small Engine Tune-Up / Carb / Starter">Small Engine Tune-Up / Carb / Starter</option>
-                                <option value="Other">Other</option>
-                            </select>
-                            <input id="cascadeOtherInput" type="text" placeholder="Describe work needed"
-                                class="hidden w-full rounded-xl border border-slate-600 bg-brushedSteel px-3 py-2 text-xs text-white placeholder-slate-300 focus:border-flyerGold focus:outline-none">
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Oil & Filter Change" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Oil &amp; Filter Change</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Battery Replacement & Terminal Clean" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Battery &amp; Terminal Clean</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Serpentine Belt Replacement" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Serpentine Belt</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Brakes, Pads, Rotors & Calipers" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Brakes (Pads / Rotors / Calipers)</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Shocks, Struts & Suspension" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Shocks, Struts &amp; Suspension</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Alternator or Starter" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Alternator or Starter</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-100 cursor-pointer transition-colors">
+                                <input type="checkbox" name="serviceChoice" value="Small Engine Tune-Up / Carb / No-Start" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Small Engine Tune-Up / Carb / No-Start</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-steelPanel/90 border border-slate-700 hover:border-flyerGold/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-flyerGold cursor-pointer transition-colors">
+                                <input id="serviceOtherCheckbox" type="checkbox" name="serviceChoice" value="Other" class="service-choice-cb w-4 h-4 accent-amber-500 rounded cursor-pointer shrink-0">
+                                <span>Other (Explain Below)</span>
+                            </label>
+                        </div>
+
+                        <div id="serviceOtherDetailsWrap" class="hidden pt-1 space-y-1.5">
+                            <label for="serviceOtherDetailsInput" class="block text-xs font-bold uppercase tracking-wider text-flyerGold">
+                                Explain What Needs to Be Worked On
+                            </label>
+                            <textarea id="serviceOtherDetailsInput" name="serviceOtherDetails" rows="2" placeholder="Describe noises, symptoms, leaks, or specific repairs needed..."
+                                class="w-full rounded-xl border border-slate-600 bg-steelPanel px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:border-flyerGold focus:outline-none"></textarea>
                         </div>
                     </div>
 
@@ -3950,8 +3988,34 @@
                 const modelOther = document.getElementById('cascadeModelOtherInput');
                 const engineSel = document.getElementById('cascadeEngineSelect');
                 const engineOther = document.getElementById('cascadeEngineOtherInput');
-                const otherSel = document.getElementById('cascadeOtherSelect');
-                const otherInput = document.getElementById('cascadeOtherInput');
+                const serviceChoiceCbs = document.querySelectorAll('.service-choice-cb');
+                const serviceOtherCheckbox = document.getElementById('serviceOtherCheckbox');
+                const serviceOtherDetailsWrap = document.getElementById('serviceOtherDetailsWrap');
+                const serviceOtherDetailsInput = document.getElementById('serviceOtherDetailsInput');
+
+                function syncServiceOtherVisibility() {
+                    const isOtherChecked = Boolean(serviceOtherCheckbox && serviceOtherCheckbox.checked);
+                    if (serviceOtherDetailsWrap) {
+                        serviceOtherDetailsWrap.classList.toggle('hidden', !isOtherChecked);
+                    }
+                    if (!isOtherChecked && serviceOtherDetailsInput) {
+                        serviceOtherDetailsInput.value = '';
+                    }
+                }
+
+                function getSelectedServicesSummary() {
+                    const selected = [];
+                    serviceChoiceCbs.forEach((cb) => {
+                        if (!cb.checked) return;
+                        if (cb.value === 'Other') {
+                            const detail = (serviceOtherDetailsInput?.value || '').trim();
+                            selected.push(detail ? `Other: ${detail}` : 'Other');
+                        } else {
+                            selected.push(cb.value);
+                        }
+                    });
+                    return selected.join(', ');
+                }
 
                 function showFeedback(message, isError) {
                     if (!feedbackEl) return;
@@ -4030,9 +4094,7 @@
                     const mk = readVal(makeSel, makeOther) || '—';
                     const md = readVal(modelSel, modelOther) || '—';
                     const eng = readVal(engineSel, engineOther) || '—';
-                    const oth = otherSel?.value === 'Other'
-                        ? ((otherInput?.value || '').trim() || 'Other')
-                        : ((otherSel?.value || '').trim() || '—');
+                    const servicesText = getSelectedServicesSummary() || '—';
 
                     return (
                         `Name: ${name}\n` +
@@ -4041,7 +4103,7 @@
                         `Category: ${cat}\n` +
                         `VIN: ${vin}\n` +
                         `Year / Make / Model / Engine: ${yr} | ${mk} | ${md} | ${eng}\n` +
-                        `Other: ${oth}`
+                        `Services Requested: ${servicesText}`
                     );
                 }
 
@@ -4066,513 +4128,444 @@
                     const cacheKey = `${cleanYear}::${makeName.toLowerCase()}`;
                     if (modelCache.has(cacheKey)) return modelCache.get(cacheKey);
 
-                    try {
-                        const url = cleanYear
-                            ? `${VPIC_BASE}/GetModelsForMakeYear/make/${encodeURIComponent(makeName)}/modelyear/${encodeURIComponent(cleanYear)}?format=json`
-                            : `${VPIC_BASE}/GetModelsForMake/${encodeURIComponent(makeName)}?format=json`;
-                        const res = await fetch(url);
-                        const data = res.ok ? await res.json() : { Results: [] };
-                        const models = (Array.isArray(data.Results) ? data.Results : [])
-                            .map((row) => row.Model_Name)
-                            .filter(Boolean)
-                            .sort((a, b) => a.localeCompare(b));
+                    const endpoint = cleanYear
+                        ? `${VPIC_BASE}/GetModelsForMakeYear/make/${encodeURIComponent(makeName)}/modelyear/${encodeURIComponent(cleanYear)}?format=json`
+                        : `${VPIC_BASE}/GetModelsForMake/${encodeURIComponent(makeName)}?format=json`;
 
-                        modelCache.set(cacheKey, models);
-                        return models;
-                    } catch {
-                        return [];
-                    }
+                    const res = await fetch(endpoint);
+                    if (!res.ok) throw new Error('vPIC model lookup failed');
+                    const data = await res.json();
+                    const list = (data && Array.isArray(data.Results) ? data.Results : [])
+                        .map((r) => (r.Model_Name || '').trim())
+                        .filter(Boolean);
+
+                    modelCache.set(cacheKey, list);
+                    return list;
                 }
 
                 function populateYears() {
-                    const currentYear = new Date().getFullYear() + 1;
                     const years = [];
-                    for (let y = currentYear; y >= 1981; y--) years.push(String(y));
+                    for (let y = 2027; y >= 1960; y--) years.push(String(y));
                     setOptions(yearSel, 'Select Year', years);
                 }
 
-                function resetModelAndEngine() {
-                    if (modelSel) {
-                        setOptions(modelSel, 'Select Model', []);
-                        modelSel.value = '';
-                        modelSel.disabled = true;
+                async function resetCascade(keepYear) {
+                    if (!keepYear && yearSel) {
+                        yearSel.value = '';
+                        toggleOther(yearSel, yearOther);
                     }
+                    setOptions(makeSel, 'Select Make', []);
+                    if (makeSel) makeSel.disabled = true;
+                    toggleOther(makeSel, makeOther);
+
+                    setOptions(modelSel, 'Select Model', []);
+                    if (modelSel) modelSel.disabled = true;
                     toggleOther(modelSel, modelOther);
 
-                    if (engineSel) {
-                        setOptions(engineSel, 'Select Engine', []);
-                        engineSel.value = '';
-                        engineSel.disabled = true;
-                    }
+                    setOptions(engineSel, 'Select Engine', []);
+                    if (engineSel) engineSel.disabled = true;
                     toggleOther(engineSel, engineOther);
+
+                    if (yearSel && yearSel.value) {
+                        const makes = await fetchVpicMakes();
+                        setOptions(makeSel, 'Select Make', makes);
+                        if (makeSel) makeSel.disabled = false;
+                    }
                     updateSummary();
                 }
 
-                async function applyCategory(catKey) {
-                    selectedCategory = catKey === 'small_engine' ? 'small_engine' : 'automotive';
-                    catTabs.forEach((btn) => {
-                        const active = btn.getAttribute('data-category') === selectedCategory;
-                        btn.setAttribute('aria-selected', String(active));
-                        btn.className = active
+                function setCategory(cat) {
+                    selectedCategory = cat;
+                    catTabs.forEach((tab) => {
+                        const active = tab.getAttribute('data-category') === cat;
+                        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                        tab.className = active
                             ? 'cat-sort-tab px-5 py-2.5 rounded-lg font-heading text-sm font-bold uppercase tracking-wide bg-flyerGold text-gunmetal transition-colors cursor-pointer'
                             : 'cat-sort-tab px-5 py-2.5 rounded-lg font-heading text-sm font-bold uppercase tracking-wide bg-transparent text-slate-300 hover:bg-brushedSteel transition-colors cursor-pointer';
                     });
+                    resetCascade(true);
+                }
 
-                    populateYears();
-                    if (yearOther) yearOther.value = '';
+                catTabs.forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        setCategory(tab.getAttribute('data-category'));
+                    });
+                });
+
+                yearSel?.addEventListener('change', async () => {
                     toggleOther(yearSel, yearOther);
+                    await resetCascade(true);
+                });
+                yearOther?.addEventListener('input', updateSummary);
 
-                    if (makeSel) {
-                        makeSel.disabled = true;
-                        setOptions(makeSel, 'Loading Makes...', []);
-                    }
+                makeSel?.addEventListener('change', async () => {
                     toggleOther(makeSel, makeOther);
-                    resetModelAndEngine();
+                    setOptions(modelSel, 'Select Model', []);
+                    if (modelSel) modelSel.disabled = true;
+                    toggleOther(modelSel, modelOther);
 
-                    const makes = await fetchVpicMakes();
-                    if (makeSel) {
-                        setOptions(makeSel, 'Select Make', makes);
-                        makeSel.disabled = false;
+                    setOptions(engineSel, 'Select Engine', []);
+                    if (engineSel) engineSel.disabled = true;
+                    toggleOther(engineSel, engineOther);
+
+                    const mk = readVal(makeSel, makeOther);
+                    const yr = readVal(yearSel, yearOther);
+                    if (mk && mk !== 'Other') {
+                        if (modelSel) {
+                            modelSel.disabled = false;
+                            setOptions(modelSel, 'Loading models...', []);
+                        }
+                        try {
+                            const models = await fetchVpicModels(mk, yr);
+                            setOptions(modelSel, 'Select Model', models);
+                        } catch {
+                            setOptions(modelSel, 'Select Model', []);
+                        }
+                    } else if (mk === 'Other' && modelSel) {
+                        modelSel.disabled = false;
+                        setOptions(modelSel, 'Select Model', []);
                     }
                     updateSummary();
-                }
+                });
+                makeOther?.addEventListener('input', updateSummary);
 
-                function selectOrAddOption(selectEl, otherEl, value) {
-                    if (!selectEl || !value) return;
-                    const cleanVal = String(value).trim();
-                    if (!cleanVal) return;
+                modelSel?.addEventListener('change', () => {
+                    toggleOther(modelSel, modelOther);
+                    const mk = readVal(makeSel, makeOther);
+                    const md = readVal(modelSel, modelOther);
+                    setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle(mk, md));
+                    if (engineSel) engineSel.disabled = false;
+                    updateSummary();
+                });
+                modelOther?.addEventListener('input', () => {
+                    const mk = readVal(makeSel, makeOther);
+                    const md = readVal(modelSel, modelOther);
+                    setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle(mk, md));
+                    if (engineSel) engineSel.disabled = false;
+                    updateSummary();
+                });
 
-                    selectEl.disabled = false;
-                    toggleOther(selectEl, otherEl);
+                engineSel?.addEventListener('change', () => {
+                    toggleOther(engineSel, engineOther);
+                    updateSummary();
+                });
+                engineOther?.addEventListener('input', updateSummary);
 
-                    const match = Array.from(selectEl.options).find(
-                        (opt) => opt.value && opt.value !== 'Other' && opt.value.toLowerCase() === cleanVal.toLowerCase()
-                    );
+                serviceChoiceCbs.forEach((cb) => {
+                    cb.addEventListener('change', () => {
+                        syncServiceOtherVisibility();
+                        updateSummary();
+                    });
+                });
+                serviceOtherDetailsInput?.addEventListener('input', updateSummary);
 
-                    if (match) {
-                        selectEl.value = match.value;
-                    } else {
-                        const newOpt = document.createElement('option');
-                        newOpt.value = cleanVal;
-                        newOpt.textContent = cleanVal;
-                        const otherOpt = Array.from(selectEl.options).find((o) => o.value === 'Other');
-                        if (otherOpt) {
-                            selectEl.insertBefore(newOpt, otherOpt);
-                        } else {
-                            selectEl.appendChild(newOpt);
-                        }
-                        selectEl.value = cleanVal;
-                    }
-                }
+                ['custNameInput', 'custPhoneInput', 'custReplyContactInput'].forEach((id) => {
+                    document.getElementById(id)?.addEventListener('input', updateSummary);
+                });
 
-                function formatDecodedEngine(row) {
-                    const parts = [];
-                    if (row.DisplacementL) {
-                        const liters = parseFloat(row.DisplacementL);
-                        parts.push(Number.isFinite(liters) ? `${liters.toFixed(1)}L` : `${row.DisplacementL}L`);
-                    }
-                    if (row.EngineCylinders) {
-                        const cyl = String(row.EngineCylinders).trim();
-                        const config = String(row.EngineConfiguration || '').trim().toLowerCase();
-                        if (config.includes('v')) parts.push(`V${cyl}`);
-                        else if (config.includes('in-line') || config.includes('inline') || config.includes('straight')) parts.push(`I${cyl}`);
-                        else parts.push(`${cyl}-Cyl`);
-                    }
-                    if (row.FuelTypePrimary) {
-                        const fuel = String(row.FuelTypePrimary).trim();
-                        if (!/gasoline/i.test(fuel)) parts.push(fuel);
-                    }
-                    return parts.join(' ').trim() || String(row.EngineModel || '').trim();
-                }
+                async function handleVinDecode() {
+                    const vin = (vinInput?.value || '').trim().toUpperCase();
+                    if (vinInput) vinInput.value = vin;
 
-                async function decodeVinViaVpic() {
-                    const rawVin = (vinInput?.value || '').trim().toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, '');
-                    if (vinInput) vinInput.value = rawVin;
-
-                    if (rawVin.length !== 17) {
-                        setVinStatus('VIN must be 17 characters (letters I, O, and Q are not used in VINs).', 'error');
+                    if (!vin || vin.length !== 17 || /[IOQ]/i.test(vin)) {
+                        setVinStatus('Please enter a valid 17-character VIN (letters I, O, and Q are not used in VINs).', 'error');
                         return;
                     }
 
-                    if (selectedCategory !== 'automotive') {
-                        await applyCategory('automotive');
-                    }
-
-                    if (vinBtn) {
-                        vinBtn.disabled = true;
-                        vinBtn.textContent = 'Decoding...';
-                    }
-                    setVinStatus('Querying NHTSA vPIC DecodeVinValues...', 'neutral');
-
+                    setVinStatus('Decoding VIN via NHTSA vPIC...', 'neutral');
                     try {
-                        const res = await fetch(`${VPIC_BASE}/DecodeVinValues/${encodeURIComponent(rawVin)}?format=json`);
-                        if (!res.ok) throw new Error('vPIC network response not ok');
+                        const res = await fetch(`${VPIC_BASE}/DecodeVinValues/${encodeURIComponent(vin)}?format=json`);
+                        if (!res.ok) throw new Error('Network error');
                         const data = await res.json();
-                        const row = (Array.isArray(data.Results) && data.Results[0]) ? data.Results[0] : null;
+                        const row = data && Array.isArray(data.Results) ? data.Results[0] : null;
+                        if (!row) throw new Error('No vehicle data returned');
 
-                        if (!row || (!row.Make && !row.Model && !row.ModelYear)) {
-                            setVinStatus('No vehicle details returned for that VIN. Check characters or select manually.', 'error');
+                        const yr = (row.ModelYear || '').trim();
+                        const mkRaw = (row.Make || '').trim();
+                        const mdRaw = (row.Model || '').trim();
+                        const dispL = (row.DisplacementL || '').trim();
+                        const cyl = (row.EngineCylinders || '').trim();
+
+                        if (!yr && !mkRaw && !mdRaw) {
+                            setVinStatus('VIN decoded, but no year, make, or model was returned. Please select manually.', 'error');
                             return;
                         }
 
-                        const yrVal = String(row.ModelYear || '').trim();
-                        const mkVal = String(row.Make || '').trim();
-                        const mdVal = String(row.Model || '').trim();
-                        const engVal = formatDecodedEngine(row);
-
-                        if (yrVal) {
-                            selectOrAddOption(yearSel, yearOther, yrVal);
-                        }
-
-                        if (mkVal) {
-                            selectOrAddOption(makeSel, makeOther, mkVal);
-                            const models = await fetchVpicModels(mkVal, yrVal);
-                            if (modelSel) {
-                                setOptions(modelSel, 'Select Model', models);
-                                modelSel.disabled = false;
-                            }
-                            if (mdVal) {
-                                selectOrAddOption(modelSel, modelOther, mdVal);
+                        setCategory('automotive');
+                        if (yr && yearSel) {
+                            const hasYr = Array.from(yearSel.options).some((o) => o.value === yr);
+                            if (hasYr) {
+                                yearSel.value = yr;
+                                toggleOther(yearSel, yearOther);
+                            } else {
+                                yearSel.value = 'Other';
+                                toggleOther(yearSel, yearOther);
+                                if (yearOther) yearOther.value = yr;
                             }
                         }
 
-                        if (engineSel) {
-                            const engChoices = getEngineOptionsForVehicle(mkVal, mdVal);
-                            setOptions(engineSel, 'Select Engine', engChoices);
-                            engineSel.disabled = false;
-                            if (engVal) {
-                                selectOrAddOption(engineSel, engineOther, engVal);
+                        await resetCascade(true);
+
+                        if (mkRaw && makeSel) {
+                            const matchedMake = Array.from(makeSel.options).find(
+                                (o) => o.value && o.value.toLowerCase() === mkRaw.toLowerCase()
+                            );
+                            if (matchedMake) {
+                                makeSel.value = matchedMake.value;
+                                toggleOther(makeSel, makeOther);
+                            } else {
+                                makeSel.value = 'Other';
+                                toggleOther(makeSel, makeOther);
+                                if (makeOther) makeOther.value = mkRaw;
                             }
+                            makeSel.dispatchEvent(new Event('change'));
                         }
 
+                        if (mdRaw && modelSel) {
+                            setTimeout(() => {
+                                const matchedModel = Array.from(modelSel.options).find(
+                                    (o) => o.value && o.value.toLowerCase() === mdRaw.toLowerCase()
+                                );
+                                if (matchedModel) {
+                                    modelSel.value = matchedModel.value;
+                                    toggleOther(modelSel, modelOther);
+                                } else {
+                                    modelSel.value = 'Other';
+                                    toggleOther(modelSel, modelOther);
+                                    if (modelOther) modelOther.value = mdRaw;
+                                }
+                                modelSel.dispatchEvent(new Event('change'));
+
+                                if (engineSel) {
+                                    const targetL = dispL ? `${parseFloat(dispL).toFixed(1)}L` : '';
+                                    const matchedEng = targetL
+                                        ? Array.from(engineSel.options).find((o) => o.value.toLowerCase() === targetL.toLowerCase())
+                                        : null;
+                                    if (matchedEng) {
+                                        engineSel.value = matchedEng.value;
+                                        toggleOther(engineSel, engineOther);
+                                    } else if (targetL || cyl) {
+                                        engineSel.value = 'Other';
+                                        toggleOther(engineSel, engineOther);
+                                        if (engineOther) {
+                                            engineOther.value = [targetL, cyl ? `${cyl}-Cyl` : ''].filter(Boolean).join(' ');
+                                        }
+                                    }
+                                    updateSummary();
+                                }
+                            }, 350);
+                        }
+
+                        const specParts = [
+                            yr,
+                            mkRaw,
+                            mdRaw,
+                            dispL ? `${parseFloat(dispL).toFixed(1)}L` : '',
+                            cyl ? `${cyl}-Cyl` : ''
+                        ].filter(Boolean);
+                        setVinStatus(`Decoded: ${specParts.join(' ')}`, 'success');
                         updateSummary();
-                        const summaryBits = [yrVal, mkVal, mdVal, engVal].filter(Boolean).join(' ');
-                        setVinStatus(`Decoded: ${summaryBits || rawVin}`, 'success');
                     } catch {
                         setVinStatus('Could not reach NHTSA vPIC right now. You can still select Year, Make, Model, and Engine manually.', 'error');
-                    } finally {
-                        if (vinBtn) {
-                            vinBtn.disabled = false;
-                            vinBtn.textContent = 'Decode VIN';
-                        }
                     }
                 }
 
-                catTabs.forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        applyCategory(btn.getAttribute('data-category'));
-                    });
-                });
-
-                if (vinBtn) {
-                    vinBtn.addEventListener('click', decodeVinViaVpic);
-                }
-
-                if (vinInput) {
-                    vinInput.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            decodeVinViaVpic();
-                        }
-                    });
-                    vinInput.addEventListener('input', updateSummary);
-                }
-
-                if (yearSel) {
-                    yearSel.addEventListener('change', async () => {
-                        toggleOther(yearSel, yearOther);
-                        if (makeSel && makeSel.value && makeSel.value !== 'Other') {
-                            const models = await fetchVpicModels(makeSel.value, readVal(yearSel, yearOther));
-                            if (modelSel) {
-                                setOptions(modelSel, 'Select Model', models);
-                                modelSel.disabled = false;
-                            }
-                        }
-                        updateSummary();
-                    });
-                }
-                if (yearOther) yearOther.addEventListener('input', updateSummary);
-
-                if (makeSel) {
-                    makeSel.addEventListener('change', async () => {
-                        toggleOther(makeSel, makeOther);
-                        resetModelAndEngine();
-
-                        const mk = readVal(makeSel, makeOther);
-                        const yr = readVal(yearSel, yearOther);
-
-                        if (mk && mk !== 'Other') {
-                            if (modelSel) {
-                                modelSel.disabled = true;
-                                setOptions(modelSel, 'Loading Models...', []);
-                            }
-                            const models = await fetchVpicModels(mk, yr);
-                            if (modelSel) {
-                                setOptions(modelSel, 'Select Model', models);
-                                modelSel.disabled = false;
-                            }
-                            if (engineSel) {
-                                setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle(mk, ''));
-                                engineSel.disabled = false;
-                            }
-                        } else if (mk === 'Other' && modelSel) {
-                            setOptions(modelSel, 'Select Model', []);
-                            modelSel.disabled = false;
-                            if (engineSel) {
-                                setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle('', ''));
-                                engineSel.disabled = false;
-                            }
-                        }
-                        updateSummary();
-                    });
-                }
-                if (makeOther) makeOther.addEventListener('input', updateSummary);
-
-                if (modelSel) {
-                    modelSel.addEventListener('change', () => {
-                        toggleOther(modelSel, modelOther);
-                        const mk = readVal(makeSel, makeOther);
-                        const md = readVal(modelSel, modelOther);
-                        if (engineSel) {
-                            setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle(mk, md));
-                            engineSel.disabled = false;
-                        }
-                        updateSummary();
-                    });
-                }
-                if (modelOther) {
-                    modelOther.addEventListener('input', () => {
-                        const mk = readVal(makeSel, makeOther);
-                        const md = readVal(modelSel, modelOther);
-                        if (engineSel && engineSel.disabled) {
-                            setOptions(engineSel, 'Select Engine', getEngineOptionsForVehicle(mk, md));
-                            engineSel.disabled = false;
-                        }
-                        updateSummary();
-                    });
-                }
-
-                if (engineSel) {
-                    engineSel.addEventListener('change', () => {
-                        toggleOther(engineSel, engineOther);
-                        updateSummary();
-                    });
-                }
-                if (engineOther) engineOther.addEventListener('input', updateSummary);
-
-                if (otherSel) {
-                    otherSel.addEventListener('change', () => {
-                        toggleOther(otherSel, otherInput);
-                        updateSummary();
-                    });
-                }
-                if (otherInput) otherInput.addEventListener('input', updateSummary);
-
-                ['custNameInput', 'custPhoneInput', 'custReplyContactInput'].forEach((id) => {
-                    const el = document.getElementById(id);
-                    if (el) el.addEventListener('input', updateSummary);
-                });
-
-                if (copyRequestSummaryBtn) {
-                    copyRequestSummaryBtn.addEventListener('click', () => {
-                        const txt = buildRequestSummary();
-                        copyToClipboard(txt, () => {
-                            showFeedback('Copied request summary to clipboard.', false);
-                        });
-                    });
-                }
-
-                if (clearIntakeBtn && formEl) {
-                    clearIntakeBtn.addEventListener('click', () => {
-                        formEl.reset();
-                        if (yearOther) { yearOther.value = ''; yearOther.classList.add('hidden'); }
-                        if (makeOther) { makeOther.value = ''; makeOther.classList.add('hidden'); }
-                        if (modelOther) { modelOther.value = ''; modelOther.classList.add('hidden'); }
-                        if (engineOther) { engineOther.value = ''; engineOther.classList.add('hidden'); }
-                        if (otherInput) { otherInput.value = ''; otherInput.classList.add('hidden'); }
-                        resetModelAndEngine();
-                        setVinStatus('Enter a 17-character VIN and click Decode VIN to pull vehicle specs from NHTSA vPIC.', 'neutral');
-                        if (feedbackEl) feedbackEl.classList.add('hidden');
-                        updateSummary();
-                    });
-                }
-
-                if (formEl) {
-                    formEl.addEventListener('submit', async (e) => {
+                vinBtn?.addEventListener('click', handleVinDecode);
+                vinInput?.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
                         e.preventDefault();
+                        handleVinDecode();
+                    }
+                });
 
-                        const name = (document.getElementById('custNameInput')?.value || '').trim();
-                        const phone = (document.getElementById('custPhoneInput')?.value || '').trim();
-                        const replyContact = (document.getElementById('custReplyContactInput')?.value || '').trim();
-                        const vin = (vinInput?.value || '').trim().toUpperCase();
-                        const yr = readVal(yearSel, yearOther);
-                        const mk = readVal(makeSel, makeOther);
-                        const md = readVal(modelSel, modelOther);
-                        const eng = readVal(engineSel, engineOther);
-                        const oth = otherSel?.value === 'Other'
-                            ? ((otherInput?.value || '').trim() || 'Other')
-                            : (otherSel?.value || '').trim();
-
-                        if (!name) {
-                            showFeedback('Please enter your name before submitting.', true);
-                            return;
-                        }
-                        if (!phone && !replyContact) {
-                            showFeedback('Please provide a phone number or email address so we can follow up.', true);
-                            return;
-                        }
-
-                        if (submitBtn) {
-                            submitBtn.disabled = true;
-                            submitBtn.textContent = 'Sending...';
-                        }
-
-                        const roNumber = state.nextRoNumber++;
-                        const newId = 'ro-' + Date.now();
-                        const vehicleStr = [yr, mk, md].filter(Boolean).join(' ') || (selectedCategory === 'small_engine' ? 'Small Engine Equipment' : 'Vehicle');
-                        const engineFullStr = [eng, vin ? `VIN: ${vin}` : ''].filter(Boolean).join(' • ') || 'Engine not listed';
-                        const jobStr = oth || 'General Repair / Estimate Request';
-
-                        const upcomingSlots = generateUpcomingSlots(state, 1);
-                        const defaultSlot = upcomingSlots.length ? upcomingSlots[0].midSlot : 'To be confirmed';
-
-                        const newQueueEntry = {
-                            id: newId,
-                            roNumber,
-                            stage: 'new',
-                            customerName: name,
-                            phone: phone || 'Not provided',
-                            replyContact: replyContact || '',
-                            vehicle: vehicleStr,
-                            engineDesc: engineFullStr,
-                            engineSpec: '',
-                            presetKey: '',
-                            presetLabel: `${selectedCategory === 'small_engine' ? 'Small Engine' : 'Automotive'} Intake`,
-                            consumablesIncluded: false,
-                            consumablesNote: DEFAULT_PARTS_TERMS_NOTE,
-                            job: jobStr,
-                            partsStatus: 'Yes — Have customer-supplied parts on hand',
-                            partsNote: vin ? `VIN: ${vin}` : '',
-                            availabilityNote: 'Awaiting estimate & open bay slot reply',
-                            disclaimerAck: true,
-                            estimateNotes: '',
-                            serviceLines: [{
-                                id: 'line-' + Date.now(),
-                                title: jobStr,
-                                billingType: 'hourly',
-                                flatAmount: 0,
-                                hours: 0,
-                                difficulty: 'easy',
-                                status: 'approved',
-                                partNote: ''
-                            }],
-                            dvi: cloneDefaultDvi(),
-                            messages: [{
-                                id: 'msg-' + Date.now(),
-                                sender: 'customer',
-                                author: name,
-                                text: `Service request submitted for ${vehicleStr} (${engineFullStr}) — ${jobStr}.`,
-                                createdAt: new Date().toLocaleString()
-                            }],
-                            flatAdjustment: 0,
-                            slotDate: upcomingSlots.length ? upcomingSlots[0].isoDate : '',
-                            slotTime: upcomingSlots.length ? upcomingSlots[0].midTime24 : '17:00',
-                            slot: defaultSlot,
-                            bookingLink: ''
-                        };
-
-                        state.queueItems.unshift(newQueueEntry);
-                        activeQueueId = newId;
-                        lookedUpRoId = newId;
-                        stageFilter = 'all';
-                        emailBodyManuallyEdited = false;
-                        persistState(state);
-                        updateQueueBadges();
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        loadItemIntoEditor(newId);
-                        renderEstimateTab();
-
-                        if (lookupRoNumberInput) lookupRoNumberInput.value = String(roNumber);
-                        if (lookupContactInput) lookupContactInput.value = replyContact || phone;
-                        renderCustomerLookedUpThread();
-
-                        await syncToAppsScript({
-                            action: 'create_ro',
-                            ro: newQueueEntry
-                        });
-                        await triggerNewRequestAlert(newQueueEntry);
-
-                        showFeedback(
-                            `✓ Request saved as RO #${roNumber} (${vehicleStr} — ${jobStr}). Use RO #${roNumber} below to check status and reply right on this page.`,
-                            false
-                        );
-
-                        if (submitBtn) {
-                            submitBtn.disabled = false;
-                            submitBtn.textContent = 'Send Request';
-                        }
+                copyRequestSummaryBtn?.addEventListener('click', () => {
+                    copyToClipboard(buildRequestSummary(), () => {
+                        showFeedback('Copied request summary to clipboard.', false);
                     });
+                });
+
+                function resetRequestForm() {
+                    formEl?.reset();
+                    setVinStatus('Enter a 17-character VIN and click Decode VIN to pull vehicle specs from NHTSA vPIC.', 'neutral');
+                    setCategory('automotive');
+                    resetCascade(false);
+                    syncServiceOtherVisibility();
+                    updateSummary();
                 }
 
-                applyCategory('automotive');
+                clearIntakeBtn?.addEventListener('click', () => {
+                    resetRequestForm();
+                    if (feedbackEl) feedbackEl.classList.add('hidden');
+                });
+
+                formEl?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const custName = (document.getElementById('custNameInput')?.value || '').trim();
+                    const custPhone = (document.getElementById('custPhoneInput')?.value || '').trim();
+                    const custEmail = (document.getElementById('custReplyContactInput')?.value || '').trim();
+                    const vin = (vinInput?.value || '').trim().toUpperCase();
+                    const yr = readVal(yearSel, yearOther);
+                    const mk = readVal(makeSel, makeOther);
+                    const md = readVal(modelSel, modelOther);
+                    const eng = readVal(engineSel, engineOther);
+                    const servicesSummary = getSelectedServicesSummary();
+
+                    if (!custName) {
+                        showFeedback('Please enter your name before sending your request.', true);
+                        return;
+                    }
+                    if (!custPhone && !custEmail) {
+                        showFeedback('Please enter a phone number or email address so you can check your RO thread.', true);
+                        return;
+                    }
+                    if (!servicesSummary) {
+                        showFeedback('Please select at least one service or check Other and explain what needs to be worked on.', true);
+                        return;
+                    }
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Sending...';
+                    }
+
+                    const roNum = state.nextRoNumber++;
+                    const roId = 'ro-' + Date.now();
+                    const vehicleLabel = [yr, mk, md].filter(Boolean).join(' ') || (selectedCategory === 'small_engine' ? 'Small Engine Equipment' : 'Vehicle');
+                    const engineLabel = [eng, vin ? `VIN: ${vin}` : ''].filter(Boolean).join(' • ') || 'Engine not listed';
+
+                    const newRo = migrateQueueItem({
+                        id: roId,
+                        roNumber: roNum,
+                        stage: 'new',
+                        customerName: custName,
+                        phone: custPhone || 'Not provided',
+                        replyContact: custEmail || '',
+                        vehicle: vehicleLabel,
+                        engineDesc: engineLabel,
+                        engineSpec: vin ? `VIN ${vin}` : '',
+                        job: servicesSummary,
+                        partsStatus: 'Customer-supplied parts',
+                        availabilityNote: 'Submitted via website',
+                        serviceLines: [{
+                            id: 'line-' + Date.now(),
+                            title: servicesSummary,
+                            billingType: 'hourly',
+                            flatAmount: 0,
+                            hours: 0,
+                            difficulty: 'easy',
+                            status: 'approved',
+                            partNote: ''
+                        }],
+                        messages: [{
+                            id: 'msg-' + Date.now(),
+                            sender: 'customer',
+                            author: custName,
+                            text: buildRequestSummary(),
+                            createdAt: new Date().toLocaleString()
+                        }]
+                    }, 0);
+
+                    state.queueItems.unshift(newRo);
+                    activeQueueId = roId;
+                    lookedUpRoId = roId;
+                    persistState(state);
+
+                    await Promise.all([
+                        triggerNewRequestAlert(newRo),
+                        syncToAppsScript({
+                            action: 'create_ro',
+                            roNumber: roNum,
+                            stage: 'new',
+                            customerName: custName,
+                            phone: custPhone,
+                            email: custEmail,
+                            vehicle: vehicleLabel,
+                            engine: engineLabel,
+                            jobNeeded: servicesSummary,
+                            initialMessage: buildRequestSummary()
+                        })
+                    ]);
+
+                    updateCounts();
+                    renderWorkflowStageFilterBar();
+                    renderQuoteQueue();
+                    loadItemIntoEditor(roId);
+                    renderEstimateTab();
+
+                    if (lookupRoNumberInput) lookupRoNumberInput.value = String(roNum);
+                    if (lookupContactInput) lookupContactInput.value = custEmail || custPhone;
+                    renderCustomerLookedUpThread();
+
+                    showFeedback(`Request received! Your Repair Order is RO #${roNum}. Scroll down to Check RO Status & Message Thread to view updates and reply on this page.`, false);
+                    resetRequestForm();
+
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send Request';
+                    }
+                });
+
+                populateYears();
+                syncServiceOtherVisibility();
+                resetCascade(false);
                 updateSummary();
                 // --- END BLOCK 6 ---
 
-                function updateQueueBadges() {
-                    const count = state.queueItems.length;
-                    if (headerQueueBadge) headerQueueBadge.textContent = String(count);
-                    if (tabQueueCount) tabQueueCount.textContent = String(count);
-                    if (queueCountLabel) queueCountLabel.textContent = String(count);
-                    if (tabFinancialsCount) tabFinancialsCount.textContent = String(state.completedJobs.length);
-                    if (tabHistoryCount) tabHistoryCount.textContent = String(state.completedJobs.length);
-                }
+                if (saveHoursBtn) {
+                    saveHoursBtn.addEventListener('click', () => {
+                        const checkedDays = [];
+                        dayCheckboxes.forEach((cb) => {
+                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
+                        });
+                        if (!checkedDays.length) {
+                            setAdminBanner('Select at least one active day before saving shop hours.', 'error');
+                            return;
+                        }
+                        state.activeDays = checkedDays;
+                        state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
+                        state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
+                        const customLabel = shopHoursLabelInput ? shopHoursLabelInput.value.trim() : '';
+                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
 
-                function setAdminBanner(msg, tone) {
-                    if (!adminStatusBanner) return;
-                    adminStatusBanner.textContent = msg;
-                    if (tone === 'error') {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-200 bg-red-950/90 border border-red-700 rounded-xl px-4 py-2.5';
-                    } else if (tone === 'success') {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-200 bg-emerald-950/90 border border-emerald-700 rounded-xl px-4 py-2.5';
-                    } else {
-                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5';
-                    }
+                        persistState(state);
+                        syncHoursUI();
+                        recalculateQuoteAndReplies();
+                        setAdminBanner(`Saved shop hours: ${state.hoursLabel}`, 'success');
+                    });
                 }
 
                 function syncBayDisplay() {
-                    const mode = state.bayMode;
-                    if (mode === 'open') {
+                    if (state.bayMode === 'open') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `Open Bay Tonight (${state.hoursLabel})`;
+                            adminBayStatusText.textContent = 'Bay Open for Appointments';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-emerald-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-emerald-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-emerald-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Open Tonight • By Appointment';
+                            publicBayTitle.textContent = 'Bay Open for Appointments • 1-Bay Hobby Shop';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-emerald-300';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Single-bay hobby shop has an open slot during <strong class="text-white">${escapeAttr(state.hoursLabel)}</strong>. Submit your request on this page and use your RO # below to check your estimate and reply.`;
+                            publicBayDesc.innerHTML = `1-bay hobby shop accepting scheduled appointments (<strong class="text-white">${escapeAttr(state.hoursLabel)}</strong>). Submit your request on this page and check back with your RO # to read estimates and reply.`;
                         }
-                    } else if (mode === 'booked') {
+                    } else if (state.bayMode === 'booked') {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `Bay Full / Booked (${state.hoursLabel})`;
+                            adminBayStatusText.textContent = '1-Bay Schedule Full / Booked';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-red-700';
                         }
-                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/80 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+                        if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-red-500/70 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
                         if (publicBayIndicator) publicBayIndicator.className = 'mt-1.5 w-3 h-3 rounded-full bg-red-400 shrink-0';
                         if (publicBayTitle) {
-                            publicBayTitle.textContent = '1-Bay Currently Booked • Join Queue';
+                            publicBayTitle.textContent = '1-Bay Schedule Full • Join Queue by Appointment';
                             publicBayTitle.className = 'font-heading text-sm sm:text-base uppercase tracking-wider text-red-300';
                         }
                         if (publicBayDesc) {
-                            publicBayDesc.innerHTML = `Current 1-bay slots (<strong class="text-white">${escapeAttr(state.hoursLabel)}</strong>) are full. Submit your request on this page to get an RO # and check back for the next opening.`;
+                            publicBayDesc.innerHTML = `The single bay is currently booked out during <strong class="text-white">${escapeAttr(state.hoursLabel)}</strong>. You can still submit a request on this page for the next open slot and track your RO thread.`;
                         }
                     } else {
                         if (adminBayStatusText) {
-                            adminBayStatusText.textContent = `By Appointment Only (${state.hoursLabel})`;
+                            adminBayStatusText.textContent = 'By Appointment Only (1 Bay)';
                             adminBayStatusText.className = 'text-sm sm:text-base font-bold text-amber-700';
                         }
                         if (publicBayCard) publicBayCard.className = 'bg-steelPanel border border-flyerGold/60 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
@@ -4587,49 +4580,256 @@
                     }
                 }
 
-                if (setBayApptBtn) {
-                    setBayApptBtn.addEventListener('click', () => {
-                        state.bayMode = 'appointment';
-                        persistState(state);
-                        syncBayDisplay();
-                        setAdminBanner('Bay status set to By Appointment Only.', 'success');
-                    });
+                function setBayMode(mode) {
+                    state.bayMode = mode;
+                    persistState(state);
+                    syncBayDisplay();
+                    recalculateQuoteAndReplies();
+                    setAdminBanner(`Updated bay status to ${mode}.`, 'success');
                 }
-                if (setBayOpenBtn) {
-                    setBayOpenBtn.addEventListener('click', () => {
-                        state.bayMode = 'open';
-                        persistState(state);
-                        syncBayDisplay();
-                        setAdminBanner('Bay status set to Open Tonight.', 'success');
-                    });
+
+                if (setBayApptBtn) setBayApptBtn.addEventListener('click', () => setBayMode('appointment'));
+                if (setBayOpenBtn) setBayOpenBtn.addEventListener('click', () => setBayMode('open'));
+                if (setBayBookedBtn) setBayBookedBtn.addEventListener('click', () => setBayMode('booked'));
+
+                function setAdminBanner(msg, tone) {
+                    if (!adminStatusBanner) return;
+                    adminStatusBanner.textContent = msg;
+                    if (tone === 'error') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-red-200 bg-red-950/90 border border-red-700 rounded-xl px-4 py-2.5';
+                    } else if (tone === 'success') {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-emerald-200 bg-emerald-950/90 border border-emerald-700 rounded-xl px-4 py-2.5';
+                    } else {
+                        adminStatusBanner.className = 'text-xs sm:text-sm font-semibold text-slate-100 bg-steelPanel border border-slate-600 rounded-xl px-4 py-2.5';
+                    }
                 }
-                if (setBayBookedBtn) {
-                    setBayBookedBtn.addEventListener('click', () => {
-                        state.bayMode = 'booked';
-                        persistState(state);
-                        syncBayDisplay();
-                        setAdminBanner('Bay status set to Full / Booked.', 'success');
+
+                function updateCounts() {
+                    const qCount = state.queueItems.length;
+                    const cCount = state.completedJobs.length;
+                    if (headerQueueBadge) headerQueueBadge.textContent = String(qCount);
+                    if (tabQueueCount) tabQueueCount.textContent = String(qCount);
+                    if (tabFinancialsCount) tabFinancialsCount.textContent = String(cCount);
+                    if (tabHistoryCount) tabHistoryCount.textContent = String(cCount);
+                    if (queueCountLabel) queueCountLabel.textContent = String(qCount);
+                }
+
+                function applyAdminUnlockUI(unlocked) {
+                    isAdminUnlocked = unlocked;
+                    if (unlocked) {
+                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
+                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.remove('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
+                        renderWorkflowStageFilterBar();
+                        renderQuoteQueue();
+                        loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
+                        renderFinancials();
+                        renderJobHistory();
+                    } else {
+                        if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
+                        if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
+                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.add('hidden');
+                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
+                    }
+                }
+
+                function lockAdminConsole() {
+                    isAdminUnlocked = false;
+                    try {
+                        sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+                    } catch (err) {
+                        // Ignore storage errors
+                    }
+                    if (adminPasscodeInput) adminPasscodeInput.value = '';
+                    applyAdminUnlockUI(false);
+                    setAdminBanner('Shop RO Board locked.', 'neutral');
+                }
+
+                function openAdminSection() {
+                    if (!adminSection) return;
+                    adminSection.classList.remove('hidden');
+                    if (customerView) customerView.classList.add('hidden');
+                    updateCounts();
+
+                    let wasUnlocked = isAdminUnlocked;
+                    if (!wasUnlocked) {
+                        try {
+                            if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') {
+                                wasUnlocked = true;
+                            }
+                        } catch (err) {
+                            // Ignore storage errors
+                        }
+                    }
+
+                    if (wasUnlocked) {
+                        applyAdminUnlockUI(true);
+                        setAdminBanner('Shop RO Board unlocked.', 'success');
+                    } else {
+                        applyAdminUnlockUI(false);
+                        setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
+                        setTimeout(() => {
+                            if (adminPasscodeInput) adminPasscodeInput.focus();
+                        }, 50);
+                    }
+                    adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+
+                function closeAdminSectionToCustomerView() {
+                    if (customerView) customerView.classList.remove('hidden');
+                    if (adminSection) adminSection.classList.add('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminSection);
+                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminSection);
+                if (closeAdminSectionBtn) closeAdminSectionBtn.addEventListener('click', closeAdminSectionToCustomerView);
+                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAdminConsole);
+                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdminConsole);
+
+                function attemptUnlock() {
+                    const entered = adminPasscodeInput ? adminPasscodeInput.value.trim() : '';
+                    if (entered === ADMIN_PASSCODE) {
+                        try {
+                            sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+                        } catch (err) {
+                            // Ignore storage errors
+                        }
+                        if (adminPasscodeInput) adminPasscodeInput.value = '';
+                        applyAdminUnlockUI(true);
+                        setAdminBanner('Shop RO Board unlocked.', 'success');
+                    } else {
+                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
+                        setAdminBanner('Incorrect passcode.', 'error');
+                        if (adminPasscodeInput) {
+                            adminPasscodeInput.value = '';
+                            adminPasscodeInput.focus();
+                        }
+                    }
+                }
+
+                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', attemptUnlock);
+                if (adminPasscodeInput) {
+                    adminPasscodeInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            attemptUnlock();
+                        }
                     });
                 }
 
-                if (saveHoursBtn) {
-                    saveHoursBtn.addEventListener('click', () => {
-                        const checkedDays = [];
-                        dayCheckboxes.forEach((cb) => {
-                            if (cb.checked) checkedDays.push(parseInt(cb.value, 10));
+                function renderQuoteQueue() {
+                    updateCounts();
+                    if (!quoteQueueList) return;
+                    quoteQueueList.innerHTML = '';
+
+                    const filtered = stageFilter === 'all'
+                        ? state.queueItems
+                        : state.queueItems.filter((q) => (q.stage || 'new') === stageFilter);
+
+                    if (!state.queueItems.length) {
+                        quoteQueueList.innerHTML = '<div class="bg-gunmetal/70 border border-slate-700 rounded-xl p-4 text-xs text-slate-400">No open Repair Orders yet. Customer requests appear here automatically, or click "+ New Walk-In RO".</div>';
+                        return;
+                    }
+
+                    if (!filtered.length) {
+                        quoteQueueList.innerHTML = '<div class="bg-gunmetal/70 border border-slate-700 rounded-xl p-4 text-xs text-slate-400">No Repair Orders in this stage right now.</div>';
+                        return;
+                    }
+
+                    filtered.forEach((item) => {
+                        const isSelected = item.id === activeQueueId;
+                        const stMeta = getStageMeta(item.stage || 'new');
+                        const calc = computeItemTotals(item);
+                        const card = document.createElement('div');
+                        card.className = isSelected
+                            ? 'bg-gunmetal border-2 border-flyerGold rounded-xl p-3.5 space-y-1.5 cursor-pointer transition-colors'
+                            : 'bg-gunmetal/70 border border-slate-700 hover:border-slate-500 rounded-xl p-3.5 space-y-1.5 cursor-pointer transition-colors';
+
+                        const msgCount = Array.isArray(item.messages) ? item.messages.length : 0;
+
+                        card.innerHTML =
+                            `<div class="flex items-center justify-between gap-2">` +
+                            `<div class="flex items-center gap-1.5">` +
+                            `<span class="text-[10px] font-bold font-mono bg-slate-800 text-flyerGold px-1.5 py-0.5 rounded">RO #${escapeAttr(item.roNumber)}</span>` +
+                            `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stMeta.badgeClass}">${escapeAttr(stMeta.shortLabel)}</span>` +
+                            `</div>` +
+                            `<span class="text-xs font-bold text-flyerGold">$${calc.total.toFixed(0)}</span>` +
+                            `</div>` +
+                            `<div class="text-sm font-bold text-white truncate">${escapeAttr(item.customerName)} — ${escapeAttr(formatVehicleTitle(item.vehicle))}</div>` +
+                            `<div class="text-xs text-slate-300 truncate">${escapeAttr(item.job)}</div>` +
+                            `<div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">` +
+                            `<span>${escapeAttr(item.slot || 'Slot TBD')}</span>` +
+                            `<span>${msgCount} msg${msgCount === 1 ? '' : 's'}</span>` +
+                            `</div>`;
+
+                        card.addEventListener('click', () => {
+                            emailBodyManuallyEdited = false;
+                            loadItemIntoEditor(item.id);
+                            renderQuoteQueue();
+                            if (activeAdminTab === 'estimate') renderEstimateTab();
                         });
-                        state.activeDays = checkedDays.length ? checkedDays : [1, 2, 3, 4, 5];
-                        state.openTime = (shopOpenTimeInput && shopOpenTimeInput.value) || '16:00';
-                        state.closeTime = (shopCloseTimeInput && shopCloseTimeInput.value) || '22:00';
-                        const customLabel = shopHoursLabelInput ? shopHoursLabelInput.value.trim() : '';
-                        state.hoursLabel = customLabel || `${formatTime12(state.openTime)} – ${formatTime12(state.closeTime)}`;
-
-                        persistState(state);
-                        syncHoursUI();
-                        syncBayDisplay();
-                        recalculateQuoteAndReplies();
-                        setAdminBanner(`Saved shop hours: ${state.hoursLabel}`, 'success');
+                        quoteQueueList.appendChild(card);
                     });
+                }
+
+                function loadItemIntoEditor(itemId) {
+                    activeQueueId = itemId || (state.queueItems.length ? state.queueItems[0].id : null);
+                    const item = getActiveItem();
+
+                    if (!item) {
+                        if (activeRoBadge) activeRoBadge.textContent = 'RO #—';
+                        if (activeJobTitle) activeJobTitle.textContent = 'No Active Repair Orders';
+                        if (activeJobSub) activeJobSub.textContent = 'Customer requests submitted on the main page appear here automatically.';
+                        if (roEditNameInput) roEditNameInput.value = '';
+                        if (roEditEmailInput) roEditEmailInput.value = '';
+                        if (roEditPhoneInput) roEditPhoneInput.value = '';
+                        if (roEditVehicleInput) roEditVehicleInput.value = '';
+                        if (roEditEngineInput) roEditEngineInput.value = '';
+                        if (roEditAvailInput) roEditAvailInput.value = '';
+                        if (roConsumablesNoteInput) roConsumablesNoteInput.value = '';
+                        if (markJobCompleteBtn) markJobCompleteBtn.classList.add('hidden');
+                        checkRepeatCustomerHistory(null);
+                        renderServiceLines(null);
+                        renderDviChecklist(null);
+                        syncReplyButtonsForActiveJob(null);
+                        recalculateQuoteAndReplies();
+                        return;
+                    }
+
+                    if (activeRoBadge) activeRoBadge.textContent = `RO #${item.roNumber}`;
+                    if (roStageSelect) roStageSelect.value = item.stage || 'new';
+                    if (activeJobTitle) {
+                        activeJobTitle.textContent = `${item.customerName || 'Customer'} — ${formatVehicleTitle(item.vehicle)}`;
+                    }
+                    const contactDisplay = extractCustomerEmail(item) || item.phone || 'No contact';
+                    if (activeJobSub) {
+                        activeJobSub.textContent = `Contact: ${contactDisplay} • Engine: ${item.engineDesc || 'Not listed'} • Request: ${item.job || 'Service'}`;
+                    }
+
+                    if (roEditNameInput) roEditNameInput.value = item.customerName || '';
+                    if (roEditEmailInput) roEditEmailInput.value = extractCustomerEmail(item) || '';
+                    if (roEditPhoneInput) roEditPhoneInput.value = item.phone || '';
+                    if (roEditVehicleInput) roEditVehicleInput.value = item.vehicle || '';
+                    if (roEditEngineInput) roEditEngineInput.value = item.engineDesc || '';
+                    if (roEditAvailInput) roEditAvailInput.value = item.availabilityNote || '';
+                    if (roConsumablesNoteInput) roConsumablesNoteInput.value = item.consumablesNote || DEFAULT_PARTS_TERMS_NOTE;
+
+                    if (flatAdjustmentInput) flatAdjustmentInput.value = item.flatAdjustment || 0;
+                    if (slotCalendarDateInput && item.slotDate) slotCalendarDateInput.value = item.slotDate;
+                    if (slotCalendarTimeInput && item.slotTime) slotCalendarTimeInput.value = item.slotTime;
+                    if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
+                    if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
+                    if (markJobCompleteBtn) markJobCompleteBtn.classList.remove('hidden');
+
+                    checkRepeatCustomerHistory(item);
+                    renderServiceLines(item);
+                    renderDviChecklist(item);
+                    syncReplyButtonsForActiveJob(item);
+                    recalculateQuoteAndReplies();
                 }
 
                 function recalculateQuoteAndReplies() {
@@ -4637,285 +4837,148 @@
                     const calc = computeItemTotals(active);
 
                     if (laborBreakdownFormula) {
-                        const partsSummary = [];
-                        if (calc.hourlyApprovedSubtotal > 0) {
-                            partsSummary.push(`${calc.approvedHours.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr ($${calc.hourlyApprovedSubtotal.toFixed(2)})`);
+                        const parts = [];
+                        if (calc.approvedHours > 0) {
+                            parts.push(`${calc.approvedHours.toFixed(2)}h labor = $${calc.hourlyApprovedSubtotal.toFixed(2)}`);
                         }
                         if (calc.flatApprovedSubtotal > 0) {
-                            partsSummary.push(`Flat labor $${calc.flatApprovedSubtotal.toFixed(2)}`);
+                            parts.push(`flat quotes = $${calc.flatApprovedSubtotal.toFixed(2)}`);
                         }
                         if (calc.flatAdj !== 0) {
-                            partsSummary.push(`Adj ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}`);
+                            parts.push(`adj ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}`);
                         }
-                        laborBreakdownFormula.textContent = partsSummary.length
-                            ? partsSummary.join(' + ') + ` = $${calc.total.toFixed(2)}`
-                            : `Rate $${calc.baseRate.toFixed(2)}/hr • Enter hours or pick a flat-rate job`;
+                        laborBreakdownFormula.textContent = parts.length
+                            ? `Rate $${calc.baseRate.toFixed(2)}/hr • ${parts.join(' • ')}`
+                            : `Rate $${calc.baseRate.toFixed(2)}/hr • Add a service line or preset above`;
                     }
-                    if (laborSlotSummary) {
-                        const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || (active && active.slot) || 'TBD';
-                        laborSlotSummary.textContent = `Bay Hours: ${state.hoursLabel} • Offered Slot: ${slotVal}`;
-                    }
+
                     if (calculatedLaborTotal) {
                         calculatedLaborTotal.textContent = `$${calc.total.toFixed(2)}`;
                     }
 
                     if (declinedLaborNote) {
-                        const extraInfo = [];
-                        if (calc.pendingSubtotal > 0) extraInfo.push(`$${calc.pendingSubtotal.toFixed(2)} pending approval`);
-                        if (calc.declinedSubtotal > 0) extraInfo.push(`$${calc.declinedSubtotal.toFixed(2)} declined`);
-                        if (extraInfo.length) {
-                            declinedLaborNote.textContent = `(${extraInfo.join(' • ')})`;
+                        const extras = [];
+                        if (calc.pendingSubtotal > 0) extras.push(`Pending: $${calc.pendingSubtotal.toFixed(2)}`);
+                        if (calc.declinedSubtotal > 0) extras.push(`Declined: $${calc.declinedSubtotal.toFixed(2)}`);
+                        if (extras.length) {
+                            declinedLaborNote.textContent = extras.join(' • ');
                             declinedLaborNote.classList.remove('hidden');
                         } else {
                             declinedLaborNote.classList.add('hidden');
                         }
                     }
 
-                    if (!active) {
-                        if (estimateReplyText) estimateReplyText.value = '';
-                        if (completeReplyText) completeReplyText.value = '';
-                        return;
+                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || (active && active.slot) || 'TBD';
+                    const payPolicy = (paymentMethodSelect && paymentMethodSelect.value) || 'Cash upon pickup only';
+                    const payNote = (paymentHandleInput && paymentHandleInput.value.trim()) || '';
+
+                    if (laborSlotSummary) {
+                        laborSlotSummary.textContent = `Slot: ${slotVal} • Hours: ${state.hoursLabel} • Payment: ${payPolicy}`;
                     }
 
-                    const custName = active.customerName || 'there';
-                    const roNum = active.roNumber || '101';
-                    const vehicleClean = formatVehicleTitle(active.vehicle);
-                    const jobTitle = active.job || 'your service request';
-                    const slotVal = (appointmentSlotInput && appointmentSlotInput.value.trim()) || active.slot || 'our next open evening slot';
-                    const consumablesNote = (roConsumablesNoteInput && roConsumablesNoteInput.value.trim()) || active.consumablesNote || DEFAULT_PARTS_TERMS_NOTE;
+                    const custName = (active && active.customerName) || 'there';
+                    const roNum = (active && active.roNumber) || '101';
+                    const vehicleClean = formatVehicleTitle(active && active.vehicle);
+                    const consumablesNote = (active && active.consumablesNote && active.consumablesNote.trim()) || DEFAULT_PARTS_TERMS_NOTE;
 
-                    const approvedLines = calc.computedLines.filter((l) => l.status !== 'declined');
-                    const lineBullets = approvedLines.map((l) => {
-                        if (l.isFlat) {
-                            return `  - ${l.title} [Flat Quote]: $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' (Pending)' : ''}`;
-                        }
-                        return `  - ${l.title}: ${l.hrs.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr (${l.diff.label} ${l.diff.mult}x) = $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' (Pending)' : ''}`;
-                    });
-                    if (calc.flatAdj !== 0) {
-                        lineBullets.push(`  - Flat / Supplies / Adjustment: ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}`);
-                    }
+                    const activeLines = calc.computedLines.filter((l) => l.status !== 'declined');
+                    const linesText = activeLines.length
+                        ? activeLines.map((l) => {
+                            if (l.isFlat) {
+                                return `  - ${l.title} [Flat Quote]: $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Pending]' : ''}`;
+                            }
+                            return `  - ${l.title}: ${l.hrs.toFixed(2)} hrs @ $${calc.baseRate.toFixed(2)}/hr (${l.diff.label} ${l.diff.mult}x) = $${l.lineTotal.toFixed(2)}${l.status === 'pending' ? ' [Pending]' : ''}`;
+                        }).join('\n')
+                        : `  - ${(active && active.job) || 'Service'}: $0.00`;
+
+                    const adjLine = calc.flatAdj !== 0
+                        ? `  - Flat / Supplies / Adjustment: ${calc.flatAdj >= 0 ? '+' : '-'}$${Math.abs(calc.flatAdj).toFixed(2)}\n`
+                        : '';
 
                     if (estimateReplyText) {
                         estimateReplyText.value =
-                            `Hi ${custName}, thanks for reaching out to Thompson's Repair Clinic (RO #${roNum}) regarding your ${vehicleClean} (${jobTitle}).\n\n` +
-                            `Estimate Breakdown:\n` +
-                            `${lineBullets.join('\n')}\n` +
+                            `Hi ${custName} — here is your estimate for RO #${roNum} on your ${vehicleClean}:\n\n` +
+                            `${linesText}\n` +
+                            `${adjLine}` +
                             `Estimated Total: $${calc.total.toFixed(2)}\n` +
-                            `Terms: ${consumablesNote}\n\n` +
-                            `Shop hours: ${state.hoursLabel} (1-bay hobby shop, by appointment).\n` +
-                            `Open slot available: ${slotVal}.\n` +
-                            `Reply in your RO #${roNum} thread on the page to confirm this time or let me know what works best. Cash upon pickup only; pick up within 24 hours of completion notice ($50/day storage after 24 hrs).`;
+                            `Terms: ${consumablesNote}\n` +
+                            `Open Bay Slot: ${slotVal} (Hours: ${state.hoursLabel})\n` +
+                            `Payment: ${payPolicy}${payNote ? ` (${payNote})` : ''}\n` +
+                            `Pickup: Within 24 hrs of completion notice ($50/day storage fee after 24 hrs).\n\n` +
+                            `Reply right here on the page with RO #${roNum} to lock in that slot or pick another time!`;
                     }
 
-                    const flaggedDvi = (active.dvi || []).filter((d) => d.status === 'yellow' || d.status === 'red');
+                    const flaggedDvi = (active && Array.isArray(active.dvi))
+                        ? active.dvi.filter((d) => d.status === 'red' || d.status === 'yellow')
+                        : [];
                     const dviSection = flaggedDvi.length
-                        ? `\nRecommended Next Time (Inspection Notes):\n` +
-                          flaggedDvi.map((d) => `  - [${d.status === 'red' ? 'Needs Attention' : 'Monitor'}] ${d.label}${d.note ? `: ${d.note}` : ''}`).join('\n') + '\n'
+                        ? `\nRecommended Next Time (Quick Check):\n` +
+                          flaggedDvi.map((d) => `  - [${d.status === 'red' ? 'Needs Attention' : 'Monitor'}] ${d.label}${d.note ? ` — ${d.note}` : ''}`).join('\n') + `\n`
                         : '';
 
                     if (completeReplyText) {
                         completeReplyText.value =
-                            `Hi ${custName}, your ${vehicleClean} (RO #${roNum} — ${jobTitle}) is all wrapped up and ready for pickup!\n\n` +
-                            `Final Total: $${calc.total.toFixed(2)} (Cash upon pickup only).\n` +
+                            `Hi ${custName} — your ${vehicleClean} (RO #${roNum}) is all wrapped up and ready for pickup!\n\n` +
+                            `Completed Work:\n` +
+                            `${linesText}\n` +
+                            `${adjLine}` +
+                            `Total Due: $${calc.total.toFixed(2)} (${payPolicy}${payNote ? ` • ${payNote}` : ''})\n` +
                             `${dviSection}` +
-                            `Please pick up within 24 hours of completion notice ($50/day storage fee after 24 hours unless arranged ahead). Customer-supplied parts carry no shop defect/warranty liability.\n\n` +
-                            `Reply in your RO #${roNum} thread on the page when you're heading over — Thompson's Repair Clinic (Charles City, IA).`;
-                    }
-                }
-
-                function loadItemIntoEditor(itemId) {
-                    activeQueueId = itemId;
-                    const item = getActiveItem();
-
-                    if (!item) {
-                        if (activeRoBadge) activeRoBadge.textContent = 'RO #—';
-                        if (roStageSelect) roStageSelect.value = 'new';
-                        if (activeJobTitle) activeJobTitle.textContent = 'No Active Repair Orders';
-                        if (activeJobSub) activeJobSub.textContent = 'Customer requests submitted on the main page appear here automatically.';
-                        if (markJobCompleteBtn) markJobCompleteBtn.classList.add('hidden');
-                        if (roEditNameInput) roEditNameInput.value = '';
-                        if (roEditEmailInput) roEditEmailInput.value = '';
-                        if (roEditPhoneInput) roEditPhoneInput.value = '';
-                        if (roEditVehicleInput) roEditVehicleInput.value = '';
-                        if (roEditEngineInput) roEditEngineInput.value = '';
-                        if (roEditAvailInput) roEditAvailInput.value = '';
-                        if (roConsumablesNoteInput) roConsumablesNoteInput.value = DEFAULT_PARTS_TERMS_NOTE;
-                        if (flatAdjustmentInput) flatAdjustmentInput.value = '0';
-                        if (appointmentSlotInput) appointmentSlotInput.value = '';
-                        if (bookingLinkInput) bookingLinkInput.value = '';
-                        syncReplyButtonsForActiveJob(null);
-                        checkRepeatCustomerHistory(null);
-                        renderServiceLines(null);
-                        renderDviChecklist(null);
-                        recalculateQuoteAndReplies();
-                        renderEstimateTab();
-                        return;
+                            `Please pick up within 24 hours of this notice ($50/day storage fee applies after 24 hours unless arranged ahead).\n` +
+                            `Reply here on the page when you're heading over — thank you!`;
                     }
 
-                    if (activeRoBadge) activeRoBadge.textContent = `RO #${item.roNumber}`;
-                    if (roStageSelect) roStageSelect.value = item.stage || 'new';
-                    if (activeJobTitle) activeJobTitle.textContent = `${item.customerName || 'Customer'} — ${formatVehicleTitle(item.vehicle)}`;
-                    if (activeJobSub) activeJobSub.textContent = `${item.engineDesc || 'Engine not listed'} • ${item.job || 'Service'}`;
-                    if (markJobCompleteBtn) markJobCompleteBtn.classList.remove('hidden');
-
-                    if (roEditNameInput) roEditNameInput.value = item.customerName || '';
-                    if (roEditEmailInput) roEditEmailInput.value = extractCustomerEmail(item) || item.replyContact || '';
-                    if (roEditPhoneInput) roEditPhoneInput.value = item.phone || '';
-                    if (roEditVehicleInput) roEditVehicleInput.value = item.vehicle || '';
-                    if (roEditEngineInput) roEditEngineInput.value = item.engineDesc || '';
-                    if (roEditAvailInput) roEditAvailInput.value = item.availabilityNote || '';
-
-                    if (roConsumablesNoteInput) {
-                        roConsumablesNoteInput.value = item.consumablesNote || DEFAULT_PARTS_TERMS_NOTE;
-                    }
-
-                    if (flatAdjustmentInput) flatAdjustmentInput.value = String(Number(item.flatAdjustment) || 0);
-                    if (slotCalendarDateInput && item.slotDate) slotCalendarDateInput.value = item.slotDate;
-                    if (slotCalendarTimeInput && item.slotTime) slotCalendarTimeInput.value = item.slotTime;
-                    if (appointmentSlotInput) appointmentSlotInput.value = item.slot || '';
-                    if (bookingLinkInput) bookingLinkInput.value = item.bookingLink || '';
-
-                    syncReplyButtonsForActiveJob(item);
-                    checkRepeatCustomerHistory(item);
-                    renderServiceLines(item);
-                    renderDviChecklist(item);
-                    recalculateQuoteAndReplies();
-                    renderEstimateTab();
-                }
-
-                function renderQuoteQueue() {
-                    updateQueueBadges();
-                    if (!quoteQueueList) return;
-                    quoteQueueList.innerHTML = '';
-
-                    const filteredItems = stageFilter === 'all'
-                        ? state.queueItems
-                        : state.queueItems.filter((q) => (q.stage || 'new') === stageFilter);
-
-                    if (filteredItems.length === 0) {
-                        quoteQueueList.innerHTML = stageFilter === 'all'
-                            ? '<p class="text-xs text-slate-400">No open Repair Orders yet. Requests submitted on the main page appear here.</p>'
-                            : '<p class="text-xs text-slate-400">No Repair Orders in this workflow stage.</p>';
-                        return;
-                    }
-
-                    filteredItems.forEach((item) => {
-                        const isSelected = item.id === activeQueueId;
-                        const st = getStageMeta(item.stage || 'new');
-                        const calc = computeItemTotals(item);
-                        const msgCount = Array.isArray(item.messages) ? item.messages.length : 0;
-                        const card = document.createElement('div');
-                        card.className = isSelected
-                            ? 'bg-brushedSteel border-2 border-flyerGold rounded-xl p-3 space-y-2 transition-colors'
-                            : 'bg-gunmetal/80 hover:bg-gunmetal border border-slate-700 rounded-xl p-3 space-y-2 transition-colors';
-
-                        card.innerHTML =
-                            `<div class="flex items-start justify-between gap-2 cursor-pointer" data-select-ro="${escapeAttr(item.id)}">` +
-                            `<div class="space-y-0.5">` +
-                            `<div class="flex flex-wrap items-center gap-1.5">` +
-                            `<span class="bg-flyerGold text-gunmetal font-heading text-[11px] font-bold px-2 py-0.5 rounded">RO #${escapeAttr(item.roNumber)}</span>` +
-                            `<span class="text-[10px] font-bold px-2 py-0.5 rounded border ${st.badgeClass}">${escapeAttr(st.shortLabel)}</span>` +
-                            `<span class="text-[10px] font-mono text-slate-300">${msgCount} msg</span>` +
-                            `</div>` +
-                            `<div class="font-bold text-sm text-white pt-0.5">${escapeAttr(item.customerName)}</div>` +
-                            `<div class="text-xs text-flyerGold font-semibold">${escapeAttr(formatVehicleTitle(item.vehicle))}</div>` +
-                            `<div class="text-[11px] text-slate-300">${escapeAttr(item.job)} • <strong class="text-white">$${calc.total.toFixed(2)}</strong></div>` +
-                            `</div>` +
-                            `<button type="button" data-dismiss-id="${escapeAttr(item.id)}" class="text-xs text-slate-400 hover:text-red-400 px-1.5 py-0.5 rounded cursor-pointer" title="Remove RO">✕</button>` +
-                            `</div>`;
-
-                        quoteQueueList.appendChild(card);
-                    });
-
-                    quoteQueueList.querySelectorAll('[data-select-ro]').forEach((el) => {
-                        el.addEventListener('click', (e) => {
-                            if (e.target.closest('[data-dismiss-id]')) return;
-                            const id = el.getAttribute('data-select-ro');
-                            emailBodyManuallyEdited = false;
-                            loadItemIntoEditor(id);
-                            renderQuoteQueue();
-                        });
-                    });
-
-                    quoteQueueList.querySelectorAll('[data-dismiss-id]').forEach((btn) => {
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            const id = btn.getAttribute('data-dismiss-id');
-                            state.queueItems = state.queueItems.filter((q) => q.id !== id);
-                            if (activeQueueId === id) {
-                                activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
-                            }
-                            persistState(state);
-                            renderWorkflowStageFilterBar();
-                            renderQuoteQueue();
-                            loadItemIntoEditor(activeQueueId);
-                        });
-                    });
-                }
-
-                [baseLaborRateInput, flatAdjustmentInput, easyMultInput, moderateMultInput, hardMultInput, appointmentSlotInput, bookingLinkInput, paymentMethodSelect, paymentHandleInput]
-                    .forEach((el) => {
-                        if (el) {
-                            el.addEventListener('input', () => {
-                                const active = getActiveItem();
-                                if (active) {
-                                    if (el === flatAdjustmentInput) active.flatAdjustment = parseFloat(flatAdjustmentInput.value) || 0;
-                                    if (el === appointmentSlotInput) active.slot = appointmentSlotInput.value;
-                                    if (el === bookingLinkInput) active.bookingLink = bookingLinkInput.value;
-                                }
-                                emailBodyManuallyEdited = false;
-                                recalculateQuoteAndReplies();
-                                renderServiceLines(active);
-                                renderQuoteQueue();
-                                renderEstimateTab();
-                            });
+                    if (active && !emailBodyManuallyEdited && activeAdminTab === 'estimate') {
+                        const payload = buildEstimateEmailPayload(active);
+                        if (estEmailBodyTextarea && document.activeElement !== estEmailBodyTextarea) {
+                            estEmailBodyTextarea.value = payload.body;
                         }
-                    });
+                    }
+
+                    renderQuoteQueue();
+                }
 
                 if (markJobCompleteBtn) {
                     markJobCompleteBtn.addEventListener('click', () => {
                         const active = getActiveItem();
                         if (!active) return;
-
                         const calc = computeItemTotals(active);
-                        const todayStr = new Date().toISOString().slice(0, 10);
-                        const linesSummary = (active.serviceLines || [])
-                            .filter((l) => l.status !== 'declined')
-                            .map((l) => l.title)
-                            .join(', ') || active.job;
-
-                        const completedRecord = {
+                        const todayIso = new Date().toISOString().slice(0, 10);
+                        const completedEntry = {
                             id: 'job-' + Date.now(),
                             roNumber: active.roNumber,
-                            date: todayStr,
+                            date: todayIso,
                             customerName: active.customerName,
                             customerEmail: extractCustomerEmail(active),
-                            customerPhone: active.phone || '',
-                            vehicle: formatVehicleTitle(active.vehicle),
-                            engineDesc: active.engineDesc || '',
-                            job: linesSummary,
-                            grossPaid: calc.total,
+                            customerPhone: active.phone,
+                            vehicle: active.vehicle,
+                            engineDesc: active.engineDesc || 'Engine not listed',
+                            job: active.serviceLines.map((l) => l.title).join(', ') || active.job,
+                            grossPaid: Number(calc.total.toFixed(2)),
                             partsCost: 0,
                             transferred: false
                         };
 
-                        state.completedJobs.unshift(completedRecord);
+                        state.completedJobs.unshift(completedEntry);
                         state.queueItems = state.queueItems.filter((q) => q.id !== active.id);
                         activeQueueId = state.queueItems.length ? state.queueItems[0].id : null;
+                        emailBodyManuallyEdited = false;
 
-                        const recordYear = extractJobYear(todayStr);
-                        if (recordYear && state.selectedYear !== 'all') {
-                            state.selectedYear = recordYear;
+                        const jobYr = extractJobYear(todayIso);
+                        if (jobYr && state.selectedYear !== 'all') {
+                            state.selectedYear = jobYr;
                         }
 
                         persistState(state);
                         syncYearDropdowns();
+                        updateCounts();
                         renderWorkflowStageFilterBar();
                         renderQuoteQueue();
                         loadItemIntoEditor(activeQueueId);
+                        renderEstimateTab();
                         renderFinancials();
                         renderJobHistory();
-                        setAdminBanner(`RO #${completedRecord.roNumber} completed ($${calc.total.toFixed(2)}) and logged to Financials & Job History.`, 'success');
+                        setAdminBanner(`Completed RO #${completedEntry.roNumber} ($${completedEntry.grossPaid.toFixed(2)}) and moved to Financials & Job History.`, 'success');
                     });
                 }
 
@@ -4935,7 +4998,7 @@
                         splitTotalIndicator.textContent = `Total: ${sum}%`;
                         splitTotalIndicator.className = sum === 100
                             ? 'text-xs font-bold text-emerald-700'
-                            : 'text-xs font-bold text-red-600';
+                            : 'text-xs font-bold text-red-700';
                     }
                 }
 
@@ -4958,21 +5021,78 @@
 
                 if (saveFinanceSplitBtn) {
                     saveFinanceSplitBtn.addEventListener('click', () => {
-                        state.taxPercent = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
-                        state.shopFeePercent = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
-                        state.takeHomePercent = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
+                        const t = Math.max(0, parseFloat(taxPercentInput && taxPercentInput.value) || 0);
+                        const s = Math.max(0, parseFloat(shopFeePercentInput && shopFeePercentInput.value) || 0);
+                        const h = Math.max(0, parseFloat(takeHomePercentInput && takeHomePercentInput.value) || 0);
+                        state.taxPercent = t;
+                        state.shopFeePercent = s;
+                        state.takeHomePercent = h;
                         state.fedBracket = parseFloat(fedBracketSelect && fedBracketSelect.value) || 0.12;
                         persistState(state);
-                        updateSplitIndicator();
                         renderFinancials();
-                        setAdminBanner(`Saved allocation split (${state.taxPercent}% Tax / ${state.shopFeePercent}% Shop / ${state.takeHomePercent}% Take-Home).`, 'success');
+                        setAdminBanner(`Saved revenue split: ${t}% Taxes • ${s}% Shop Fees • ${h}% Take-Home.`, 'success');
+                    });
+                }
+
+                if (addCompletedJobBtn) {
+                    addCompletedJobBtn.addEventListener('click', () => {
+                        const cust = compCustomerInput ? compCustomerInput.value.trim() : '';
+                        const veh = compVehicleInput ? compVehicleInput.value.trim() : '';
+                        const eng = compEngineInput ? compEngineInput.value.trim() : '';
+                        const jobDesc = compJobInput ? compJobInput.value.trim() : '';
+                        const gross = parseFloat(compGrossInput && compGrossInput.value) || 0;
+                        const parts = Math.max(0, parseFloat(compPartsCostInput && compPartsCostInput.value) || 0);
+                        const dt = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
+
+                        if (!cust && !veh && !jobDesc) {
+                            setAdminBanner('Enter customer, vehicle/equipment, or work done to log a completed job.', 'error');
+                            return;
+                        }
+
+                        const entry = {
+                            id: 'job-' + Date.now(),
+                            roNumber: state.nextRoNumber++,
+                            date: dt,
+                            customerName: cust || 'Customer',
+                            customerEmail: '',
+                            customerPhone: '',
+                            vehicle: veh || 'Vehicle / Equipment',
+                            engineDesc: eng || 'Engine not listed',
+                            job: jobDesc || 'Completed Repair',
+                            grossPaid: gross,
+                            partsCost: parts,
+                            transferred: false
+                        };
+
+                        state.completedJobs.unshift(entry);
+                        const jobYr = extractJobYear(dt);
+                        if (jobYr && state.selectedYear !== 'all') {
+                            state.selectedYear = jobYr;
+                        }
+
+                        persistState(state);
+                        syncYearDropdowns();
+                        updateCounts();
+                        renderFinancials();
+                        renderJobHistory();
+
+                        if (compCustomerInput) compCustomerInput.value = '';
+                        if (compVehicleInput) compVehicleInput.value = '';
+                        if (compEngineInput) compEngineInput.value = '';
+                        if (compJobInput) compJobInput.value = '';
+                        if (compGrossInput) compGrossInput.value = '';
+                        if (compPartsCostInput) compPartsCostInput.value = '';
+
+                        setAdminBanner(`Logged completed job for ${entry.customerName} ($${gross.toFixed(2)}).`, 'success');
                     });
                 }
 
                 function renderFinancials() {
-                    updateQueueBadges();
                     updateSplitIndicator();
-                    const visibleJobs = getYearFilteredJobs();
+                    updateCounts();
+
+                    const filteredJobs = getYearFilteredJobs();
+                    const yrLabel = state.selectedYear === 'all' ? 'All Years' : `Tax Year ${state.selectedYear}`;
 
                     let totalGross = 0;
                     let totalParts = 0;
@@ -4982,12 +5102,11 @@
                     let totalHome = 0;
                     let totalEstSe = 0;
                     let totalEstFed = 0;
-
-                    let movedCount = 0;
                     let movedAmount = 0;
                     let remainingAmount = 0;
+                    let movedCount = 0;
 
-                    visibleJobs.forEach((job) => {
+                    filteredJobs.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
                         totalGross += c.gross;
                         totalParts += c.parts;
@@ -5000,9 +5119,9 @@
 
                         if (job.transferred) {
                             movedCount += 1;
-                            movedAmount += c.gross;
+                            movedAmount += c.net;
                         } else {
-                            remainingAmount += c.gross;
+                            remainingAmount += c.net;
                         }
                     });
 
@@ -5013,7 +5132,7 @@
                     if (finTaxLabel) finTaxLabel.textContent = `Tax Reserve (${state.taxPercent}%)`;
                     if (finTaxTotal) finTaxTotal.textContent = `$${totalReserveTax.toFixed(2)}`;
                     if (finEstTaxBreakdown) {
-                        finEstTaxBreakdown.textContent = `Est. SE: $${totalEstSe.toFixed(2)} • Fed (${Math.round((Number(state.fedBracket) || 0.12) * 100)}%): $${totalEstFed.toFixed(2)}`;
+                        finEstTaxBreakdown.textContent = `Est. SE: $${totalEstSe.toFixed(2)} • Fed (${Math.round((state.fedBracket || 0.12) * 100)}%): $${totalEstFed.toFixed(2)}`;
                     }
                     if (finShopLabel) finShopLabel.textContent = `Shop Fees (${state.shopFeePercent}%)`;
                     if (finShopTotal) finShopTotal.textContent = `$${totalShop.toFixed(2)}`;
@@ -5021,8 +5140,7 @@
                     if (finTakeHomeTotal) finTakeHomeTotal.textContent = `$${totalHome.toFixed(2)}`;
 
                     if (finAllocationSummary) {
-                        finAllocationSummary.textContent =
-                            `${movedCount} of ${visibleJobs.length} jobs marked Moved • Allocated: $${movedAmount.toFixed(2)} • Remaining to Move: $${remainingAmount.toFixed(2)}`;
+                        finAllocationSummary.textContent = `${yrLabel}: ${movedCount} of ${filteredJobs.length} jobs marked Moved • Allocated: $${movedAmount.toFixed(2)} • Remaining to Move: $${remainingAmount.toFixed(2)}`;
                     }
                     if (finMovedAmountBadge) finMovedAmountBadge.textContent = `Moved: $${movedAmount.toFixed(2)}`;
                     if (finRemainingAmountBadge) finRemainingAmountBadge.textContent = `Still to Move: $${remainingAmount.toFixed(2)}`;
@@ -5030,56 +5148,51 @@
                     if (!financialJobBreakdownList) return;
                     financialJobBreakdownList.innerHTML = '';
 
-                    if (visibleJobs.length === 0) {
-                        const yrText = state.selectedYear === 'all' ? '' : ` for ${state.selectedYear}`;
-                        financialJobBreakdownList.innerHTML = `<p class="text-xs text-slate-500">No completed jobs recorded${yrText} yet.</p>`;
+                    if (!filteredJobs.length) {
+                        financialJobBreakdownList.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-500">No completed jobs recorded for ${escapeAttr(yrLabel)} yet.</div>`;
                         return;
                     }
 
-                    visibleJobs.forEach((job) => {
+                    filteredJobs.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
                         const isMoved = Boolean(job.transferred);
-                        const safeId = escapeAttr(job.id);
-                        const roTag = job.roNumber ? `RO #${job.roNumber} • ` : '';
-                        const engTag = job.engineDesc ? ` (${job.engineDesc})` : '';
-
                         const row = document.createElement('div');
                         row.className = isMoved
-                            ? 'bg-emerald-50/70 border border-emerald-300 rounded-xl p-3.5 space-y-2.5'
-                            : 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5';
+                            ? 'bg-emerald-50/70 border border-emerald-300 rounded-xl p-3.5 space-y-2'
+                            : 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2';
+
+                        const roTag = job.roNumber ? ` • RO #${escapeAttr(job.roNumber)}` : '';
+                        const engTag = job.engineDesc && job.engineDesc !== 'Engine not listed' ? ` (${escapeAttr(job.engineDesc)})` : '';
 
                         row.innerHTML =
                             `<div class="flex flex-wrap items-center justify-between gap-2">` +
-                            `<div>` +
-                            `<span class="text-xs font-bold text-gunmetal">${roTag}${escapeAttr(job.date)} &mdash; ${escapeAttr(job.customerName)}</span>` +
-                            `<span class="block text-xs text-slate-600">${escapeAttr(job.vehicle)}${escapeAttr(engTag)} &bull; ${escapeAttr(job.job)}</span>` +
-                            `</div>` +
+                            `<div class="text-xs font-bold text-gunmetal">${escapeAttr(job.date)}${roTag} • ${escapeAttr(job.customerName)} — ${escapeAttr(formatVehicleTitle(job.vehicle))}${engTag}</div>` +
                             `<div class="flex items-center gap-2">` +
-                            `<label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer select-none px-2.5 py-1 rounded-lg ${isMoved ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 border border-slate-300'}">` +
-                            `<input type="checkbox" data-toggle-moved="${safeId}" class="accent-emerald-600 cursor-pointer" ${isMoved ? 'checked' : ''}>` +
-                            `<span>${isMoved ? '✓ Funds Moved' : 'Mark Moved'}</span>` +
-                            `</label>` +
-                            `<button type="button" data-delete-job="${safeId}" class="text-xs font-semibold text-red-600 hover:text-red-800 px-2 py-1 rounded cursor-pointer">Delete</button>` +
+                            `<span class="text-xs font-bold text-gunmetal">Collected: $${c.gross.toFixed(2)}</span>` +
+                            `<button type="button" data-toggle-moved="${escapeAttr(job.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${isMoved ? 'bg-emerald-700 text-white' : 'bg-amber-500 hover:bg-amber-400 text-gunmetal'}">` +
+                            `${isMoved ? '✓ Moved' : 'Mark Moved'}` +
+                            `</button>` +
+                            `<button type="button" data-delete-job="${escapeAttr(job.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-red-100 hover:bg-red-200 text-red-800 cursor-pointer" title="Delete job">✕</button>` +
                             `</div>` +
                             `</div>` +
-                            `<div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs pt-1 border-t border-slate-200/80">` +
-                            `<div><span class="text-[10px] uppercase text-slate-500 block">Collected</span><strong>$${c.gross.toFixed(2)}</strong></div>` +
-                            `<div><span class="text-[10px] uppercase text-slate-500 block">Parts / Net</span><strong>$${c.parts.toFixed(2)} / $${c.net.toFixed(2)}</strong></div>` +
-                            `<div><span class="text-[10px] uppercase text-red-700 block">Tax (${state.taxPercent}%)</span><strong class="text-red-700">$${c.reserveTaxAmt.toFixed(2)}</strong></div>` +
-                            `<div><span class="text-[10px] uppercase text-amber-700 block">Shop (${state.shopFeePercent}%)</span><strong class="text-amber-700">$${c.shopAmt.toFixed(2)}</strong></div>` +
-                            `<div><span class="text-[10px] uppercase text-emerald-700 block">Take-Home (${state.takeHomePercent}%)</span><strong class="text-emerald-700">$${c.homeAmt.toFixed(2)}</strong></div>` +
-                            `<div><span class="text-[10px] uppercase text-slate-500 block">Est. SE+Fed</span><span class="font-semibold text-slate-700">$${c.estCombinedTax.toFixed(2)}</span></div>` +
+                            `<div class="text-xs text-slate-600">${escapeAttr(job.job)}</div>` +
+                            `<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] pt-1 border-t border-slate-200/80">` +
+                            `<div><span class="text-slate-500">Parts Cost:</span> <strong>$${c.parts.toFixed(2)}</strong></div>` +
+                            `<div><span class="text-slate-500">Net:</span> <strong>$${c.net.toFixed(2)}</strong></div>` +
+                            `<div><span class="text-red-700">Tax (${state.taxPercent}%):</span> <strong>$${c.reserveTaxAmt.toFixed(2)}</strong></div>` +
+                            `<div><span class="text-amber-800">Shop (${state.shopFeePercent}%):</span> <strong>$${c.shopAmt.toFixed(2)}</strong></div>` +
+                            `<div><span class="text-emerald-800">Take-Home (${state.takeHomePercent}%):</span> <strong>$${c.homeAmt.toFixed(2)}</strong></div>` +
                             `</div>`;
 
                         financialJobBreakdownList.appendChild(row);
                     });
 
-                    financialJobBreakdownList.querySelectorAll('[data-toggle-moved]').forEach((cb) => {
-                        cb.addEventListener('change', () => {
-                            const id = cb.getAttribute('data-toggle-moved');
+                    financialJobBreakdownList.querySelectorAll('[data-toggle-moved]').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const id = btn.getAttribute('data-toggle-moved');
                             const target = state.completedJobs.find((j) => j.id === id);
                             if (target) {
-                                target.transferred = cb.checked;
+                                target.transferred = !target.transferred;
                                 persistState(state);
                                 renderFinancials();
                             }
@@ -5094,54 +5207,54 @@
                             syncYearDropdowns();
                             renderFinancials();
                             renderJobHistory();
+                            setAdminBanner('Removed job record.', 'neutral');
                         });
                     });
                 }
 
                 function renderJobHistory() {
-                    updateQueueBadges();
+                    updateCounts();
                     if (!jobHistoryList) return;
                     jobHistoryList.innerHTML = '';
 
+                    const query = (historySearchInput && historySearchInput.value ? historySearchInput.value : '').trim().toLowerCase();
                     const yearJobs = getYearFilteredJobs();
-                    const query = (historySearchInput && historySearchInput.value || '').trim().toLowerCase();
+                    const matches = query
+                        ? yearJobs.filter((job) => {
+                            const hay = [
+                                job.roNumber ? `ro #${job.roNumber}` : '',
+                                job.date,
+                                job.customerName,
+                                job.vehicle,
+                                job.engineDesc,
+                                job.job,
+                                String(job.grossPaid || '')
+                            ].join(' ').toLowerCase();
+                            return hay.includes(query);
+                        })
+                        : yearJobs;
 
-                    const filtered = yearJobs.filter((job) => {
-                        if (!query) return true;
-                        const haystack = [
-                            job.roNumber ? `ro #${job.roNumber}` : '',
-                            job.date,
-                            job.customerName,
-                            job.vehicle,
-                            job.engineDesc,
-                            job.job,
-                            String(job.grossPaid || '')
-                        ].join(' ').toLowerCase();
-                        return haystack.includes(query);
-                    });
-
-                    if (filtered.length === 0) {
-                        jobHistoryList.innerHTML = query
-                            ? '<p class="text-xs text-slate-500">No completed jobs match your search.</p>'
-                            : '<p class="text-xs text-slate-500">No completed jobs in Job History yet.</p>';
+                    if (!matches.length) {
+                        const yrLabel = state.selectedYear === 'all' ? 'any year' : `Tax Year ${state.selectedYear}`;
+                        jobHistoryList.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-500">${query ? `No matching jobs found for "${escapeAttr(query)}" in ${escapeAttr(yrLabel)}.` : `No completed jobs in ${escapeAttr(yrLabel)} yet.`}</div>`;
                         return;
                     }
 
-                    filtered.forEach((job) => {
+                    matches.forEach((job) => {
                         const c = calculateJobTaxAndSplit(job, state);
-                        const roTag = job.roNumber ? `RO #${job.roNumber} • ` : '';
-                        const engTag = job.engineDesc ? ` (${job.engineDesc})` : '';
                         const card = document.createElement('div');
-                        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3';
+                        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+                        const roPrefix = job.roNumber ? `<span class="font-mono text-[11px] bg-gunmetal text-flyerGold px-1.5 py-0.5 rounded mr-1.5">RO #${escapeAttr(job.roNumber)}</span>` : '';
+                        const engStr = job.engineDesc && job.engineDesc !== 'Engine not listed' ? ` • ${escapeAttr(job.engineDesc)}` : '';
                         card.innerHTML =
                             `<div class="space-y-0.5">` +
-                            `<div class="text-xs font-bold text-gunmetal">${roTag}${escapeAttr(job.date)} &mdash; ${escapeAttr(job.customerName)}</div>` +
-                            `<div class="text-sm font-semibold text-slate-800">${escapeAttr(job.vehicle)}${escapeAttr(engTag)}</div>` +
+                            `<div class="text-xs font-bold text-gunmetal">${roPrefix}${escapeAttr(job.date)} • ${escapeAttr(job.customerName)}</div>` +
+                            `<div class="text-xs font-semibold text-slate-700">${escapeAttr(formatVehicleTitle(job.vehicle))}${engStr}</div>` +
                             `<div class="text-xs text-slate-600">${escapeAttr(job.job)}</div>` +
                             `</div>` +
-                            `<div class="text-right">` +
-                            `<div class="font-heading text-lg font-bold text-gunmetal">$${c.gross.toFixed(2)}</div>` +
-                            `<div class="text-[11px] text-slate-500">Net: $${c.net.toFixed(2)} &bull; ${job.transferred ? 'Moved' : 'Open'}</div>` +
+                            `<div class="text-left sm:text-right shrink-0">` +
+                            `<div class="font-heading text-base font-bold text-gunmetal">$${c.gross.toFixed(2)}</div>` +
+                            `<div class="text-[11px] text-emerald-800 font-semibold">Take-Home: $${c.homeAmt.toFixed(2)}</div>` +
                             `</div>`;
                         jobHistoryList.appendChild(card);
                     });
@@ -5151,166 +5264,13 @@
                     historySearchInput.addEventListener('input', renderJobHistory);
                 }
 
-                if (addCompletedJobBtn) {
-                    addCompletedJobBtn.addEventListener('click', () => {
-                        const dateVal = (compDateInput && compDateInput.value) || new Date().toISOString().slice(0, 10);
-                        const custVal = (compCustomerInput && compCustomerInput.value.trim()) || 'Customer';
-                        const vehVal = (compVehicleInput && compVehicleInput.value.trim()) || 'Vehicle / Equipment';
-                        const engVal = (compEngineInput && compEngineInput.value.trim()) || '';
-                        const jobVal = (compJobInput && compJobInput.value.trim()) || 'Repair Service';
-                        const grossVal = parseFloat(compGrossInput && compGrossInput.value) || 0;
-                        const partsVal = parseFloat(compPartsCostInput && compPartsCostInput.value) || 0;
-
-                        if (grossVal <= 0) {
-                            setAdminBanner('Enter a Collected ($) amount greater than 0.', 'error');
-                            return;
-                        }
-
-                        state.completedJobs.unshift({
-                            id: 'job-' + Date.now(),
-                            roNumber: null,
-                            date: dateVal,
-                            customerName: custVal,
-                            customerEmail: '',
-                            customerPhone: '',
-                            vehicle: formatVehicleTitle(vehVal),
-                            engineDesc: engVal,
-                            job: jobVal,
-                            grossPaid: grossVal,
-                            partsCost: Math.max(0, partsVal),
-                            transferred: false
-                        });
-
-                        const entryYear = extractJobYear(dateVal);
-                        if (entryYear && state.selectedYear !== 'all') {
-                            state.selectedYear = entryYear;
-                        }
-
-                        persistState(state);
-                        if (compCustomerInput) compCustomerInput.value = '';
-                        if (compVehicleInput) compVehicleInput.value = '';
-                        if (compEngineInput) compEngineInput.value = '';
-                        if (compJobInput) compJobInput.value = '';
-                        if (compGrossInput) compGrossInput.value = '';
-                        if (compPartsCostInput) compPartsCostInput.value = '';
-
-                        syncYearDropdowns();
-                        renderFinancials();
-                        renderJobHistory();
-                        setAdminBanner(`Recorded completed job for ${custVal} ($${grossVal.toFixed(2)}) in Financials & Job History.`, 'success');
-                    });
-                }
-
-                function applyAdminUnlockState(unlocked) {
-                    isAdminUnlocked = Boolean(unlocked);
-                    try {
-                        if (isAdminUnlocked) {
-                            sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
-                        } else {
-                            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
-                        }
-                    } catch (e) {}
-
-                    if (isAdminUnlocked) {
-                        if (adminPasscodeGate) adminPasscodeGate.classList.add('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.remove('hidden');
-                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.remove('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.remove('hidden');
-                        if (customerView) customerView.classList.add('hidden');
-                        syncYearDropdowns();
-                        syncSplitInputsFromState();
-                        syncRateAndPricingInputsFromState();
-                        syncNotifInputsFromState();
-                        syncHoursUI();
-                        syncBayDisplay();
-                        renderWorkflowStageFilterBar();
-                        renderQuoteQueue();
-                        loadItemIntoEditor(activeQueueId);
-                        renderEstimateTab();
-                        renderFinancials();
-                        renderJobHistory();
-                        switchAdminTab(activeAdminTab);
-                        setAdminBanner('Shop RO Board unlocked. Changes save automatically to this browser.', 'success');
-                    } else {
-                        if (adminPasscodeGate) adminPasscodeGate.classList.remove('hidden');
-                        if (adminWorkspaceBody) adminWorkspaceBody.classList.add('hidden');
-                        if (trcLockConsoleBtn) trcLockConsoleBtn.classList.add('hidden');
-                        if (adminQuickLockBtn) adminQuickLockBtn.classList.add('hidden');
-                        if (customerView) customerView.classList.remove('hidden');
-                        if (adminPasscodeInput) adminPasscodeInput.value = '';
-                    }
-                }
-
-                function openAdminConsole() {
-                    if (adminSection) {
-                        adminSection.classList.remove('hidden');
-                        adminSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                    let alreadyUnlocked = isAdminUnlocked;
-                    try {
-                        if (sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1') {
-                            alreadyUnlocked = true;
-                        }
-                    } catch (e) {}
-
-                    if (alreadyUnlocked) {
-                        applyAdminUnlockState(true);
-                    } else {
-                        applyAdminUnlockState(false);
-                        setAdminBanner('Shop RO Board opened. Enter shop passcode to unlock.', 'neutral');
-                        if (adminPasscodeInput) {
-                            setTimeout(() => adminPasscodeInput.focus(), 120);
-                        }
-                    }
-                }
-
-                function lockAdminConsole() {
-                    applyAdminUnlockState(false);
-                    setAdminBanner('Shop RO Board locked.', 'neutral');
-                }
-
-                if (headerAdminBtn) headerAdminBtn.addEventListener('click', openAdminConsole);
-                if (footerAdminBtn) footerAdminBtn.addEventListener('click', openAdminConsole);
-                if (trcLockConsoleBtn) trcLockConsoleBtn.addEventListener('click', lockAdminConsole);
-                if (adminQuickLockBtn) adminQuickLockBtn.addEventListener('click', lockAdminConsole);
-
-                if (closeAdminSectionBtn) {
-                    closeAdminSectionBtn.addEventListener('click', () => {
-                        if (customerView) customerView.classList.remove('hidden');
-                        if (adminSection) adminSection.classList.add('hidden');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    });
-                }
-
-                function attemptUnlock() {
-                    const entered = (adminPasscodeInput && adminPasscodeInput.value || '').trim();
-                    if (entered === ADMIN_PASSCODE) {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.add('hidden');
-                        applyAdminUnlockState(true);
-                    } else {
-                        if (passcodeErrorMsg) passcodeErrorMsg.classList.remove('hidden');
-                        setAdminBanner('Incorrect passcode. Please try again.', 'error');
-                    }
-                }
-
-                if (unlockAdminBtn) unlockAdminBtn.addEventListener('click', attemptUnlock);
-                if (adminPasscodeInput) {
-                    adminPasscodeInput.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter') {
-                            e.preventDefault();
-                            attemptUnlock();
-                        }
-                    });
-                }
-
-                // Initial UI synchronization
                 syncYearDropdowns();
                 syncSplitInputsFromState();
                 syncRateAndPricingInputsFromState();
                 syncNotifInputsFromState();
                 syncHoursUI();
                 syncBayDisplay();
-                updateQueueBadges();
+                updateCounts();
                 renderWorkflowStageFilterBar();
                 renderQuoteQueue();
                 loadItemIntoEditor(activeQueueId);
